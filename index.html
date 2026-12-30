@@ -306,6 +306,284 @@ html[data-theme=scg] .plist button{background:rgb(44,47,49);border:1px solid rgb
 html[data-theme=scg] .plist button.cur{border-color:rgb(76,200,110);box-shadow:inset 0 0 0 1px rgb(76,200,110)}
 html[data-theme=console] .plist button{background:linear-gradient(180deg,#24282d,#1c1f23);border-color:#0a0b0d}
 html[data-theme=scg] .plist mark{background:rgb(255,201,77)}
+/* ======================= PAD CONTROLLER THEME (matte black, rubber knobs and pads, red backlight) ======================= */
+html[data-theme=pad] body{background:#060606 repeating-linear-gradient(45deg,#ffffff04 0 2px,transparent 2px 5px);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+html[data-theme=pad] header, html[data-theme=pad] nav{background:linear-gradient(180deg,#151516,#0b0b0c);border-bottom:1px solid #000;box-shadow:0 1px 0 #ffffff0d}
+html[data-theme=pad] .brand{color:#f2f2f2;letter-spacing:1px;text-transform:uppercase;font-size:14px}
+html[data-theme=pad] .brand small{color:#ec1c26;text-transform:none;letter-spacing:.5px}
+html[data-theme=pad] .lcd{background:#000;border:2px solid #1d1d1f;border-radius:4px;color:#e9f3ff;box-shadow:inset 0 0 0 1px #000, 0 1px 0 #ffffff12}
+html[data-theme=pad] .lcd .name, html[data-theme=pad] .lcd .slot{text-shadow:0 0 6px #bcd8ff66;color:#eef6ff}
+html[data-theme=pad] .lcd .mode{color:#9fb3c8}
+html[data-theme=pad] .card{background:linear-gradient(180deg,#141415,#0c0c0d);border:1px solid #1d1d1f;border-radius:10px;box-shadow:inset 0 1px 0 #ffffff0f, 0 6px 14px #000c}
+html[data-theme=pad] .card h2{color:#ec1c26;font-weight:800;letter-spacing:1.6px;font-size:12px}
+html[data-theme=pad] .card h2 .note{color:#8a8a8e;text-transform:none;letter-spacing:0;font-weight:400}
+html[data-theme=pad] .card h3{color:#ec1c26}
+html[data-theme=pad] .note{color:#8a8a8e}
+html[data-theme=pad] .pc{background:#101011;border:1px solid #1f1f21;border-radius:8px}
+html[data-theme=pad] .pc .top{color:#a9a9ad;text-transform:uppercase;font-size:11px;letter-spacing:.6px}
+html[data-theme=pad] .pc .top b{color:#eef6ff;font-size:12px}
+html[data-theme=pad] .pc.chg{border-color:#ec1c26}
+html[data-theme=pad] select, html[data-theme=pad] input[type=text], html[data-theme=pad] input[type=number], html[data-theme=pad] input[type=search]{
+  background:#000;background-color:#000;border:1px solid #2a2a2c;border-radius:4px;color:#eef6ff}
+html[data-theme=pad] select option{background-color:#111;color:#eef6ff}
+html[data-theme=pad] select option:checked{background-color:#ec1c26;color:#fff}
+html[data-theme=pad] .strip, html[data-theme=pad] .plist button{background:#101011;border:1px solid #1f1f21}
+html[data-theme=pad] .plist button.cur{border-color:#ec1c26;box-shadow:inset 0 0 0 1px #ec1c26, 0 0 10px #ec1c2655}
+html[data-theme=pad] .plist mark{background:#ec1c26;color:#fff}
+html[data-theme=pad] .hex .b{background:#111}
+/* rubber buttons and pads, lit red when on */
+html[data-theme=pad] .btn, html[data-theme=pad] .seg button, html[data-theme=pad] .tg button, html[data-theme=pad] .pages button,
+html[data-theme=pad] nav button, html[data-theme=pad] .pc .sl button{
+  background:linear-gradient(180deg,#2e2e31,#1c1c1e);border:1px solid #000;border-radius:7px;color:#d9d9dc;font-weight:700;
+  text-transform:uppercase;letter-spacing:.6px;font-size:12px;box-shadow:inset 0 1px 0 #ffffff1c, 0 2px 0 #000, 0 3px 4px #0008}
+html[data-theme=pad] .btn:active, html[data-theme=pad] .tg button:active, html[data-theme=pad] .pc .sl button:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #000c}
+html[data-theme=pad] .seg{border:0;gap:5px;overflow:visible;background:none}
+html[data-theme=pad] .btn.primary, html[data-theme=pad] .seg button.active, html[data-theme=pad] .tg button.active,
+html[data-theme=pad] .pages button.active, html[data-theme=pad] nav button.active, html[data-theme=pad] .btn.on{
+  background:radial-gradient(ellipse at 50% 45%,#ff7a7f 0%,#ec1c26 55%,#8f0b12 100%);color:#fff;border-color:#3a0003;
+  text-shadow:0 0 6px #ffd0d2aa;box-shadow:inset 0 1px 0 #ffffff55, 0 0 14px #ff222c88, 0 2px 0 #000}
+html[data-theme=pad] .btn.warn{background:linear-gradient(180deg,#3a1416,#240a0b);color:#ff8f94}
+html[data-theme=pad] .rightcol .card:last-child .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html[data-theme=pad] #sw1, html[data-theme=pad] #sw2, html[data-theme=pad] #damper, html[data-theme=pad] #sost{min-width:120px;min-height:82px;border-radius:10px}
+/* sliders: red-lit groove and a black rubber cap */
+html[data-theme=pad] input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:30px}
+html[data-theme=pad] input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;
+  background:linear-gradient(180deg,#ffb0b2 0%, #ff4d55 22%, #ec1c26 50%, #b30f17 78%, #5e060b 100%) 0 0/var(--pct,50%) 100% no-repeat, #000;
+  box-shadow:inset 0 1px 2px #000, 0 1px 0 #ffffff12}
+html[data-theme=pad] input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;
+  border:1px solid #000;background:radial-gradient(circle, rgba(255,255,255,.95) 0 2px, rgba(255,255,255,0) 2.6px) 50% 50%/100% 100% no-repeat, radial-gradient(circle at 38% 32%, #4a4a4d 0%, #2a2a2c 35%, #151516 70%, #050505 100%);box-shadow:0 4px 6px #000c, inset 0 1px 0 #ffffff22}
+html[data-theme=pad] input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#000}
+html[data-theme=pad] input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:linear-gradient(180deg,#ffb0b2 0%, #ff4d55 22%, #ec1c26 50%, #b30f17 78%, #5e060b 100%)}
+html[data-theme=pad] input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;border:1px solid #000;background:radial-gradient(circle, rgba(255,255,255,.95) 0 2px, rgba(255,255,255,0) 2.6px) 50% 50%/100% 100% no-repeat, radial-gradient(circle at 38% 32%, #4a4a4d 0%, #2a2a2c 35%, #151516 70%, #050505 100%)}
+html[data-theme=pad] input.vf{width:34px;height:150px;writing-mode:vertical-lr;direction:rtl}
+html[data-theme=pad] .strip input.vf{height:140px;margin:0 auto}
+html[data-theme=pad] input.vf::-webkit-slider-runnable-track{width:8px;height:100%;
+  background:linear-gradient(90deg,#ffb0b2 0%, #ff4d55 22%, #ec1c26 50%, #b30f17 78%, #5e060b 100%) 0 100%/100% var(--pct,50%) no-repeat, #000}
+html[data-theme=pad] input.vf::-webkit-slider-thumb{width:30px;height:18px;margin-top:0;margin-left:-11px;border-radius:5px;
+  background:linear-gradient(#fff,#fff) 50% 50%/16px 2px no-repeat, linear-gradient(180deg,#3a3a3d,#151516);border:1px solid #000}
+/* knob panel */
+html[data-theme=pad] #consolePanel{display:block}
+html[data-theme=pad] .flatOnly{display:none !important}
+html[data-theme=pad] .perf{grid-template-columns:1fr}
+html[data-theme=pad] .perf > .rightcol{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px;align-items:start}
+html[data-theme=pad] .cps{border-left:1px solid #1d1d1f;box-shadow:none}
+html[data-theme=pad] .cps:first-child{border-left:0}
+html[data-theme=pad] .cpt{background:none;box-shadow:none;color:#ec1c26;letter-spacing:2px;font-size:11px}
+html[data-theme=pad] .cpk{align-items:flex-start}
+html[data-theme=pad] .mfader .kl{color:#a9a9ad;font-size:11px}
+html[data-theme=pad] .mk, html[data-theme=pad] .sk{display:none}
+html[data-theme=studio] .pk, html[data-theme=console] .pk, html[data-theme=scg] .pk{display:none}
+html[data-theme=pad] .xy, html[data-theme=pad] .ribbon{background:#000 radial-gradient(circle at 50% 50%,#1a1a1c,#000 70%);border:1px solid #1d1d1f}
+html[data-theme=pad] .xy .dot{width:46px;height:46px;margin:-23px 0 0 -23px;background:radial-gradient(circle at 38% 32%,#4a4a4d,#1a1a1b 60%,#050505);border:1px solid #000;box-shadow:0 6px 10px #000, 0 0 0 3px #ec1c2633}
+html[data-theme=pad] .ribbon .mark{background:#ec1c26;box-shadow:0 0 10px #ec1c26}
+html[data-theme=pad] .key.w{background:linear-gradient(180deg,#e9e9ea,#fff 75%,#dcdcde);box-shadow:inset 0 -5px 0 #c9c9cc, 0 2px 3px #000}
+html[data-theme=pad] .key.b{background:linear-gradient(180deg,#000,#2a2a2b 85%,#0a0a0a);box-shadow:inset 0 -4px 0 #000, 2px 3px 4px #000}
+html[data-theme=pad] .key.down.w, html[data-theme=pad] .key.down.b{background:#ec1c26}
+.pk{display:flex;flex-direction:column;align-items:center;touch-action:none;width:86px}
+.pk svg{width:80px;height:80px;overflow:visible}
+.pk .kl{font-size:10px;font-weight:800;letter-spacing:1px;color:#d9d9dc;text-transform:uppercase;text-align:center;white-space:nowrap;margin-top:2px}
+.pk .kv{font-family:Menlo,monospace;font-size:12px;color:#eef6ff;background:#000;border:1px solid #2a2a2c;border-radius:3px;padding:1px 8px;margin-top:4px;
+  text-shadow:0 0 5px #bcd8ff77;min-width:52px;text-align:center}
+
+/* ======================= VINTAGE DESK THEME (classic British console: blue-grey metal, Marconi knobs, long faders, square lamp buttons) ======================= */
+html[data-theme=vintage] body{background:#2e3c4c repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 3px);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+html[data-theme=vintage] header, html[data-theme=vintage] nav{background:linear-gradient(180deg,#3d4f63,#2f3e4f);border-bottom:2px solid #1b2430;box-shadow:0 2px 6px #0007}
+html[data-theme=vintage] .brand{color:#f1ede3;text-transform:uppercase;letter-spacing:2px;font-size:14px;text-shadow:0 -1px 0 #0006}
+html[data-theme=vintage] .brand small{color:#c9d3de;letter-spacing:1px}
+html[data-theme=vintage] .lcd{background:#140b03;border:3px solid #1b2430;border-radius:3px;box-shadow:inset 0 0 12px #000, 0 1px 0 #ffffff1a;color:#ffb347}
+html[data-theme=vintage] .lcd .name, html[data-theme=vintage] .lcd .slot{color:#ffbe5c;text-shadow:0 0 8px #ff9a2e99}
+html[data-theme=vintage] .lcd .mode{color:#d99a45}
+html[data-theme=vintage] .card{position:relative;border-radius:2px;border:1px solid #1d2733;
+  background:linear-gradient(180deg,#5f7790 0%,#526a83 100%);background-color:#566e87;
+  box-shadow:inset 0 1px 0 #ffffff30, inset 0 -1px 0 #0004, 0 4px 10px #0007;
+  background-image:repeating-linear-gradient(0deg,#ffffff07 0 1px,transparent 1px 2px),linear-gradient(180deg,#5f7790,#526a83)}
+html[data-theme=vintage] .card::before, html[data-theme=vintage] .card::after{content:"";position:absolute;top:6px;width:9px;height:9px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#e9edf1,#8d97a2 60%,#4b525a);box-shadow:inset 0 0 0 1px #0005}
+html[data-theme=vintage] .card::before{left:6px} html[data-theme=vintage] .card::after{right:6px}
+html[data-theme=vintage] .card h2{color:#f4f1ea;font-weight:700;letter-spacing:2px;font-size:12px;text-shadow:0 1px 0 #0005;margin-left:10px}
+html[data-theme=vintage] .card h2 .note{color:#dbe3ec;text-transform:none;letter-spacing:0;font-weight:400}
+html[data-theme=vintage] .card h3{color:#f4f1ea}
+html[data-theme=vintage] .note{color:#dbe3ec}
+html[data-theme=vintage] .pc{background:#4b6078;border:1px solid #33445a;border-radius:2px;box-shadow:inset 0 1px 0 #ffffff1c}
+html[data-theme=vintage] .pc .top{color:#eef2f6;text-transform:uppercase;font-size:11px;letter-spacing:.8px}
+html[data-theme=vintage] .pc .top b{color:#ffbe5c;background:#140b03;padding:0 6px;border-radius:2px;font-size:12px}
+html[data-theme=vintage] .pc .top b:empty{display:none}
+html[data-theme=vintage] .pc.chg{border-color:#ffb347;box-shadow:0 0 0 1px #ffb347}
+html[data-theme=vintage] select, html[data-theme=vintage] input[type=text], html[data-theme=vintage] input[type=number], html[data-theme=vintage] input[type=search]{
+  background:#eae4d4;background-color:#eae4d4;color:#1d1a14;border:1px solid #1d2733;border-radius:2px;box-shadow:inset 0 2px 3px #0003}
+html[data-theme=vintage] select option{background-color:#eae4d4;color:#1d1a14}
+html[data-theme=vintage] select option:checked{background-color:#ffb347;color:#1d1a14}
+html[data-theme=vintage] .strip, html[data-theme=vintage] .plist button{background:#4b6078;border:1px solid #33445a;border-radius:2px}
+html[data-theme=vintage] .plist button .n{color:#ffbe5c}
+html[data-theme=vintage] .plist button.cur{border-color:#ffb347;box-shadow:0 0 0 1px #ffb347, 0 0 10px #ffb34766}
+html[data-theme=vintage] .plist mark{background:#ffb347;color:#1d1a14}
+html[data-theme=vintage] .hex .b{background:#3e5168}
+html[data-theme=vintage] .log{background:#140b03;color:#ffbe5c}
+/* square lamp buttons: unlit = up (tall), lit = pressed down and glowing */
+html[data-theme=vintage] .btn, html[data-theme=vintage] .seg button, html[data-theme=vintage] .tg button, html[data-theme=vintage] .pages button,
+html[data-theme=vintage] nav button, html[data-theme=vintage] .pc .sl button{
+  border-radius:1px;border:1px solid #14100a;color:#2a2620;font-weight:800;text-transform:uppercase;letter-spacing:.8px;font-size:12px;
+  background:linear-gradient(180deg,#f1ece0 0%,#ddd6c6 60%,#cbc3b1 100%);
+  box-shadow:inset 0 1px 0 #fff, inset 0 -2px 0 #0002, 0 6px 0 #8f8878, 0 7px 0 #14100a, 0 9px 6px #0008;
+  transform:translateY(-4px);margin-top:4px;transition:transform .06s, box-shadow .06s}
+html[data-theme=vintage] .btn:active, html[data-theme=vintage] .tg button:active, html[data-theme=vintage] .pc .sl button:active,
+html[data-theme=vintage] .seg button:active, html[data-theme=vintage] nav button:active{transform:translateY(-1px);box-shadow:inset 0 1px 0 #fff, 0 3px 0 #8f8878, 0 4px 0 #14100a, 0 5px 4px #0008}
+html[data-theme=vintage] .seg{border:0;gap:6px;overflow:visible;background:none}
+html[data-theme=vintage] .btn.primary, html[data-theme=vintage] .seg button.active, html[data-theme=vintage] .tg button.active,
+html[data-theme=vintage] .pages button.active, html[data-theme=vintage] nav button.active, html[data-theme=vintage] .btn.on{
+  color:#3a1d00;background:radial-gradient(ellipse at 50% 50%,#fff3c4 0%,#ffd36b 40%,#ffad2e 85%,#e68a12 100%);
+  box-shadow:inset 0 1px 0 #fff8, inset 0 0 8px #fff3, 0 1px 0 #a5650c, 0 2px 0 #14100a, 0 0 16px #ffb3478c;
+  transform:translateY(1px);text-shadow:0 0 6px #fff8}
+html[data-theme=vintage] .btn.warn{background:linear-gradient(180deg,#e9a199,#cf6c62);color:#2a0a06}
+html[data-theme=vintage] .btn:disabled{opacity:.55}
+html[data-theme=vintage] #sw1, html[data-theme=vintage] #sw2, html[data-theme=vintage] #damper, html[data-theme=vintage] #sost{min-width:110px;min-height:70px}
+html[data-theme=vintage] .rightcol .card:last-child .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+/* long faders: slot with a printed scale and a flat ribbed cap */
+html[data-theme=vintage] input[type=range]{-webkit-appearance:none;appearance:none;height:40px;
+  background:repeating-linear-gradient(90deg,#f4f1ea 0 1px,transparent 1px 10%) 0 2px/100% 6px no-repeat,
+             repeating-linear-gradient(90deg,#f4f1ea 0 1px,transparent 1px 10%) 0 calc(100% - 2px)/100% 6px no-repeat}
+html[data-theme=vintage] input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:0;background:#0b0e12;box-shadow:inset 0 1px 2px #000, 0 1px 0 #ffffff2a}
+html[data-theme=vintage] input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:34px;margin-top:-14px;border-radius:2px;
+  border:1px solid #111;background:linear-gradient(90deg,transparent 0 45%,#f4f1ea 45% 55%,transparent 55%) 50% 50%/100% 70% no-repeat, repeating-linear-gradient(0deg,#ffffff14 0 1px,transparent 1px 4px), linear-gradient(90deg,#2b2d30,#585c61 30%,#6b7076 50%,#4a4e53 70%,#232528);box-shadow:2px 4px 5px #000a}
+html[data-theme=vintage] input[type=range]::-moz-range-track{height:6px;background:#0b0e12}
+html[data-theme=vintage] input[type=range]::-moz-range-thumb{width:16px;height:34px;border-radius:2px;border:1px solid #111;background:linear-gradient(90deg,transparent 0 45%,#f4f1ea 45% 55%,transparent 55%) 50% 50%/100% 70% no-repeat, repeating-linear-gradient(0deg,#ffffff14 0 1px,transparent 1px 4px), linear-gradient(90deg,#2b2d30,#585c61 30%,#6b7076 50%,#4a4e53 70%,#232528)}
+html[data-theme=vintage] input.vf{width:40px;height:150px;writing-mode:vertical-lr;direction:rtl;
+  background:repeating-linear-gradient(0deg,#f4f1ea 0 1px,transparent 1px 10%) 2px 0/6px 100% no-repeat,
+             repeating-linear-gradient(0deg,#f4f1ea 0 1px,transparent 1px 10%) calc(100% - 2px) 0/6px 100% no-repeat}
+html[data-theme=vintage] .strip input.vf{height:140px;margin:0 auto}
+html[data-theme=vintage] input.vf::-webkit-slider-runnable-track{width:6px;height:100%;background:#0b0e12}
+html[data-theme=vintage] input.vf::-webkit-slider-thumb{width:34px;height:18px;margin-top:0;margin-left:-14px;background:linear-gradient(0deg,transparent 0 42%,#f4f1ea 42% 58%,transparent 58%) 50% 50%/70% 100% no-repeat, repeating-linear-gradient(90deg,#ffffff14 0 1px,transparent 1px 4px), linear-gradient(180deg,#5e6268,#6f747a 30%,#4d5156 60%,#2a2c2f)}
+/* knob panel */
+html[data-theme=vintage] #consolePanel{display:block}
+html[data-theme=vintage] .flatOnly{display:none !important}
+html[data-theme=vintage] .perf{grid-template-columns:1fr}
+html[data-theme=vintage] .perf > .rightcol{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px;align-items:start}
+html[data-theme=vintage] .cps{border-left:2px solid #33445a;box-shadow:inset 1px 0 0 #ffffff22}
+html[data-theme=vintage] .cps:first-child{border-left:0;box-shadow:none}
+html[data-theme=vintage] .cpt{background:#f1ece0;color:#2a2620;box-shadow:inset 0 -1px 0 #0003;border-radius:1px;letter-spacing:2px;font-size:11px}
+html[data-theme=vintage] .cpk{align-items:flex-start}
+html[data-theme=vintage] .mfader .kl{color:#f4f1ea;font-size:11px;letter-spacing:1px}
+html[data-theme=vintage] .mk, html[data-theme=vintage] .sk, html[data-theme=vintage] .pk{display:none}
+html[data-theme=studio] .rk, html[data-theme=console] .rk, html[data-theme=scg] .rk, html[data-theme=pad] .rk{display:none}
+html[data-theme=vintage] .xy, html[data-theme=vintage] .ribbon{background:#3e5168;border:1px solid #1d2733;box-shadow:inset 0 2px 6px #0006}
+html[data-theme=vintage] .xy .dot{background:radial-gradient(circle at 40% 35%,#f05a4a,#b5241a 60%,#6c140e);box-shadow:3px 5px 6px #0009}
+html[data-theme=vintage] .ribbon .mark{background:#ffb347;box-shadow:0 0 10px #ffb347}
+html[data-theme=vintage] .key.down.w, html[data-theme=vintage] .key.down.b{background:#ffb347}
+.rk{display:flex;flex-direction:column;align-items:center;touch-action:none;width:80px}
+.rk svg{width:82px;height:82px;overflow:visible}
+html[data-theme=vintage] .cps{padding:4px 10px 8px}
+html[data-theme=vintage] .cpk{gap:4px}
+.rk .kl{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#f4f1ea;text-transform:uppercase;text-shadow:0 1px 0 #0005;white-space:nowrap}
+.rk .kv{font-family:Menlo,monospace;font-size:12px;color:#ffbe5c;background:#140b03;border-radius:2px;padding:1px 8px;margin-top:3px;min-width:50px;text-align:center;
+  text-shadow:0 0 6px #ff9a2e88;box-shadow:inset 0 1px 3px #000}
+
+/* ======================= STARSHIP THEME (LCARS style: black, elbows, pills, condensed caps) ======================= */
+html[data-theme=lcars]{--lc-or:#FF9900;--lc-pe:#FFCC99;--lc-li:#CC99CC;--lc-pu:#9999FF;--lc-bl:#99CCFF;--lc-rd:#CC6666;--lc-go:#FFAA00;--lc-dim:#3a2a10}
+html[data-theme=lcars] body{background:#000;font-family:"Avenir Next Condensed","AvenirNextCondensed-DemiBold","Antonio","Oswald","Arial Narrow",sans-serif;font-stretch:condensed}
+html[data-theme=lcars] body, html[data-theme=lcars] button, html[data-theme=lcars] input, html[data-theme=lcars] select{text-transform:uppercase;letter-spacing:.06em}
+html[data-theme=lcars] header{background:#000;border:0;padding:10px 14px 4px;position:relative}
+html[data-theme=lcars] header::before{content:"";position:absolute;left:14px;top:10px;bottom:0;width:120px;background:var(--lc-or);border-top-left-radius:46px}
+html[data-theme=lcars] .led{position:relative;z-index:1;margin-left:16px;background:#000}
+html[data-theme=lcars] .led.on{background:#7fff7f;box-shadow:none} html[data-theme=lcars] .led.sim{background:var(--lc-go);box-shadow:none}
+html[data-theme=lcars] .brand{position:relative;z-index:1;color:#000;font-weight:700;font-size:16px;width:96px;white-space:normal;line-height:1.05}
+html[data-theme=lcars] .brand small{color:#000;opacity:.75;font-size:10px}
+html[data-theme=lcars] .lcd{background:#000;border:0;border-top:10px solid var(--lc-or);border-radius:0;color:var(--lc-or);box-shadow:none;padding:8px 4px}
+html[data-theme=lcars] .lcd .slot{color:var(--lc-pe);font-weight:700} html[data-theme=lcars] .lcd .name{color:var(--lc-or);font-weight:600} html[data-theme=lcars] .lcd .mode{color:var(--lc-pu);font-size:14px}
+html[data-theme=lcars] .lcd .slot, html[data-theme=lcars] .lcd .name{font-family:inherit;font-size:28px;text-shadow:none}
+html[data-theme=lcars] .busy{color:var(--lc-go)}
+html[data-theme=lcars] nav{background:#000;border:0;padding:4px 14px 10px;gap:6px}
+html[data-theme=lcars] nav button{border-radius:0;color:#000;font-weight:700;font-size:15px;padding:12px 18px 6px;text-align:right;min-width:110px;box-shadow:none;border:0}
+html[data-theme=lcars] nav button:nth-child(4n+1){background:var(--lc-li)} html[data-theme=lcars] nav button:nth-child(4n+2){background:var(--lc-pe)}
+html[data-theme=lcars] nav button:nth-child(4n+3){background:var(--lc-pu)} html[data-theme=lcars] nav button:nth-child(4n){background:var(--lc-bl)}
+html[data-theme=lcars] nav button:first-child{border-bottom-left-radius:22px;border-top-left-radius:22px}
+html[data-theme=lcars] nav button:last-child{border-bottom-right-radius:22px;border-top-right-radius:22px}
+html[data-theme=lcars] nav button.active{background:var(--lc-go);color:#000}
+/* elbow frames */
+html[data-theme=lcars] .card{position:relative;background:#000;border:0;border-left:26px solid var(--lc-c,var(--lc-li));border-top:12px solid var(--lc-c,var(--lc-li));
+  border-radius:38px 0 0 0;box-shadow:none;padding:14px 14px 14px 16px}
+html[data-theme=lcars] .card::before{content:"";position:absolute;left:0;top:0;width:22px;height:22px;background:radial-gradient(circle at 100% 100%,#000 21px,var(--lc-c,var(--lc-li)) 22px)}
+html[data-theme=lcars] main section > .card:nth-of-type(4n+1), html[data-theme=lcars] .rightcol .card:nth-child(1){--lc-c:var(--lc-or)}
+html[data-theme=lcars] main section > .card:nth-of-type(4n+2), html[data-theme=lcars] .rightcol .card:nth-child(2){--lc-c:var(--lc-li)}
+html[data-theme=lcars] main section > .card:nth-of-type(4n+3), html[data-theme=lcars] .rightcol .card:nth-child(3){--lc-c:var(--lc-pu)}
+html[data-theme=lcars] main section > .card:nth-of-type(4n){--lc-c:var(--lc-bl)}
+html[data-theme=lcars] #consolePanel{--lc-c:var(--lc-or)} html[data-theme=lcars] #perfProg, html[data-theme=lcars] #perfCombi{--lc-c:var(--lc-pu)}
+html[data-theme=lcars] .card h2{color:var(--lc-c,var(--lc-li));font-size:18px;font-weight:700;letter-spacing:.08em;text-align:right}
+html[data-theme=lcars] .card h2 .note{color:var(--lc-pe);font-size:13px}
+html[data-theme=lcars] .card h3{color:var(--lc-go);font-size:16px}
+html[data-theme=lcars] .note{color:var(--lc-pe)}
+html[data-theme=lcars] .pc{background:#000;border:0;border-left:10px solid var(--lc-pu);border-radius:0 18px 18px 0;box-shadow:inset 0 0 0 1px #1c1c2e}
+html[data-theme=lcars] .pc .top{color:var(--lc-bl);font-size:13px;font-weight:600}
+html[data-theme=lcars] .pc .top b{color:var(--lc-or);font-family:inherit;font-size:16px}
+html[data-theme=lcars] .pc.chg{border-left-color:var(--lc-go);box-shadow:inset 0 0 0 1px var(--lc-go)}
+html[data-theme=lcars] select, html[data-theme=lcars] input[type=text], html[data-theme=lcars] input[type=number], html[data-theme=lcars] input[type=search]{background:#000;background-color:#000;color:var(--lc-or);border:2px solid var(--lc-pu);border-radius:999px;padding-left:16px;font-family:inherit;font-size:16px}
+html[data-theme=lcars] input[type=text], html[data-theme=lcars] input[type=search], html[data-theme=lcars] .lcd .name{text-transform:none}
+html[data-theme=lcars] select option{background-color:#000;color:var(--lc-or)} html[data-theme=lcars] select option:checked{background-color:var(--lc-go);color:#000}
+html[data-theme=lcars] .strip{background:#000;border:0;border-top:8px solid var(--lc-li);border-radius:16px 16px 0 0}
+html[data-theme=lcars] .strip .tn{color:var(--lc-or)} html[data-theme=lcars] .strip .pn, html[data-theme=lcars] .strip .vv{color:var(--lc-pe)}
+html[data-theme=lcars] .plist button{background:#000;border:0;border-left:10px solid var(--lc-li);border-radius:0 999px 999px 0;color:var(--lc-pe)}
+html[data-theme=lcars] .plist button .n{color:var(--lc-or);font-family:inherit;font-size:14px}
+html[data-theme=lcars] .plist button.cur{border-left-color:var(--lc-go);background:#2a1a00}
+html[data-theme=lcars] .plist mark{background:var(--lc-go);color:#000}
+html[data-theme=lcars] .hex .b{background:#111;color:var(--lc-pe)} html[data-theme=lcars] .log{background:#000;color:var(--lc-or)}
+/* pill buttons */
+html[data-theme=lcars] .btn, html[data-theme=lcars] .seg button, html[data-theme=lcars] .tg button, html[data-theme=lcars] .pages button, html[data-theme=lcars] .pc .sl button{border:0;border-radius:999px;color:#000;font-weight:700;font-size:15px;box-shadow:none;background:var(--lc-li)}
+html[data-theme=lcars] .btn:nth-of-type(3n+2), html[data-theme=lcars] .pages button:nth-child(3n+2){background:var(--lc-pe)}
+html[data-theme=lcars] .btn:nth-of-type(3n), html[data-theme=lcars] .pages button:nth-child(3n){background:var(--lc-bl)}
+html[data-theme=lcars] .pc .sl button{background:var(--lc-pu);min-width:34px}
+html[data-theme=lcars] .btn:active, html[data-theme=lcars] .tg button:active, html[data-theme=lcars] .seg button:active, html[data-theme=lcars] .pc .sl button:active{filter:brightness(1.3)}
+html[data-theme=lcars] .seg{border:0;gap:5px;background:none;overflow:visible}
+html[data-theme=lcars] .seg button, html[data-theme=lcars] .tg button{background:#33334d;color:var(--lc-bl)}
+html[data-theme=lcars] .btn.primary, html[data-theme=lcars] .seg button.active, html[data-theme=lcars] .tg button.active, html[data-theme=lcars] .pages button.active, html[data-theme=lcars] .btn.on{background:var(--lc-go);color:#000}
+html[data-theme=lcars] .btn.warn{background:var(--lc-rd);color:#000}
+html[data-theme=lcars] .btn:disabled{opacity:.35}
+html[data-theme=lcars] #sw1, html[data-theme=lcars] #sw2, html[data-theme=lcars] #damper, html[data-theme=lcars] #sost{min-height:64px;border-radius:0 32px 32px 0;text-align:right;padding-right:22px}
+html[data-theme=lcars] .rightcol .card:last-child .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* segmented bar sliders with a pill handle */
+html[data-theme=lcars] input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:30px}
+html[data-theme=lcars] input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:0;
+  background:repeating-linear-gradient(90deg,var(--lc-or) 0 7px,transparent 7px 10px) 0 0/var(--pct,50%) 100% no-repeat,
+             repeating-linear-gradient(90deg,#3a2a10 0 7px,transparent 7px 10px)}
+html[data-theme=lcars] input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:28px;margin-top:-7px;border-radius:7px;background:var(--lc-pe);border:2px solid #000}
+html[data-theme=lcars] input[type=range]::-moz-range-track{height:14px;background:repeating-linear-gradient(90deg,#3a2a10 0 7px,transparent 7px 10px)}
+html[data-theme=lcars] input[type=range]::-moz-range-progress{height:14px;background:repeating-linear-gradient(90deg,var(--lc-or) 0 7px,transparent 7px 10px)}
+html[data-theme=lcars] input[type=range]::-moz-range-thumb{width:14px;height:28px;border-radius:7px;background:var(--lc-pe);border:2px solid #000}
+html[data-theme=lcars] input.vf{width:34px;height:150px;writing-mode:vertical-lr;direction:rtl}
+html[data-theme=lcars] .strip input.vf{height:140px;margin:0 auto}
+html[data-theme=lcars] input.vf::-webkit-slider-runnable-track{width:18px;height:100%;
+  background:repeating-linear-gradient(0deg,var(--lc-or) 0 6px,transparent 6px 9px) 0 100%/100% var(--pct,50%) no-repeat,
+             repeating-linear-gradient(0deg,#3a2a10 0 6px,transparent 6px 9px)}
+html[data-theme=lcars] input.vf::-webkit-slider-thumb{width:30px;height:14px;margin-top:0;margin-left:-6px;border-radius:7px}
+/* panel */
+html[data-theme=lcars] #consolePanel{display:block}
+html[data-theme=lcars] .flatOnly{display:none !important}
+html[data-theme=lcars] .perf{grid-template-columns:1fr}
+html[data-theme=lcars] .perf > .rightcol{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px;align-items:start}
+html[data-theme=lcars] .cps{border-left:6px solid var(--lc-pu);border-radius:0;box-shadow:none;padding:0 10px 6px}
+html[data-theme=lcars] .cps:first-child{border-left:0}
+html[data-theme=lcars] .cpt{background:var(--lc-li);color:#000;border-radius:999px;box-shadow:none;font-size:14px;font-weight:700;letter-spacing:.1em;padding:3px 16px}
+html[data-theme=lcars] .cps:nth-child(2) .cpt{background:var(--lc-pe)} html[data-theme=lcars] .cps:nth-child(3) .cpt{background:var(--lc-bl)} html[data-theme=lcars] .cps:nth-child(4) .cpt{background:var(--lc-go)}
+html[data-theme=lcars] .cpk{align-items:flex-start}
+html[data-theme=lcars] .mfader .kl{color:var(--lc-pe);font-size:14px;font-weight:600}
+html[data-theme=lcars] .mk, html[data-theme=lcars] .sk, html[data-theme=lcars] .pk, html[data-theme=lcars] .rk{display:none}
+html[data-theme=studio] .lk, html[data-theme=console] .lk, html[data-theme=scg] .lk, html[data-theme=pad] .lk, html[data-theme=vintage] .lk{display:none}
+html[data-theme=lcars] .xy{background:#000 repeating-linear-gradient(0deg,#9999ff22 0 1px,transparent 1px 25%),repeating-linear-gradient(90deg,#9999ff22 0 1px,transparent 1px 25%);border:2px solid var(--lc-pu);border-radius:0 30px 30px 0}
+html[data-theme=lcars] .xy .dot{background:var(--lc-or);box-shadow:0 0 0 4px #000, 0 0 0 6px var(--lc-or)}
+html[data-theme=lcars] .xy .lab{color:var(--lc-bl)}
+html[data-theme=lcars] .ribbon{background:#000 repeating-linear-gradient(90deg,#3a2a10 0 7px,transparent 7px 10px);border:0;border-radius:0}
+html[data-theme=lcars] .ribbon .mark{background:var(--lc-go)}
+html[data-theme=lcars] .key.w{background:var(--lc-pe);border-color:#000;border-radius:0 0 10px 10px}
+html[data-theme=lcars] .key.b{background:#1a1a2e;border-color:#000}
+html[data-theme=lcars] .key.down.w, html[data-theme=lcars] .key.down.b{background:var(--lc-go)}
+html[data-theme=lcars] .key .c{color:#000}
+html[data-theme=lcars] #octLbl{background:#000;color:var(--lc-or);border:2px solid var(--lc-or)}
+html[data-theme=lcars] dialog{background:#000;color:var(--lc-or);border:0;border-left:20px solid var(--lc-or);border-top:10px solid var(--lc-or);border-radius:30px 0 0 0}
+html[data-theme=lcars] input.inl{border-radius:999px;border-color:var(--lc-go);color:var(--lc-or);background:#000}
+.lk{display:flex;flex-direction:column;align-items:center;touch-action:none;width:86px;position:relative}
+.lk svg{width:86px;height:86px}
+html[data-theme=lcars] .lk .kv input.inl{pointer-events:auto;width:70px;font-size:16px}
+.lk .kv{position:absolute;left:0;right:0;top:27px;pointer-events:none;text-align:center;font-size:22px;font-weight:700;color:#FF9900;background:none;border:0;padding:0}
+.lk .kl{font-size:14px;font-weight:700;color:#FFCC99;letter-spacing:.08em;white-space:nowrap;margin-top:-2px}
+
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;max-width:560px;width:92%}
 dialog::backdrop{background:#000a}
 @media (max-width:900px){.perf,.grid2{grid-template-columns:1fr}.plist{grid-template-columns:repeat(2,1fr)}.mixer{grid-template-columns:repeat(4,1fr)}}
@@ -557,8 +835,8 @@ dialog::backdrop{background:#000a}
     </div>
     <div class="card">
       <h2>Appearance</h2>
-      <div class="seg" id="themeSeg"><button data-theme="studio">Studio (flat)</button><button data-theme="console">Console (3D)</button><button data-theme="scg">SCG</button></div>
-      <p class="note">Console gives mixer-style knobs, raised sliders and panel-style buttons. SCG matches the VO 5-Band Engineering EQ plug-in.</p>
+      <div class="seg" id="themeSeg"><button data-theme="studio">Studio (flat)</button><button data-theme="console">Console (3D)</button><button data-theme="scg">SCG</button><button data-theme="pad">Pad Controller</button><button data-theme="vintage">Vintage Desk</button><button data-theme="lcars">Starship</button></div>
+      <p class="note">Console gives mixer-style knobs, raised sliders and panel-style buttons. SCG matches the VO 5-Band Engineering EQ plug-in. Pad Controller looks like a popular compact pad-and-knob MIDI controller. Vintage Desk is styled after a classic British recording console. Starship is an LCARS-style starship computer display.</p>
     </div>
     <div class="card">
       <h2>Editing</h2>
@@ -1208,18 +1486,31 @@ function paintRange(r){ const mn = +r.min || 0, mx = +r.max || 100; r.style.setP
 function paintAllRanges(root=document){ root.querySelectorAll('input[type=range]').forEach(paintRange); }
 document.addEventListener('input', e => { if (e.target.type === 'range') paintRange(e.target); }, true);
 
-function knobDrag(el, cc, init, getV, setV, offset=0){
-  let startY = null, startV, lastTap = 0;
+function knobDrag(el, cc, init, getV, setV, offset=0, centerEdit=false){
+  // centerEdit: the readout sits inside the knob (Starship theme). Drags start anywhere;
+  // a double-tap in the middle types a value, a double-tap on the ring recenters.
+  let startY = null, startV, lastTap = 0, moved = false;
   const kv = el.querySelector('.kv');
-  if (kv){ kv.title = 'Double-tap to type a value';
-    onDoubleTap(kv, () => editInPlace(kv, kv.textContent, txt => {
-      const n = numericOf(txt); if (n == null){ status('Couldn’t read “' + txt + '”', true); return; }
-      setV(clamp(Math.round(n + offset), 0, 127)); })); }
-  el.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('.kv')) return; el.setPointerCapture(e.pointerId); startY = e.clientY; startV = getV();
-    const now = Date.now(); if (now - lastTap < 300){ setV(init); } lastTap = now; });
+  const typeIt = () => editInPlace(kv, kv.textContent, txt => {
+    const n = numericOf(txt); if (n == null){ status('Couldn’t read “' + txt + '”', true); return; }
+    setV(clamp(Math.round(n + offset), 0, 127)); });
+  if (kv && !centerEdit){ kv.title = 'Double-tap to type a value'; onDoubleTap(kv, typeIt); }
+  el.addEventListener('pointerdown', e => {
+    if (!centerEdit && e.target.closest && e.target.closest('.kv')) return;
+    if (e.target.closest && e.target.closest('input.inl')) return;
+    el.setPointerCapture(e.pointerId); startY = e.clientY; startV = getV(); moved = false;
+    const now = Date.now();
+    if (now - lastTap < 300){
+      lastTap = 0; startY = null;
+      const svg = el.querySelector('svg'), r = svg.getBoundingClientRect();
+      const d = Math.hypot(e.clientX - (r.left + r.width/2), e.clientY - (r.top + r.height/2));
+      if (centerEdit && d < r.width * 0.3) setTimeout(typeIt, 0); else setV(init);
+      return;
+    }
+    lastTap = now; });
   el.addEventListener('pointermove', e => { if (startY == null) return;
-    const nv = clamp(Math.round(startV + (startY - e.clientY) * 0.6), 0, 127); if (nv !== getV()) setV(nv); });
-  el.addEventListener('pointerup', () => startY = null);
+    const nv = clamp(Math.round(startV + (startY - e.clientY) * 0.6), 0, 127); if (nv !== getV()){ moved = true; setV(nv); } });
+  el.addEventListener('pointerup', () => { if (moved) lastTap = 0; startY = null; });
   el.addEventListener('pointercancel', () => startY = null);
 }
 // flat (Studio theme) knob
@@ -1317,6 +1608,107 @@ function makeScgKnob(parent, label, cc, init, hex, bipolar, tag){
   knobDrag(el, cc, init, () => v, x => { v = x; draw(); ccOut(cc, v, w); }, bipolar ? 64 : 0);
   addCC(cc, w);
 }
+// Pad Controller knob: matte black rubber, knurled edge, white line; a faint red LED arc shows the value
+function makePadKnob(parent, label, cc, init, bipolar, tag){
+  const C = 60, R = 36, P = Math.PI;
+  const pt = (a, r) => [C + Math.sin(a)*r, C - Math.cos(a)*r];
+  const arc = (a0, a1, r) => { if (Math.abs(a1-a0) < 0.001) return ''; const [x0,y0] = pt(Math.min(a0,a1), r), [x1,y1] = pt(Math.max(a0,a1), r);
+    return `M${x0} ${y0} A${r} ${r} 0 ${Math.abs(a1-a0) > P ? 1 : 0} 1 ${x1} ${y1}`; };
+  if (!document.getElementById('pkFace')) document.querySelector('svg defs').insertAdjacentHTML('beforeend',
+    `<radialGradient id="pkFace" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="#3b3b3e"/><stop offset=".55" stop-color="#1b1b1c"/><stop offset="1" stop-color="#0a0a0a"/></radialGradient>
+     <radialGradient id="pkEdge" cx="50%" cy="45%" r="55%"><stop offset=".8" stop-color="#1a1a1b"/><stop offset="1" stop-color="#000"/></radialGradient>
+     <filter id="pkGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>`);
+  let knurl = '';
+  for (let i=0;i<36;i++){ const t = i*10*P/180, [a1,b1] = pt(t, R*.88), [a2,b2] = pt(t, R);
+    knurl += `<line x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}" stroke="${i%2 ? '#000' : '#38383b'}" stroke-width="2.4"/>`; }
+  const el = document.createElement('div'); el.className = 'pk';
+  el.innerHTML = `<svg viewBox="0 0 120 120">
+      <path d="${arc(-2.356, 2.356, R+11)}" fill="none" stroke="#1a0204" stroke-width="4" stroke-linecap="round"/>
+      <path class="vg" fill="none" stroke="#ff2a33" stroke-width="5" stroke-linecap="round" filter="url(#pkGlow)" opacity=".8"/>
+      <path class="va" fill="none" stroke="#ff4d55" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="${C+2}" cy="${C+7}" rx="${R+2}" ry="${R+1}" fill="#000" opacity=".9" filter="url(#mkShadow)"/>
+      <circle cx="${C}" cy="${C}" r="${R}" fill="url(#pkEdge)"/>
+      <g class="rot">${knurl}</g>
+      <circle cx="${C}" cy="${C}" r="${R*.84}" fill="url(#pkFace)" stroke="#000" stroke-width="1"/>
+      <circle cx="${C}" cy="${C}" r="${R*.80}" fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="1"/>
+      <g class="rot"><line x1="${C}" y1="${C-R*.30}" x2="${C}" y2="${C-R*.80}" stroke="#f4f4f4" stroke-width="3.2" stroke-linecap="round"/></g>
+    </svg><div class="kl">${label}</div><div class="kv">${init}</div>`;
+  parent.appendChild(el);
+  let v = init;
+  const draw = () => { if (el.querySelector('input.inl')) return; const a = -2.356 + v/127*4.712;
+    el.querySelectorAll('.rot').forEach(g => g.setAttribute('transform', `rotate(${a*180/P} ${C} ${C})`));
+    const d = bipolar ? arc(0, a, R+11) : arc(-2.356, a, R+11);
+    el.querySelector('.va').setAttribute('d', d); el.querySelector('.vg').setAttribute('d', d);
+    el.querySelector('.kv').textContent = bipolar ? (v-64 > 0 ? '+' : '') + (v-64) : v; };
+  draw();
+  const w = { tag, set(x){ v = x; draw(); } };
+  knobDrag(el, cc, init, () => v, x => { v = x; draw(); ccOut(cc, v, w); }, bipolar ? 64 : 0);
+  addCC(cc, w);
+}
+// Vintage Desk knob: Marconi style, fluted dark skirt, coloured domed cap, white line, printed scale
+const RK_CAP = { red:['#ff8f80','#d23a2c','#6c140e'], blue:['#a9c8f0','#3d6fb0','#1b3558'], grey:['#d8dde2','#8a939c','#3c4248'] };
+function makeRetroKnob(parent, label, cc, init, color, bipolar, tag){
+  const C = 60, R = 34, P = Math.PI;
+  const pt = (a, r) => [C + Math.sin(a)*r, C - Math.cos(a)*r];
+  const id = 'rk' + color;
+  if (!document.getElementById(id)){ const [a,b,c] = RK_CAP[color];
+    document.querySelector('svg defs').insertAdjacentHTML('beforeend',
+      `<radialGradient id="${id}" cx="42%" cy="34%" r="70%"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`); }
+  if (!document.getElementById('rkSkirt')) document.querySelector('svg defs').insertAdjacentHTML('beforeend',
+    `<radialGradient id="rkSkirt" cx="45%" cy="38%" r="65%"><stop offset="0" stop-color="#4a4e53"/><stop offset=".75" stop-color="#26292c"/><stop offset="1" stop-color="#0e0f10"/></radialGradient>`);
+  let scale = '', flutes = '';
+  for (let i=0;i<=10;i++){ const a = -2.356 + i*0.4712, [x1,y1] = pt(a, R+5), [x2,y2] = pt(a, R+(i%5 ? 9 : 12));
+    scale += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#f4f1ea" stroke-width="${i%5 ? 1.2 : 1.8}"/>`;
+    if (i % 5 === 0){ const [tx,ty] = pt(a, R+21); const t = bipolar ? ['−','0','+'][i/5] : ['0','5','10'][i/5];
+      scale += `<text x="${tx}" y="${ty+4}" fill="#f4f1ea" font-size="11" font-weight="700" text-anchor="middle" font-family="Helvetica,Arial">${t}</text>`; } }
+  for (let i=0;i<24;i++){ const t = i*15*P/180, [a1,b1] = pt(t, R*.72), [a2,b2] = pt(t, R*.99);
+    flutes += `<line x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}" stroke="#000" stroke-opacity=".55" stroke-width="2.6"/>`; }
+  const el = document.createElement('div'); el.className = 'rk';
+  el.innerHTML = `<svg viewBox="0 0 120 120">${scale}
+      <ellipse cx="${C+3}" cy="${C+7}" rx="${R}" ry="${R}" fill="#000" opacity=".6" filter="url(#mkShadow)"/>
+      <circle cx="${C}" cy="${C}" r="${R}" fill="url(#rkSkirt)" stroke="#0a0b0c" stroke-width="1"/>
+      <g class="rot">${flutes}<line x1="${C}" y1="${C-R*.70}" x2="${C}" y2="${C-R*.98}" stroke="#f4f1ea" stroke-width="3.4" stroke-linecap="butt"/></g>
+      <circle cx="${C}" cy="${C+1.5}" r="${R*.64}" fill="#000" opacity=".5"/>
+      <circle cx="${C}" cy="${C}" r="${R*.62}" fill="url(#${id})"/>
+      <ellipse cx="${C-R*.16}" cy="${C-R*.22}" rx="${R*.26}" ry="${R*.16}" fill="#fff" opacity=".28"/>
+      <g class="rot"><circle cx="${C}" cy="${C-R*.42}" r="2.6" fill="#f4f1ea" opacity=".9"/></g>
+    </svg><div class="kl">${label}</div><div class="kv">${init}</div>`;
+  parent.appendChild(el);
+  let v = init;
+  const draw = () => { if (el.querySelector('input.inl')) return; const a = -135 + v/127*270;
+    el.querySelectorAll('.rot').forEach(g => g.setAttribute('transform', `rotate(${a} ${C} ${C})`));
+    el.querySelector('.kv').textContent = bipolar ? (v-64 > 0 ? '+' : '') + (v-64) : v; };
+  draw();
+  const w = { tag, set(x){ v = x; draw(); } };
+  knobDrag(el, cc, init, () => v, x => { v = x; draw(); ccOut(cc, v, w); }, bipolar ? 64 : 0);
+  addCC(cc, w);
+}
+// Starship (LCARS style) knob: a round segmented gauge with the value in the middle
+function makeLcarsKnob(parent, label, cc, init, bipolar, tag){
+  const C = 60, P = Math.PI, N = 27, r1 = 40, r2 = 54;
+  const pt = (a, r) => [C + Math.sin(a)*r, C - Math.cos(a)*r];
+  let segs = '';
+  for (let i=0;i<N;i++){ const a0 = -2.356 + i*4.712/N + 0.03, a1 = -2.356 + (i+1)*4.712/N - 0.03;
+    const [x0,y0] = pt(a0,r2), [x1,y1] = pt(a1,r2), [x2,y2] = pt(a1,r1), [x3,y3] = pt(a0,r1);
+    segs += `<path data-i="${i}" d="M${x0} ${y0} A${r2} ${r2} 0 0 1 ${x1} ${y1} L${x2} ${y2} A${r1} ${r1} 0 0 0 ${x3} ${y3} Z"/>`; }
+  const el = document.createElement('div'); el.className = 'lk';
+  el.innerHTML = `<svg viewBox="0 0 120 120"><g class="sg">${segs}</g>
+      <circle cx="${C}" cy="${C}" r="34" fill="#000" stroke="#9999FF" stroke-width="3"/>
+      <path d="M${C-20} ${C+44} h40" stroke="#CC99CC" stroke-width="8" stroke-linecap="round"/>
+    </svg><div class="kv">${init}</div><div class="kl">${label}</div>`;
+  parent.appendChild(el);
+  const paths = [...el.querySelectorAll('.sg path')];
+  let v = init;
+  const draw = () => { if (el.querySelector('input.inl')) return;
+    const k = v/127*(N-1), mid = (N-1)/2;
+    paths.forEach((p, i) => { const on = bipolar ? (k >= mid ? (i >= mid && i <= k+0.5) : (i <= mid && i >= k-0.5)) : i <= k+0.5;
+      p.setAttribute('fill', on ? (Math.abs(i-k) < 0.6 ? '#FFCC99' : '#FF9900') : '#3a2a10'); });
+    el.querySelector('.kv').textContent = bipolar ? (v-64 > 0 ? '+' : '') + (v-64) : v; };
+  draw();
+  const w = { tag, set(x){ v = x; draw(); } };
+  knobDrag(el, cc, init, () => v, x => { v = x; draw(); ccOut(cc, v, w); }, bipolar ? 64 : 0, true);
+  addCC(cc, w);
+}
 function makeFader(parent, label, cc, init, cls, tag){
   const w0 = document.createElement('div'); w0.className = cls === 'vf' ? 'mfader' : 'vs';
   w0.innerHTML = cls === 'vf' ? `<input class="vf" type="range" min="0" max="127" value="${init}"><div class="kl">${label}</div>`
@@ -1335,19 +1727,28 @@ const KNOBS_A = [['Cutoff',74,'green','bi'],['Resonance',71,'green','bi'],['EG I
     const host = cc === 72 ? $('#cpAmp') : $('#cpFilter');
     makeMackieKnob(host, l, cc, 64, col, sc, 'mA');
     makeScgKnob(host, l, cc, 64, {74:0x2F86E0, 71:0x7F8B98, 79:0x35A85A, 72:0xE3AE3C}[cc], true, 'sA');   // freq blue, Q grey, amount green, time amber
+    makePadKnob(host, l, cc, 64, true, 'pA');
+    makeRetroKnob(host, l, cc, 64, {74:'red', 71:'blue', 79:'blue', 72:'grey'}[cc], true, 'rA');
+    makeLcarsKnob(host, l, cc, 64, true, 'lA');
   });
   buildKnobsB();
   [['Volume',7,127],['Expression',11,127],['Pan',10,64]].forEach(([l,cc,init]) => makeFader($('#levelSliders'), l, cc, init, '', 'flatL'));
   makeMackieKnob($('#cpOut'), 'Pan', 10, 64, 'white', 'pan', 'mO');
   makeScgKnob($('#cpOut'), 'Pan', 10, 64, 0x7F8B98, true, 'sO');
+  makePadKnob($('#cpOut'), 'Pan', 10, 64, true, 'pO');
+  makeRetroKnob($('#cpOut'), 'Pan', 10, 64, 'grey', true, 'rO');
+  makeLcarsKnob($('#cpOut'), 'Pan', 10, 64, true, 'lO');
   makeFader($('#cpOut'), 'Volume', 7, 127, 'vf', 'mO');
   makeFader($('#cpOut'), 'Expr', 11, 127, 'vf', 'mO');
 })();
 function buildKnobsB(){
-  dropCC('flatB'); dropCC('mB'); dropCC('sB');
+  dropCC('flatB'); dropCC('mB'); dropCC('sB'); dropCC('pB'); dropCC('rB'); dropCC('lB');
   const B = $('#knobsB'), M = $('#cpAssign'); B.innerHTML = ''; M.innerHTML = '';
   cfg.knobB.forEach((cc,i) => { makeKnob(B, 'Knob '+(i+1)+'-B', cc, 64, 'flatB'); makeMackieKnob(M, (i+1)+'-B · CC'+cc, cc, 64, 'yellow', 'bi', 'mB');
-    makeScgKnob(M, 'Knob '+(i+1)+'-B', cc, 64, 0xD8453B, true, 'sB'); });
+    makeScgKnob(M, 'Knob '+(i+1)+'-B', cc, 64, 0xD8453B, true, 'sB');
+    makePadKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'pB');
+    makeRetroKnob(M, 'Knob '+(i+1)+'-B', cc, 64, 'grey', true, 'rB');
+    makeLcarsKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'lB'); });
 }
 function toggleBtn(id, cc){
   const b = $(id); let on = false;
