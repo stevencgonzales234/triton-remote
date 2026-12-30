@@ -1034,6 +1034,112 @@ html[data-theme=nixie] .nk{display:flex !important}
 .nk .kv{font-family:"Courier New",monospace;font-size:16px;color:#ffcf9a;text-shadow:0 0 1px #fff4e0, 0 0 4px #ffb060, 0 0 9px #ff6a10, 0 0 18px #ff4a00;border:1px solid #b89a4a;border-radius:4px;padding:0 8px;min-width:48px;text-align:center;margin-top:3px;
   background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 40%),radial-gradient(circle at 2px 2px, rgba(255,140,60,.10) 0 .8px, transparent 1.2px) 0 0/5px 5px,#0b0705}
 
+/* ======================= STEAMPUNK THEME (riveted brass, copper, leather, gauges, valve wheels, sight glasses) ======================= */
+html[data-theme=steampunk]{--sp-br:#c9963a;--sp-cu:#b8683c;--sp-ink:#2a1a0e;--sp-iv:#f1e6c8;--sp-am:#ffb340}
+html[data-theme=steampunk] body{background-color:#2a1a10;font-family:Georgia,"Baskerville","Times New Roman",serif;color:var(--sp-iv);
+  background-image:radial-gradient(ellipse at 30% 20%,rgba(255,200,140,.08),transparent 60%),
+    repeating-radial-gradient(circle at 20% 30%,rgba(0,0,0,.05) 0 2px,transparent 2px 5px),
+    repeating-linear-gradient(87deg,rgba(255,220,180,.025) 0 3px,transparent 3px 11px),linear-gradient(180deg,#3a2416,#1e120a)}
+html[data-theme=steampunk] header{position:relative;background:linear-gradient(180deg,#4a2e1a,#2a170c);border-bottom:4px solid transparent;border-image:linear-gradient(180deg,#f6dc96 0%,#d4a845 22%,#a8782a 55%,#c89a44 78%,#6e4a14 100%) 1;box-shadow:0 4px 10px #000c}
+html[data-theme=steampunk] header::after{content:"";position:absolute;right:16px;top:50%;width:150px;height:64px;margin-top:-32px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20150%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f3d58a%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23b8862f%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%236b4612%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22c%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f0b48a%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23b0623a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235a2a12%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon%20points%3D%2240.0%2C7.0%2043.9%2C2.3%2047.8%2C3.0%2049.6%2C8.9%2052.5%2C10.3%2058.3%2C8.2%2061.2%2C10.8%2059.8%2C16.8%2061.7%2C19.5%2067.7%2C20.5%2069.0%2C24.2%2064.8%2C28.7%2065.0%2C32.0%2069.7%2C35.9%2069.0%2C39.8%2063.1%2C41.6%2061.7%2C44.5%2063.8%2C50.3%2061.2%2C53.2%2055.2%2C51.8%2052.5%2C53.7%2051.5%2C59.7%2047.8%2C61.0%2043.3%2C56.8%2040.0%2C57.0%2036.1%2C61.7%2032.2%2C61.0%2030.4%2C55.1%2027.5%2C53.7%2021.7%2C55.8%2018.8%2C53.2%2020.2%2C47.2%2018.3%2C44.5%2012.3%2C43.5%2011.0%2C39.8%2015.2%2C35.3%2015.0%2C32.0%2010.3%2C28.1%2011.0%2C24.2%2016.9%2C22.4%2018.3%2C19.5%2016.2%2C13.7%2018.8%2C10.8%2024.8%2C12.2%2027.5%2C10.3%2028.5%2C4.3%2032.2%2C3.0%2036.7%2C7.2%22%20fill%3D%22url%28%23b%29%22%20stroke%3D%22%234a2e0a%22%20stroke-width%3D%221.5%22/%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2232%22%20r%3D%2220.5%22%20fill%3D%22%232a1a0e%22%20stroke%3D%22%234a2e0a%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%2240%22%20y1%3D%2232%22%20x2%3D%2240.0%22%20y2%3D%2212.0%22%20stroke%3D%22%234a2e0a%22%20stroke-width%3D%224%22/%3E%3Cline%20x1%3D%2240%22%20y1%3D%2232%22%20x2%3D%2257.3%22%20y2%3D%2222.0%22%20stroke%3D%22%234a2e0a%22%20stroke-width%3D%224%22/%3E%3Cline%20x1%3D%2240%22%20y1%3D%2232%22%20x2%3D%2257.3%22%20y2%3D%2242.0%22%20stroke%3D%22%234a2e0a%22%20stroke-width%3D%224%22/%3E%3Cline%20x1%3D%2240%22%20y1%3D%2232%22%20x2%3D%2240.0%22%20y2%3D%2252.0%22%20stroke%3D%22%234a2e0a%22%20stroke-width%3D%224%22/%3E%3Cline%20x1%3D%2240%22%20y1%3D%2232%22%20x2%3D%2222.7%22%20y2%3D%2242.0%22%20stroke%3D%22%234a2e0a%22%20stroke-width%3D%224%22/%3E%3Cline%20x1%3D%2240%22%20y1%3D%2232%22%20x2%3D%2222.7%22%20y2%3D%2222.0%22%20stroke%3D%22%234a2e0a%22%20stroke-width%3D%224%22/%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2232%22%20r%3D%227.5%22%20fill%3D%22url%28%23b%29%22%20stroke%3D%22%234a2e0a%22/%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2232%22%20r%3D%224%22%20fill%3D%22%231a0f07%22/%3E%3Cpolygon%20points%3D%2297.0%2C5.0%20100.6%2C1.3%20104.2%2C2.3%20105.5%2C7.3%20107.9%2C9.0%20113.1%2C8.5%20115.2%2C11.5%20113.0%2C16.2%20113.7%2C19.0%20118.0%2C22.0%20117.7%2C25.6%20113.0%2C27.8%20111.7%2C30.5%20113.1%2C35.5%20110.5%2C38.1%20105.5%2C36.7%20102.8%2C38.0%20100.6%2C42.7%2097.0%2C43.0%2094.0%2C38.7%2091.2%2C38.0%2086.5%2C40.2%2083.5%2C38.1%2084.0%2C32.9%2082.3%2C30.5%2077.3%2C29.2%2076.3%2C25.6%2080.0%2C22.0%2080.3%2C19.0%2077.3%2C14.8%2078.8%2C11.5%2084.0%2C11.1%2086.1%2C9.0%2086.5%2C3.8%2089.8%2C2.3%2094.0%2C5.3%22%20fill%3D%22url%28%23c%29%22%20stroke%3D%22%234a220a%22%20stroke-width%3D%221.5%22/%3E%3Ccircle%20cx%3D%2297%22%20cy%3D%2222%22%20r%3D%2213.94%22%20fill%3D%22%232a1a0e%22%20stroke%3D%22%234a220a%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%2297%22%20y1%3D%2222%22%20x2%3D%2297.0%22%20y2%3D%228.4%22%20stroke%3D%22%234a220a%22%20stroke-width%3D%224%22/%3E%3Cline%20x1%3D%2297%22%20y1%3D%2222%22%20x2%3D%22108.8%22%20y2%3D%2215.2%22%20stroke%3D%22%234a220a%22%20stroke-width%3D%224%22/%3E%3Cline%20x1%3D%2297%22%20y1%3D%2222%22%20x2%3D%22108.8%22%20y2%3D%2228.8%22%20stroke%3D%22%234a220a%22%20stroke-width%3D%224%22/%3E%3Cline%20x1%3D%2297%22%20y1%3D%2222%22%20x2%3D%2297.0%22%20y2%3D%2235.6%22%20stroke%3D%22%234a220a%22%20stroke-width%3D%224%22/%3E%3Cline%20x1%3D%2297%22%20y1%3D%2222%22%20x2%3D%2285.2%22%20y2%3D%2228.8%22%20stroke%3D%22%234a220a%22%20stroke-width%3D%224%22/%3E%3Cline%20x1%3D%2297%22%20y1%3D%2222%22%20x2%3D%2285.2%22%20y2%3D%2215.2%22%20stroke%3D%22%234a220a%22%20stroke-width%3D%224%22/%3E%3Ccircle%20cx%3D%2297%22%20cy%3D%2222%22%20r%3D%225.1%22%20fill%3D%22url%28%23c%29%22%20stroke%3D%22%234a220a%22/%3E%3Ccircle%20cx%3D%2297%22%20cy%3D%2222%22%20r%3D%223%22%20fill%3D%22%231a0f07%22/%3E%3Cpolygon%20points%3D%22128.0%2C33.5%20131.1%2C30.3%20134.1%2C31.2%20134.9%2C35.6%20136.8%2C37.2%20141.3%2C37.1%20142.8%2C39.9%20140.3%2C43.6%20140.5%2C46.0%20143.7%2C49.1%20142.8%2C52.1%20138.4%2C52.9%20136.8%2C54.8%20136.9%2C59.3%20134.1%2C60.8%20130.4%2C58.3%20128.0%2C58.5%20124.9%2C61.7%20121.9%2C60.8%20121.1%2C56.4%20119.2%2C54.8%20114.7%2C54.9%20113.2%2C52.1%20115.7%2C48.4%20115.5%2C46.0%20112.3%2C42.9%20113.2%2C39.9%20117.6%2C39.1%20119.2%2C37.2%20119.1%2C32.7%20121.9%2C31.2%20125.6%2C33.7%22%20fill%3D%22url%28%23b%29%22%20stroke%3D%22%234a2e0a%22%20stroke-width%3D%221.5%22/%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2246%22%20r%3D%2210.25%22%20fill%3D%22%232a1a0e%22%20stroke%3D%22%234a2e0a%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%22128%22%20y1%3D%2246%22%20x2%3D%22128.0%22%20y2%3D%2236.0%22%20stroke%3D%22%234a2e0a%22%20stroke-width%3D%224%22/%3E%3Cline%20x1%3D%22128%22%20y1%3D%2246%22%20x2%3D%22136.7%22%20y2%3D%2241.0%22%20stroke%3D%22%234a2e0a%22%20stroke-width%3D%224%22/%3E%3Cline%20x1%3D%22128%22%20y1%3D%2246%22%20x2%3D%22136.7%22%20y2%3D%2251.0%22%20stroke%3D%22%234a2e0a%22%20stroke-width%3D%224%22/%3E%3Cline%20x1%3D%22128%22%20y1%3D%2246%22%20x2%3D%22128.0%22%20y2%3D%2256.0%22%20stroke%3D%22%234a2e0a%22%20stroke-width%3D%224%22/%3E%3Cline%20x1%3D%22128%22%20y1%3D%2246%22%20x2%3D%22119.3%22%20y2%3D%2251.0%22%20stroke%3D%22%234a2e0a%22%20stroke-width%3D%224%22/%3E%3Cline%20x1%3D%22128%22%20y1%3D%2246%22%20x2%3D%22119.3%22%20y2%3D%2241.0%22%20stroke%3D%22%234a2e0a%22%20stroke-width%3D%224%22/%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2246%22%20r%3D%223.75%22%20fill%3D%22url%28%23b%29%22%20stroke%3D%22%234a2e0a%22/%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2246%22%20r%3D%222.5%22%20fill%3D%22%231a0f07%22/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 3px 3px #000)}
+html[data-theme=steampunk] .busy{margin-right:170px;color:var(--sp-am)}
+html[data-theme=steampunk] nav{background:linear-gradient(180deg,#3a2414,#24150b);border-bottom:2px solid #6e4a14}
+html[data-theme=steampunk] .brand{color:#f6dc96;font-variant:small-caps;letter-spacing:.12em;text-shadow:0 1px 0 #000,0 0 6px rgba(255,190,90,.3)}
+html[data-theme=steampunk] .brand small{color:var(--sp-br);font-style:italic}
+/* program display: an ivory instrument card behind glass in a brass bezel */
+html[data-theme=steampunk] .lcd{border:5px solid transparent;border-image:linear-gradient(180deg,#f6dc96 0%,#d4a845 22%,#a8782a 55%,#c89a44 78%,#6e4a14 100%) 1;border-radius:0;background:linear-gradient(160deg,rgba(255,255,255,.4),rgba(255,255,255,0) 35%),radial-gradient(ellipse at 50% 30%,#fbf2da,#eadbb4 70%,#d6c294);
+  box-shadow:inset 0 0 14px rgba(90,60,20,.55),0 0 0 2px #3a2208,0 4px 10px #000}
+html[data-theme=steampunk] .lcd .slot, html[data-theme=steampunk] .lcd .name{font-family:"American Typewriter","Courier New",Courier,serif;color:var(--sp-ink);text-shadow:0 1px 0 rgba(255,255,255,.5)}
+html[data-theme=steampunk] .lcd .slot{color:#8a2a10}
+html[data-theme=steampunk] .lcd .mode{color:#6e4a14;font-variant:small-caps;font-style:italic}
+/* riveted leather-backed panels with brass edging */
+html[data-theme=steampunk] .card{position:relative;background:linear-gradient(180deg,#4a2c1a,#2e1a0e);border:3px solid transparent;border-image:linear-gradient(180deg,#f6dc96 0%,#d4a845 22%,#a8782a 55%,#c89a44 78%,#6e4a14 100%) 1;border-radius:0;
+  box-shadow:inset 0 0 0 1px #000,inset 0 0 24px rgba(0,0,0,.6),0 8px 16px #000c}
+html[data-theme=steampunk] .card::before{content:"";position:absolute;inset:8px;pointer-events:none;background:
+  radial-gradient(circle,#f6dc96 0 1.6px,#8a5e1a 2.6px,transparent 3.3px) 0 0/8px 8px no-repeat,
+  radial-gradient(circle,#f6dc96 0 1.6px,#8a5e1a 2.6px,transparent 3.3px) 100% 0/8px 8px no-repeat,
+  radial-gradient(circle,#f6dc96 0 1.6px,#8a5e1a 2.6px,transparent 3.3px) 0 100%/8px 8px no-repeat,
+  radial-gradient(circle,#f6dc96 0 1.6px,#8a5e1a 2.6px,transparent 3.3px) 100% 100%/8px 8px no-repeat}
+html[data-theme=steampunk] .card h2{display:inline-block;color:var(--sp-ink);font-variant:small-caps;letter-spacing:.1em;font-size:15px;padding:3px 14px;margin-left:10px;
+  background:linear-gradient(180deg,#f6dc96 0%,#d4a845 22%,#a8782a 55%,#c89a44 78%,#6e4a14 100%);border:1px solid #4a2e0a;border-radius:2px;box-shadow:inset 0 1px 0 #fff6,0 2px 3px #000;text-shadow:0 1px 0 rgba(255,240,200,.6)}
+html[data-theme=steampunk] .card h2 .note{color:#3a2208;font-style:italic}
+html[data-theme=steampunk] .card h3{color:#f6dc96;font-variant:small-caps}
+html[data-theme=steampunk] .note{color:#d8c49c;font-style:italic}
+html[data-theme=steampunk] .pc{background:linear-gradient(180deg,#3a2414,#26160b);border:1px solid #6e4a14;border-radius:3px;box-shadow:inset 0 1px 0 #ffffff14,inset 0 0 10px #0008}
+html[data-theme=steampunk] .pc .top{color:#f1e6c8;font-variant:small-caps;font-size:13px;letter-spacing:.05em}
+/* values on small ivory gauge plaques */
+html[data-theme=steampunk] .pc .top b{font-family:"American Typewriter","Courier New",serif;color:var(--sp-ink);background:radial-gradient(ellipse at 50% 30%,#fbf2da,#eadbb4 70%,#d6c294);border:2px solid var(--sp-br);border-radius:3px;padding:0 6px;
+  box-shadow:inset 0 1px 3px rgba(90,60,20,.6),0 1px 2px #000}
+html[data-theme=steampunk] .pc .top b:empty{display:none}
+html[data-theme=steampunk] .pc.chg{border-color:var(--sp-am);box-shadow:0 0 8px rgba(255,179,64,.45),inset 0 0 10px #0008}
+html[data-theme=steampunk] select, html[data-theme=steampunk] input[type=text], html[data-theme=steampunk] input[type=number], html[data-theme=steampunk] input[type=search]{background:radial-gradient(ellipse at 50% 30%,#fbf2da,#eadbb4 70%,#d6c294);background-color:#f1e6c8;color:var(--sp-ink);border:2px solid var(--sp-br);border-radius:3px;
+  font-family:"American Typewriter","Courier New",serif;box-shadow:inset 0 1px 3px rgba(90,60,20,.6)}
+html[data-theme=steampunk] select option{background-color:#f1e6c8;color:#2a1a0e} html[data-theme=steampunk] select option:checked{background-color:#b8683c;color:#fff}
+html[data-theme=steampunk] .strip, html[data-theme=steampunk] .plist button{background:linear-gradient(180deg,#3a2414,#26160b);border:1px solid #6e4a14;border-radius:3px;color:var(--sp-iv)}
+html[data-theme=steampunk] .plist button .n{font-family:"American Typewriter","Courier New",serif;color:#f6dc96}
+html[data-theme=steampunk] .plist button.cur{border-color:var(--sp-am);box-shadow:inset 0 0 12px rgba(255,179,64,.35)}
+html[data-theme=steampunk] .plist mark{background:#f6dc96;color:#2a1a0e}
+html[data-theme=steampunk] .hex .b{background:#f1e6c8;color:#2a1a0e} html[data-theme=steampunk] .log{background:#f1e6c8;color:#2a1a0e;font-family:"American Typewriter","Courier New",serif}
+/* brass push-plates; the engaged one sinks into copper with an amber jewel */
+html[data-theme=steampunk] .btn, html[data-theme=steampunk] .seg button, html[data-theme=steampunk] .tg button, html[data-theme=steampunk] .pages button, html[data-theme=steampunk] nav button, html[data-theme=steampunk] .pc .sl button{position:relative;background:linear-gradient(180deg,#f6dc96 0%,#d4a845 22%,#a8782a 55%,#c89a44 78%,#6e4a14 100%);border:1px solid #4a2e0a;border-radius:3px;color:var(--sp-ink);
+  font-family:Georgia,serif;font-variant:small-caps;font-weight:700;letter-spacing:.06em;font-size:14px;text-shadow:0 1px 0 rgba(255,240,200,.6);
+  box-shadow:inset 0 1px 0 #fff8,inset 0 -2px 3px #0005,0 3px 0 #3a2208,0 5px 7px #000a}
+html[data-theme=steampunk] .btn:active, html[data-theme=steampunk] .tg button:active, html[data-theme=steampunk] .pc .sl button:active, html[data-theme=steampunk] .seg button:active, html[data-theme=steampunk] nav button:active{transform:translateY(2px);box-shadow:inset 0 2px 4px #0008,0 1px 0 #3a2208}
+html[data-theme=steampunk] .seg{border:0;gap:6px;background:none;overflow:visible}
+html[data-theme=steampunk] .btn.primary, html[data-theme=steampunk] .seg button.active, html[data-theme=steampunk] .tg button.active, html[data-theme=steampunk] .pages button.active, html[data-theme=steampunk] nav button.active, html[data-theme=steampunk] .btn.on{background:linear-gradient(180deg,#f3be96 0%,#c97a4a 25%,#9a4f28 60%,#b8683c 80%,#5a2a12 100%);color:#fff1dc;text-shadow:0 1px 1px #000;
+  transform:translateY(2px);box-shadow:inset 0 2px 5px #0009,0 1px 0 #3a2208;padding-left:26px}
+html[data-theme=steampunk] .btn.primary::before, html[data-theme=steampunk] .seg button.active::before, html[data-theme=steampunk] .tg button.active::before, html[data-theme=steampunk] .pages button.active::before, html[data-theme=steampunk] nav button.active::before, html[data-theme=steampunk] .btn.on::before{content:"";position:absolute;left:9px;top:50%;
+  width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c0,#ffb340 45%,#a85a00);box-shadow:0 0 0 1.5px #6e4a14,0 0 8px #ffb340}
+html[data-theme=steampunk] .btn.warn{background:linear-gradient(180deg,#f3be96 0%,#c97a4a 25%,#9a4f28 60%,#b8683c 80%,#5a2a12 100%);color:#fff1dc;text-shadow:0 1px 1px #000}
+html[data-theme=steampunk] .btn:disabled{opacity:.45}
+html[data-theme=steampunk] #sw1, html[data-theme=steampunk] #sw2, html[data-theme=steampunk] #damper, html[data-theme=steampunk] #sost{min-height:56px}
+html[data-theme=steampunk] .rightcol .card:last-child .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* sliders: glass sight-tube of glowing amber on a brass rail, with a brass lever knob */
+html[data-theme=steampunk] input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:34px}
+html[data-theme=steampunk] input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;border:2px solid #8a5e1a;box-shadow:0 0 0 1px #3a2208,0 2px 3px #000;
+  background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 70%,rgba(255,255,255,.15)),
+    linear-gradient(180deg,#ffd27a,#ff9a1a 50%,#b35a00) 0 0/var(--pct,50%) 100% no-repeat,linear-gradient(180deg,#1a100a,#3a2414)}
+html[data-theme=steampunk] input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-7px;border-radius:50%;border:1px solid #3a2208;
+  background:radial-gradient(circle at 50% 50%,#2a1a0e 0 2px,transparent 2.5px),radial-gradient(circle at 35% 30%,#fff3c0,#d4a845 40%,#8a5e1a 80%,#4a2e0a);box-shadow:0 3px 5px #000c}
+html[data-theme=steampunk] input[type=range]::-moz-range-track{height:12px;border-radius:6px;background:#2a1a0e;border:2px solid #8a5e1a}
+html[data-theme=steampunk] input[type=range]::-moz-range-progress{height:12px;border-radius:6px;background:linear-gradient(180deg,#ffd27a,#ff9a1a 50%,#b35a00)}
+html[data-theme=steampunk] input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;border:1px solid #3a2208;background:radial-gradient(circle at 35% 30%,#fff3c0,#d4a845 40%,#8a5e1a 80%)}
+html[data-theme=steampunk] input.vf{width:36px;height:150px;writing-mode:vertical-lr;direction:rtl}
+html[data-theme=steampunk] .strip input.vf{height:140px;margin:0 auto}
+html[data-theme=steampunk] input.vf::-webkit-slider-runnable-track{width:14px;height:100%;
+  background:linear-gradient(90deg,rgba(255,255,255,.45),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 70%,rgba(255,255,255,.15)),
+    linear-gradient(90deg,#ffd27a,#ff9a1a 50%,#b35a00) 0 100%/100% var(--pct,50%) no-repeat,linear-gradient(90deg,#1a100a,#3a2414)}
+html[data-theme=steampunk] input.vf::-webkit-slider-thumb{margin-top:0;margin-left:-7px}
+html[data-theme=steampunk] .cps{border-left:2px solid #6e4a14;box-shadow:-1px 0 0 #000}
+html[data-theme=steampunk] .cps:first-child{border-left:0;box-shadow:none}
+html[data-theme=steampunk] .cpt{display:inline-block;background:linear-gradient(180deg,#f6dc96 0%,#d4a845 22%,#a8782a 55%,#c89a44 78%,#6e4a14 100%);color:var(--sp-ink);border:1px solid #4a2e0a;border-radius:2px;box-shadow:inset 0 1px 0 #fff6,0 2px 3px #000;
+  font-variant:small-caps;letter-spacing:.1em;font-weight:700;padding:2px 12px;text-shadow:0 1px 0 rgba(255,240,200,.6)}
+html[data-theme=steampunk] .mfader .kl{color:#f1e6c8;font-variant:small-caps;letter-spacing:.06em}
+html[data-theme=steampunk] .xy, html[data-theme=steampunk] .ribbon{border:4px solid transparent;border-image:linear-gradient(180deg,#f6dc96 0%,#d4a845 22%,#a8782a 55%,#c89a44 78%,#6e4a14 100%) 1;border-radius:0;box-shadow:inset 0 0 14px rgba(90,60,20,.6),0 3px 6px #000;
+  background:repeating-linear-gradient(0deg,rgba(110,74,20,.25) 0 1px,transparent 1px 25%),repeating-linear-gradient(90deg,rgba(110,74,20,.25) 0 1px,transparent 1px 25%),radial-gradient(ellipse at 50% 30%,#fbf2da,#eadbb4 70%,#d6c294)}
+html[data-theme=steampunk] .xy .lab{color:#6e4a14;font-style:italic}
+html[data-theme=steampunk] .xy .dot{background:radial-gradient(circle at 35% 30%,#fff3c0,#d4a845 40%,#8a5e1a 80%,#4a2e0a);box-shadow:0 3px 5px #000a;border:1px solid #3a2208}
+html[data-theme=steampunk] .ribbon .mark{background:#b8683c;box-shadow:0 0 8px #ffb340}
+html[data-theme=steampunk] .key.w{background:linear-gradient(180deg,#e8dcbc,#fbf2da 75%,#d6c294);box-shadow:inset 0 -5px 0 #bca878,0 2px 3px #000}
+html[data-theme=steampunk] .key.b{background:linear-gradient(180deg,#1a0f07,#4a2e1a 85%,#1a0f07)}
+html[data-theme=steampunk] .key.down.w, html[data-theme=steampunk] .key.down.b{background:linear-gradient(180deg,#f3be96 0%,#c97a4a 25%,#9a4f28 60%,#b8683c 80%,#5a2a12 100%)}
+html[data-theme=steampunk] #octLbl{background:radial-gradient(ellipse at 50% 30%,#fbf2da,#eadbb4 70%,#d6c294);color:#2a1a0e;border:2px solid var(--sp-br)}
+html[data-theme=steampunk] dialog{background:#2e1a0e;color:#f1e6c8;border:3px solid #c9963a;border-radius:0}
+html[data-theme=steampunk] input.inl{background:#fbf2da;color:#2a1a0e;border-color:#b8683c}
+html[data-theme=steampunk] #consolePanel{display:block}
+html[data-theme=steampunk] .flatOnly{display:none !important}
+html[data-theme=steampunk] .perf{grid-template-columns:1fr}
+html[data-theme=steampunk] .perf > .rightcol{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px;align-items:start}
+html[data-theme=steampunk] .cpk{align-items:flex-start}
+html[data-theme=steampunk] .pc .tg button.active{border-color:#3a2208}
+.stk{display:none !important}
+html[data-theme=steampunk] .stk{display:flex !important}
+.stk{flex-direction:column;align-items:center;touch-action:none;width:90px}
+.stk svg{width:88px;height:88px;overflow:visible;filter:drop-shadow(0 4px 4px #000)}
+.stk .kl{font-family:Georgia,serif;font-size:13px;font-variant:small-caps;letter-spacing:.06em;color:#f1e6c8;white-space:nowrap}
+.stk .kv{font-family:"American Typewriter","Courier New",serif;font-size:15px;color:#2a1a0e;border:2px solid #c9963a;border-radius:3px;padding:0 8px;min-width:46px;text-align:center;margin-top:3px;
+  background:radial-gradient(ellipse at 50% 30%,#fbf2da,#eadbb4 70%,#d6c294);box-shadow:inset 0 1px 3px rgba(90,60,20,.6),0 1px 2px #000}
+
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;max-width:560px;width:92%}
 dialog::backdrop{background:#000a}
 @media (max-width:900px){.perf,.grid2{grid-template-columns:1fr}.plist{grid-template-columns:repeat(2,1fr)}.mixer{grid-template-columns:repeat(4,1fr)}}
@@ -1285,8 +1391,8 @@ dialog::backdrop{background:#000a}
     </div>
     <div class="card">
       <h2>Appearance</h2>
-      <div class="seg" id="themeSeg"><button data-theme="studio">Studio (flat)</button><button data-theme="console">Console (3D)</button><button data-theme="scg">SCG</button><button data-theme="pad">Pad Controller</button><button data-theme="vintage">Vintage Desk</button><button data-theme="lcars">Starship</button><button data-theme="legacy">Grid (Legacy)</button><button data-theme="grid82">Grid '82</button><button data-theme="classic">Classic Bridge</button><button data-theme="extreme">Triton Extreme</button><button data-theme="nixie">Nixie</button></div>
-      <p class="note">Console gives mixer-style knobs, raised sliders and panel-style buttons. SCG matches the VO 5-Band Engineering EQ plug-in. Pad Controller looks like a popular compact pad-and-knob MIDI controller. Vintage Desk is styled after a classic British recording console. Starship is an LCARS-style starship computer display. The two Grid themes take their look from the digital world of the 1982 film and its 2010 sequel. Classic Bridge is styled after a 1960s TV starship bridge. Triton Extreme matches the keyboard itself. Nixie uses glowing nixie tubes, neon bargraphs and Bakelite knobs.</p>
+      <div class="seg" id="themeSeg"><button data-theme="studio">Studio (flat)</button><button data-theme="console">Console (3D)</button><button data-theme="scg">SCG</button><button data-theme="pad">Pad Controller</button><button data-theme="vintage">Vintage Desk</button><button data-theme="lcars">Starship</button><button data-theme="legacy">Grid (Legacy)</button><button data-theme="grid82">Grid '82</button><button data-theme="classic">Classic Bridge</button><button data-theme="extreme">Triton Extreme</button><button data-theme="nixie">Nixie</button><button data-theme="steampunk">Steampunk</button></div>
+      <p class="note">Console gives mixer-style knobs, raised sliders and panel-style buttons. SCG matches the VO 5-Band Engineering EQ plug-in. Pad Controller looks like a popular compact pad-and-knob MIDI controller. Vintage Desk is styled after a classic British recording console. Starship is an LCARS-style starship computer display. The two Grid themes take their look from the digital world of the 1982 film and its 2010 sequel. Classic Bridge is styled after a 1960s TV starship bridge. Triton Extreme matches the keyboard itself. Nixie uses glowing nixie tubes, neon bargraphs and Bakelite knobs. Steampunk is riveted brass and copper with gauges and valve wheels.</p>
     </div>
     <div class="card">
       <h2>Editing</h2>
@@ -2320,6 +2426,45 @@ function makeNixieKnob(parent, label, cc, init, bipolar, tag){
   knobDrag(el, cc, init, () => v, x => { v = x; draw(); ccOut(cc, v, w); }, bipolar ? 64 : 0);
   addCC(cc, w);
 }
+// Steampunk knob: a brass valve handwheel over an ivory pressure-gauge dial with a red needle
+function makeSteamKnob(parent, label, cc, init, bipolar, tag){
+  const C = 60, P = Math.PI, RD = 46;
+  const pt = (a, r) => [C + Math.sin(a)*r, C - Math.cos(a)*r];
+  if (!document.getElementById('stBrass')) document.querySelector('svg defs').insertAdjacentHTML('beforeend',
+    `<linearGradient id="stBrass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".35" stop-color="#d4a845"/><stop offset=".7" stop-color="#8a5e1a"/><stop offset="1" stop-color="#4a2e0a"/></linearGradient>
+     <radialGradient id="stIvory" cx="50%" cy="35%" r="65%"><stop offset="0" stop-color="#fdf6e2"/><stop offset=".75" stop-color="#eadbb4"/><stop offset="1" stop-color="#c8b080"/></radialGradient>
+     <radialGradient id="stHub" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffe0b8"/><stop offset=".5" stop-color="#b8683c"/><stop offset="1" stop-color="#4a220a"/></radialGradient>`);
+  let marks = '';
+  for (let i=0;i<=20;i++){ const a = -2.356 + i*0.2356, big = i%5 === 0, [x1,y1] = pt(a, RD-3), [x2,y2] = pt(a, RD-(big ? 10 : 6));
+    marks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${i >= 17 ? '#a01a0a' : '#2a1a0e'}" stroke-width="${big ? 1.8 : 1}"/>`; }
+  const red = (() => { const [x0,y0] = pt(2.356-0.7, RD-5), [x1,y1] = pt(2.356, RD-5); return `M${x0} ${y0} A${RD-5} ${RD-5} 0 0 1 ${x1} ${y1}`; })();
+  let wheel = `<circle cx="${C}" cy="${C}" r="24" fill="none" stroke="url(#stBrass)" stroke-width="6"/>`;
+  for (let k=0;k<5;k++){ const a = k*2*P/5, [x,y] = pt(a, 24), [bx,by] = pt(a, 27);
+    wheel += `<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" stroke="#4a2e0a" stroke-width="6" stroke-linecap="round"/><line x1="${C}" y1="${C}" x2="${x}" y2="${y}" stroke="url(#stBrass)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="${bx}" cy="${by}" r="4.2" fill="url(#stBrass)" stroke="#4a2e0a" stroke-width="1"/>`; }
+  const el = document.createElement('div'); el.className = 'stk';
+  el.innerHTML = `<svg viewBox="0 0 120 120">
+      <circle cx="${C}" cy="${C}" r="${RD+8}" fill="url(#stBrass)" stroke="#3a2208" stroke-width="1.5"/>
+      ${[0,1,2,3].map(k => { const [x,y] = pt(P/4 + k*P/2, RD+4); return `<circle cx="${x}" cy="${y}" r="2" fill="#fff0b8" stroke="#6e4a14" stroke-width=".8"/>`; }).join('')}
+      <circle cx="${C}" cy="${C}" r="${RD}" fill="url(#stIvory)" stroke="#6e4a14" stroke-width="1.5"/>
+      <path d="${red}" fill="none" stroke="#a01a0a" stroke-width="3" opacity=".8"/>
+      ${marks}
+      <g class="ndl"><path d="M${C-2.5} ${C} L${C} ${C-RD+7} L${C+2.5} ${C} Z" fill="#a01a0a"/></g>
+      <g class="rot">${wheel}</g>
+      <circle cx="${C}" cy="${C}" r="7" fill="url(#stHub)" stroke="#3a1a08" stroke-width="1"/>
+      <path d="M${C-RD+8} ${C-14} A${RD-6} ${RD-6} 0 0 1 ${C+12} ${C-RD+7}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+    </svg><div class="kl">${label}</div><div class="kv">${init}</div>`;
+  parent.appendChild(el);
+  let v = init;
+  const draw = () => { if (el.querySelector('input.inl')) return; const a = -135 + v/127*270;
+    el.querySelector('.ndl').setAttribute('transform', `rotate(${a} ${C} ${C})`);
+    el.querySelector('.rot').setAttribute('transform', `rotate(${a*1.6} ${C} ${C})`);
+    el.querySelector('.kv').textContent = bipolar ? (v-64 > 0 ? '+' : '') + (v-64) : v; };
+  draw();
+  const w = { tag, set(x){ v = x; draw(); } };
+  knobDrag(el, cc, init, () => v, x => { v = x; draw(); ccOut(cc, v, w); }, bipolar ? 64 : 0);
+  addCC(cc, w);
+}
 function makeFader(parent, label, cc, init, cls, tag){
   const w0 = document.createElement('div'); w0.className = cls === 'vf' ? 'mfader' : 'vs';
   w0.innerHTML = cls === 'vf' ? `<input class="vf" type="range" min="0" max="127" value="${init}"><div class="kl">${label}</div>`
@@ -2341,7 +2486,7 @@ const KNOBS_A = [['Cutoff',74,'green','bi'],['Resonance',71,'green','bi'],['EG I
     makePadKnob(host, l, cc, 64, true, 'pA');
     makeRetroKnob(host, l, cc, 64, {74:'red', 71:'blue', 79:'blue', 72:'grey'}[cc], true, 'rA');
     makeLcarsKnob(host, l, cc, 64, true, 'lA');
-    makeLegacyKnob(host, l, cc, 64, true, 'tA'); make82Knob(host, l, cc, 64, true, 'oA'); makeClassicKnob(host, l, cc, 64, true, 'cA'); makeExtremeKnob(host, l, cc, 64, true, 'xA'); makeNixieKnob(host, l, cc, 64, true, 'nA');
+    makeLegacyKnob(host, l, cc, 64, true, 'tA'); make82Knob(host, l, cc, 64, true, 'oA'); makeClassicKnob(host, l, cc, 64, true, 'cA'); makeExtremeKnob(host, l, cc, 64, true, 'xA'); makeNixieKnob(host, l, cc, 64, true, 'nA'); makeSteamKnob(host, l, cc, 64, true, 'stA');
   });
   buildKnobsB();
   [['Volume',7,127],['Expression',11,127],['Pan',10,64]].forEach(([l,cc,init]) => makeFader($('#levelSliders'), l, cc, init, '', 'flatL'));
@@ -2350,12 +2495,12 @@ const KNOBS_A = [['Cutoff',74,'green','bi'],['Resonance',71,'green','bi'],['EG I
   makePadKnob($('#cpOut'), 'Pan', 10, 64, true, 'pO');
   makeRetroKnob($('#cpOut'), 'Pan', 10, 64, 'grey', true, 'rO');
   makeLcarsKnob($('#cpOut'), 'Pan', 10, 64, true, 'lO');
-  makeLegacyKnob($('#cpOut'), 'Pan', 10, 64, true, 'tO'); make82Knob($('#cpOut'), 'Pan', 10, 64, true, 'oO'); makeClassicKnob($('#cpOut'), 'Pan', 10, 64, true, 'cO'); makeExtremeKnob($('#cpOut'), 'Pan', 10, 64, true, 'xO'); makeNixieKnob($('#cpOut'), 'Pan', 10, 64, true, 'nO');
+  makeLegacyKnob($('#cpOut'), 'Pan', 10, 64, true, 'tO'); make82Knob($('#cpOut'), 'Pan', 10, 64, true, 'oO'); makeClassicKnob($('#cpOut'), 'Pan', 10, 64, true, 'cO'); makeExtremeKnob($('#cpOut'), 'Pan', 10, 64, true, 'xO'); makeNixieKnob($('#cpOut'), 'Pan', 10, 64, true, 'nO'); makeSteamKnob($('#cpOut'), 'Pan', 10, 64, true, 'stO');
   makeFader($('#cpOut'), 'Volume', 7, 127, 'vf', 'mO');
   makeFader($('#cpOut'), 'Expr', 11, 127, 'vf', 'mO');
 })();
 function buildKnobsB(){
-  dropCC('flatB'); dropCC('mB'); dropCC('sB'); dropCC('pB'); dropCC('rB'); dropCC('lB'); dropCC('tB'); dropCC('oB'); dropCC('cB'); dropCC('xB'); dropCC('nB');
+  dropCC('flatB'); dropCC('mB'); dropCC('sB'); dropCC('pB'); dropCC('rB'); dropCC('lB'); dropCC('tB'); dropCC('oB'); dropCC('cB'); dropCC('xB'); dropCC('nB'); dropCC('stB');
   const B = $('#knobsB'), M = $('#cpAssign'); B.innerHTML = ''; M.innerHTML = '';
   cfg.knobB.forEach((cc,i) => { makeKnob(B, 'Knob '+(i+1)+'-B', cc, 64, 'flatB'); makeMackieKnob(M, (i+1)+'-B · CC'+cc, cc, 64, 'yellow', 'bi', 'mB');
     makeScgKnob(M, 'Knob '+(i+1)+'-B', cc, 64, 0xD8453B, true, 'sB');
@@ -2363,7 +2508,7 @@ function buildKnobsB(){
     makeRetroKnob(M, 'Knob '+(i+1)+'-B', cc, 64, 'grey', true, 'rB');
     makeLcarsKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'lB');
     makeLegacyKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'tB'); make82Knob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'oB');
-    makeClassicKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'cB'); makeExtremeKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'xB'); makeNixieKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'nB'); });
+    makeClassicKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'cB'); makeExtremeKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'xB'); makeNixieKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'nB'); makeSteamKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'stB'); });
 }
 function toggleBtn(id, cc){
   const b = $(id); let on = false;
@@ -3049,7 +3194,7 @@ $('#monClear').onclick = () => logEl.innerHTML = '';
 $('#monInq').onclick = () => triton.inquiry();
 
 /* ---------------- theme ---------------- */
-function applyTheme(t){ cfg.theme = t; saveCfg(); document.documentElement.dataset.theme = t;
+function applyTheme(t){ if (t === 'lcars3d') t = 'lcars'; cfg.theme = t; saveCfg(); document.documentElement.dataset.theme = t;
   $$('#themeSeg button').forEach(b => b.classList.toggle('active', b.dataset.theme === t)); paintAllRanges(); }
 $$('#themeSeg button').forEach(b => b.onclick = () => applyTheme(b.dataset.theme));
 applyTheme(cfg.theme);
