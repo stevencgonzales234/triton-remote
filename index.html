@@ -931,6 +931,109 @@ html[data-theme=vintage] .pc .tg button.active{border-color:#14100a}
 html[data-theme=console] .pc .tg button.active{border-color:#07080a}
 html[data-theme=scg] .pc .tg button.active{border-color:rgb(6,8,7)}
 html[data-theme=pad] .pc .tg button.active{border-color:#3a0003}
+html[data-theme=nixie] .pc .tg button.active{border-color:#000}
+/* ======================= NIXIE THEME (glowing tubes, IN-9 bargraphs, Bakelite knobs, black faceplates, copper and brass) ======================= */
+html[data-theme=nixie]{--nx-or:#ff8a2a;--nx-cu:#c87533;--nx-br:#b89a4a;--nx-cream:#e9dcc0}
+html[data-theme=nixie] body{background-color:#1c120b;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--nx-cream);
+  background-image:repeating-linear-gradient(92deg,rgba(255,200,150,.035) 0 2px,transparent 2px 7px,rgba(0,0,0,.08) 7px 9px,transparent 9px 16px),
+    linear-gradient(180deg,#2a1a10,#160d07)}
+html[data-theme=nixie] header, html[data-theme=nixie] nav{background:linear-gradient(180deg,#121214,#0a0a0b);border-bottom:2px solid var(--nx-cu);box-shadow:0 2px 8px #000c}
+html[data-theme=nixie] .brand{color:var(--nx-cream);letter-spacing:.22em;text-transform:uppercase;font-weight:300}
+html[data-theme=nixie] .brand small{color:var(--nx-br);letter-spacing:.12em}
+/* the program display: a row of nixie tubes */
+html[data-theme=nixie] .lcd{border:2px solid var(--nx-br);border-radius:6px;box-shadow:inset 0 0 18px #000,0 0 0 3px #0a0a0b,0 0 0 4px #5a3a1a;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 35%),radial-gradient(circle at 2px 2px, rgba(255,140,60,.10) 0 .8px, transparent 1.2px) 0 0/5px 5px,#0b0705}
+html[data-theme=nixie] .lcd .slot, html[data-theme=nixie] .lcd .name{font-family:"Courier New",Courier,monospace;font-weight:400;color:#ffcf9a;text-shadow:0 0 1px #fff4e0, 0 0 4px #ffb060, 0 0 9px #ff6a10, 0 0 18px #ff4a00;letter-spacing:.12em}
+html[data-theme=nixie] .lcd .slot{background:repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 1px,transparent 1px 1.12em);padding:0 4px}
+html[data-theme=nixie] .lcd .mode{color:var(--nx-or);text-shadow:0 0 6px #ff6a10}
+html[data-theme=nixie] .busy{color:#ffcf9a;text-shadow:0 0 6px #ff6a10}
+/* black anodised faceplates with brass screws */
+html[data-theme=nixie] .card{position:relative;background:linear-gradient(180deg,#1b1b1e,#101012);border:1px solid #000;border-radius:4px;
+  box-shadow:inset 0 0 0 2px #2a2a2e,inset 0 1px 0 #ffffff14,0 0 0 1px var(--nx-cu),0 6px 14px #000c}
+html[data-theme=nixie] .card::before, html[data-theme=nixie] .card::after{content:"";position:absolute;top:7px;width:10px;height:10px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#fff2c8,#c9a54e 55%,#6a521a);box-shadow:inset 0 0 0 1px #0006}
+html[data-theme=nixie] .card::before{left:7px} html[data-theme=nixie] .card::after{right:7px}
+html[data-theme=nixie] .card h2{color:var(--nx-cream);letter-spacing:.24em;font-weight:500;font-size:12px;margin-left:12px}
+html[data-theme=nixie] .card h2 .note{color:#a8977a;letter-spacing:0;text-transform:none}
+html[data-theme=nixie] .card h3{color:var(--nx-or);text-shadow:0 0 6px #ff6a10;letter-spacing:.16em}
+html[data-theme=nixie] .note{color:#a8977a}
+html[data-theme=nixie] .pc{background:#0f0f11;border:1px solid #2c2c30;border-radius:3px;box-shadow:inset 0 1px 0 #ffffff0d}
+html[data-theme=nixie] .pc .top{color:var(--nx-cream);text-transform:uppercase;font-size:10.5px;letter-spacing:.14em}
+/* each value sits in a small nixie window */
+html[data-theme=nixie] .pc .top b{font-family:"Courier New",monospace;font-weight:400;font-size:15px;color:#ffcf9a;text-shadow:0 0 1px #fff4e0, 0 0 4px #ffb060, 0 0 9px #ff6a10, 0 0 18px #ff4a00;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 40%),radial-gradient(circle at 2px 2px, rgba(255,140,60,.10) 0 .8px, transparent 1.2px) 0 0/5px 5px,#0b0705;border:1px solid var(--nx-br);border-radius:4px;padding:0 6px}
+html[data-theme=nixie] .pc .top b:empty{display:none}
+html[data-theme=nixie] .pc.chg{border-color:var(--nx-or);box-shadow:0 0 8px #ff6a1066}
+html[data-theme=nixie] select, html[data-theme=nixie] input[type=text], html[data-theme=nixie] input[type=number], html[data-theme=nixie] input[type=search]{background:#0b0705;background-color:#0b0705;color:#ffcf9a;border:1px solid var(--nx-br);border-radius:3px;font-family:"Courier New",monospace;text-shadow:0 0 6px #ff6a10}
+html[data-theme=nixie] select option{background-color:#120b06;color:#ffcf9a} html[data-theme=nixie] select option:checked{background-color:var(--nx-or);color:#000}
+html[data-theme=nixie] .strip, html[data-theme=nixie] .plist button{background:#0f0f11;border:1px solid #2c2c30;border-radius:3px;color:var(--nx-cream)}
+html[data-theme=nixie] .plist button .n{font-family:"Courier New",monospace;color:#ffcf9a;text-shadow:0 0 6px #ff6a10}
+html[data-theme=nixie] .plist button.cur{border-color:var(--nx-or);box-shadow:inset 0 0 12px #ff6a1044}
+html[data-theme=nixie] .plist mark{background:none;color:#ffcf9a;text-shadow:0 0 1px #fff4e0, 0 0 4px #ffb060, 0 0 9px #ff6a10, 0 0 18px #ff4a00}
+html[data-theme=nixie] .hex .b{background:#0b0705;color:#ffcf9a} html[data-theme=nixie] .log{background:#0b0705;color:#ffcf9a}
+/* black buttons with a neon indicator lamp */
+html[data-theme=nixie] .btn, html[data-theme=nixie] .seg button, html[data-theme=nixie] .tg button, html[data-theme=nixie] .pages button, html[data-theme=nixie] nav button, html[data-theme=nixie] .pc .sl button{position:relative;
+  background:linear-gradient(180deg,#2b2b2f,#141416);border:1px solid #000;border-radius:3px;color:var(--nx-cream);font-weight:500;
+  text-transform:uppercase;letter-spacing:.14em;font-size:12px;box-shadow:inset 0 1px 0 #ffffff1c,0 0 0 1px #3a2a18,0 3px 5px #000c;padding-left:26px}
+html[data-theme=nixie] .btn::before, html[data-theme=nixie] .seg button::before, html[data-theme=nixie] .tg button::before, html[data-theme=nixie] .pages button::before, html[data-theme=nixie] nav button::before{content:"";position:absolute;left:10px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#6a4a32,#2a1a10 70%);box-shadow:0 0 0 1px #000}
+html[data-theme=nixie] .pc .sl button{padding-left:0}
+html[data-theme=nixie] .btn:active, html[data-theme=nixie] .tg button:active, html[data-theme=nixie] .pc .sl button:active, html[data-theme=nixie] .seg button:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #000c}
+html[data-theme=nixie] .seg{border:0;gap:6px;background:none;overflow:visible}
+html[data-theme=nixie] .btn.primary, html[data-theme=nixie] .seg button.active, html[data-theme=nixie] .tg button.active, html[data-theme=nixie] .pages button.active, html[data-theme=nixie] nav button.active, html[data-theme=nixie] .btn.on{color:#ffcf9a;text-shadow:0 0 6px #ff6a10;border-color:#000;
+  background:linear-gradient(180deg,#2f2a26,#17130f)}
+html[data-theme=nixie] .btn.primary::before, html[data-theme=nixie] .seg button.active::before, html[data-theme=nixie] .tg button.active::before, html[data-theme=nixie] .pages button.active::before, html[data-theme=nixie] nav button.active::before, html[data-theme=nixie] .btn.on::before{
+  background:radial-gradient(circle at 40% 35%,#fff4e0,#ffa040 40%,#ff5a00 75%,#7a2000);box-shadow:0 0 6px #ff7a1a,0 0 14px #ff4a00,0 0 0 1px #000}
+html[data-theme=nixie] .btn.warn{color:#ff9a7a}
+html[data-theme=nixie] .btn:disabled{opacity:.45}
+html[data-theme=nixie] #sw1, html[data-theme=nixie] #sw2, html[data-theme=nixie] #damper, html[data-theme=nixie] #sost{min-height:56px}
+html[data-theme=nixie] .rightcol .card:last-child .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* sliders: IN-9 neon bargraph tubes with a copper handle */
+html[data-theme=nixie] input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:32px}
+html[data-theme=nixie] input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;border:1px solid #3a2a18;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 30%,rgba(255,255,255,0) 75%,rgba(255,255,255,.08)),
+    linear-gradient(180deg,rgba(255,106,16,.25) 0%,#ff7a1a 30%,#fff1d8 50%,#ff7a1a 70%,rgba(255,106,16,.25) 100%) 0 0/var(--pct,50%) 100% no-repeat,
+    linear-gradient(180deg,#1a120c,#060403 50%,#1a120c)}
+html[data-theme=nixie] input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin-top:-6px;border-radius:50%;border:1px solid #2a1608;
+  background:radial-gradient(circle at 38% 30%,#ffe0b8 0%,#e8a464 22%,#b8692e 55%,#6a3410 100%);box-shadow:0 3px 5px #000c}
+html[data-theme=nixie] input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:#060403;border:1px solid #3a2a18}
+html[data-theme=nixie] input[type=range]::-moz-range-progress{height:10px;border-radius:5px;background:linear-gradient(180deg,#ff7a1a,#fff1d8 50%,#ff7a1a)}
+html[data-theme=nixie] input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;border:1px solid #2a1608;background:radial-gradient(circle at 38% 30%,#ffe0b8 0%,#e8a464 22%,#b8692e 55%,#6a3410 100%)}
+html[data-theme=nixie] input.vf{width:34px;height:150px;writing-mode:vertical-lr;direction:rtl}
+html[data-theme=nixie] .strip input.vf{height:140px;margin:0 auto}
+html[data-theme=nixie] input.vf::-webkit-slider-runnable-track{width:12px;height:100%;
+  background:linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,0) 30%,rgba(255,255,255,0) 75%,rgba(255,255,255,.08)),
+    linear-gradient(90deg,rgba(255,106,16,.25) 0%,#ff7a1a 30%,#fff1d8 50%,#ff7a1a 70%,rgba(255,106,16,.25) 100%) 0 100%/100% var(--pct,50%) no-repeat,
+    linear-gradient(90deg,#1a120c,#060403 50%,#1a120c)}
+html[data-theme=nixie] input.vf::-webkit-slider-thumb{margin-top:0;margin-left:-6px}
+html[data-theme=nixie] .cps{border-left:1px solid #3a2a18;box-shadow:none}
+html[data-theme=nixie] .cps:first-child{border-left:0}
+html[data-theme=nixie] .cpt{background:none;box-shadow:none;color:var(--nx-cream);letter-spacing:.26em;font-weight:500;border-bottom:1px solid var(--nx-br);border-radius:0;font-size:11px}
+html[data-theme=nixie] .mfader .kl{color:var(--nx-cream);letter-spacing:.14em;font-weight:500}
+html[data-theme=nixie] .xy, html[data-theme=nixie] .ribbon{border:1px solid var(--nx-br);border-radius:6px;box-shadow:inset 0 0 18px #000;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 30%),radial-gradient(circle at 2px 2px, rgba(255,140,60,.10) 0 .8px, transparent 1.2px) 0 0/5px 5px,#0b0705}
+html[data-theme=nixie] .xy .dot{background:radial-gradient(circle at 45% 40%,#fff4e0,#ffa040 35%,#ff5a00 65%,rgba(255,90,0,0) 72%);box-shadow:none;width:40px;height:40px;margin:-20px 0 0 -20px}
+html[data-theme=nixie] .xy .lab{color:#a8977a}
+html[data-theme=nixie] .ribbon .mark{background:#ffcf9a;box-shadow:0 0 10px #ff6a10,0 0 20px #ff4a00}
+html[data-theme=nixie] .key.w{background:linear-gradient(180deg,#efe3c8,#fff7e6 75%,#d8caa8);box-shadow:inset 0 -5px 0 #c4b48e,0 2px 3px #000}
+html[data-theme=nixie] .key.b{background:linear-gradient(180deg,#000,#2a2420 85%,#0a0806)}
+html[data-theme=nixie] .key.down.w, html[data-theme=nixie] .key.down.b{background:#ff8a2a;box-shadow:0 0 14px #ff6a10}
+html[data-theme=nixie] #octLbl{background:#0b0705;color:#ffcf9a;border:1px solid var(--nx-br);text-shadow:0 0 6px #ff6a10;font-family:"Courier New",monospace}
+html[data-theme=nixie] dialog{background:#141416;color:var(--nx-cream);border:1px solid var(--nx-cu);border-radius:4px}
+html[data-theme=nixie] input.inl{background:#0b0705;color:#ffcf9a;border-color:var(--nx-or);font-family:"Courier New",monospace}
+html[data-theme=nixie] #consolePanel{display:block}
+html[data-theme=nixie] .flatOnly{display:none !important}
+html[data-theme=nixie] .perf{grid-template-columns:1fr}
+html[data-theme=nixie] .perf > .rightcol{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px;align-items:start}
+html[data-theme=nixie] .cpk{align-items:flex-start}
+.nk{display:none !important}
+html[data-theme=nixie] .nk{display:flex !important}
+.nk{flex-direction:column;align-items:center;touch-action:none;width:86px}
+.nk svg{width:84px;height:84px;overflow:visible}
+.nk .kl{font-size:10.5px;font-weight:500;letter-spacing:.18em;color:#e9dcc0;text-transform:uppercase;white-space:nowrap}
+.nk .kv{font-family:"Courier New",monospace;font-size:16px;color:#ffcf9a;text-shadow:0 0 1px #fff4e0, 0 0 4px #ffb060, 0 0 9px #ff6a10, 0 0 18px #ff4a00;border:1px solid #b89a4a;border-radius:4px;padding:0 8px;min-width:48px;text-align:center;margin-top:3px;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 40%),radial-gradient(circle at 2px 2px, rgba(255,140,60,.10) 0 .8px, transparent 1.2px) 0 0/5px 5px,#0b0705}
+
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;max-width:560px;width:92%}
 dialog::backdrop{background:#000a}
 @media (max-width:900px){.perf,.grid2{grid-template-columns:1fr}.plist{grid-template-columns:repeat(2,1fr)}.mixer{grid-template-columns:repeat(4,1fr)}}
@@ -1182,8 +1285,8 @@ dialog::backdrop{background:#000a}
     </div>
     <div class="card">
       <h2>Appearance</h2>
-      <div class="seg" id="themeSeg"><button data-theme="studio">Studio (flat)</button><button data-theme="console">Console (3D)</button><button data-theme="scg">SCG</button><button data-theme="pad">Pad Controller</button><button data-theme="vintage">Vintage Desk</button><button data-theme="lcars">Starship</button><button data-theme="legacy">Grid (Legacy)</button><button data-theme="grid82">Grid '82</button><button data-theme="classic">Classic Bridge</button><button data-theme="extreme">Triton Extreme</button></div>
-      <p class="note">Console gives mixer-style knobs, raised sliders and panel-style buttons. SCG matches the VO 5-Band Engineering EQ plug-in. Pad Controller looks like a popular compact pad-and-knob MIDI controller. Vintage Desk is styled after a classic British recording console. Starship is an LCARS-style starship computer display. The two Grid themes take their look from the digital world of the 1982 film and its 2010 sequel. Classic Bridge is styled after a 1960s TV starship bridge. Triton Extreme matches the keyboard itself.</p>
+      <div class="seg" id="themeSeg"><button data-theme="studio">Studio (flat)</button><button data-theme="console">Console (3D)</button><button data-theme="scg">SCG</button><button data-theme="pad">Pad Controller</button><button data-theme="vintage">Vintage Desk</button><button data-theme="lcars">Starship</button><button data-theme="legacy">Grid (Legacy)</button><button data-theme="grid82">Grid '82</button><button data-theme="classic">Classic Bridge</button><button data-theme="extreme">Triton Extreme</button><button data-theme="nixie">Nixie</button></div>
+      <p class="note">Console gives mixer-style knobs, raised sliders and panel-style buttons. SCG matches the VO 5-Band Engineering EQ plug-in. Pad Controller looks like a popular compact pad-and-knob MIDI controller. Vintage Desk is styled after a classic British recording console. Starship is an LCARS-style starship computer display. The two Grid themes take their look from the digital world of the 1982 film and its 2010 sequel. Classic Bridge is styled after a 1960s TV starship bridge. Triton Extreme matches the keyboard itself. Nixie uses glowing nixie tubes, neon bargraphs and Bakelite knobs.</p>
     </div>
     <div class="card">
       <h2>Editing</h2>
@@ -2185,6 +2288,38 @@ function makeExtremeKnob(parent, label, cc, init, bipolar, tag){
   knobDrag(el, cc, init, () => v, x => { v = x; draw(); ccOut(cc, v, w); }, bipolar ? 64 : 0);
   addCC(cc, w);
 }
+// Nixie knob: glossy black Bakelite instrument knob on an engraved aluminium dial plate
+function makeNixieKnob(parent, label, cc, init, bipolar, tag){
+  const C = 60, R = 27, P = Math.PI;
+  const pt = (a, r) => [C + Math.sin(a)*r, C - Math.cos(a)*r];
+  if (!document.getElementById('nkPlate')) document.querySelector('svg defs').insertAdjacentHTML('beforeend',
+    `<radialGradient id="nkPlate" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#d9d6cf"/><stop offset=".7" stop-color="#9c978c"/><stop offset="1" stop-color="#5c574e"/></radialGradient>
+     <radialGradient id="nkBake" cx="38%" cy="30%" r="72%"><stop offset="0" stop-color="#6a5a50"/><stop offset=".35" stop-color="#2a2220"/><stop offset="1" stop-color="#050404"/></radialGradient>`);
+  let marks = '', flutes = '';
+  for (let i=0;i<=10;i++){ const a = -2.356 + i*0.4712, [x1,y1] = pt(a, R+8), [x2,y2] = pt(a, R+(i%5 ? 12 : 15));
+    marks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1a1410" stroke-width="${i%5 ? 1.2 : 2}"/>`;
+    if (i % 5 === 0){ const [tx,ty] = pt(a, R+23); marks += `<text x="${tx}" y="${ty+4}" fill="#e9dcc0" font-size="11" text-anchor="middle" font-family="Helvetica Neue,Arial">${bipolar ? ['−','0','+'][i/5] : ['0','5','10'][i/5]}</text>`; } }
+  for (let i=0;i<18;i++){ const t = i*20*P/180, [a1,b1] = pt(t, R*.8), [a2,b2] = pt(t, R); flutes += `<line x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}" stroke="#000" stroke-opacity=".7" stroke-width="3"/>`; }
+  const el = document.createElement('div'); el.className = 'nk';
+  el.innerHTML = `<svg viewBox="0 0 120 120">
+      <circle cx="${C}" cy="${C}" r="${R+17}" fill="url(#nkPlate)" stroke="#2a2520" stroke-width="1"/>
+      ${marks}
+      <circle cx="${C+2}" cy="${C+4}" r="${R+1}" fill="#000" opacity=".55" filter="url(#mkShadow)"/>
+      <circle cx="${C}" cy="${C}" r="${R}" fill="url(#nkBake)"/>
+      <g class="rot">${flutes}<line x1="${C}" y1="${C-R*.15}" x2="${C}" y2="${C-R*1.02}" stroke="#f4ead2" stroke-width="2.6" stroke-linecap="round"/></g>
+      <circle cx="${C}" cy="${C}" r="${R*.62}" fill="url(#nkBake)"/>
+      <ellipse cx="${C-R*.22}" cy="${C-R*.3}" rx="${R*.34}" ry="${R*.18}" fill="#fff" opacity=".22"/>
+    </svg><div class="kl">${label}</div><div class="kv">${init}</div>`;
+  parent.appendChild(el);
+  let v = init;
+  const draw = () => { if (el.querySelector('input.inl')) return; const a = -135 + v/127*270;
+    el.querySelectorAll('.rot').forEach(g => g.setAttribute('transform', `rotate(${a} ${C} ${C})`));
+    el.querySelector('.kv').textContent = bipolar ? (v-64 > 0 ? '+' : '') + (v-64) : v; };
+  draw();
+  const w = { tag, set(x){ v = x; draw(); } };
+  knobDrag(el, cc, init, () => v, x => { v = x; draw(); ccOut(cc, v, w); }, bipolar ? 64 : 0);
+  addCC(cc, w);
+}
 function makeFader(parent, label, cc, init, cls, tag){
   const w0 = document.createElement('div'); w0.className = cls === 'vf' ? 'mfader' : 'vs';
   w0.innerHTML = cls === 'vf' ? `<input class="vf" type="range" min="0" max="127" value="${init}"><div class="kl">${label}</div>`
@@ -2206,7 +2341,7 @@ const KNOBS_A = [['Cutoff',74,'green','bi'],['Resonance',71,'green','bi'],['EG I
     makePadKnob(host, l, cc, 64, true, 'pA');
     makeRetroKnob(host, l, cc, 64, {74:'red', 71:'blue', 79:'blue', 72:'grey'}[cc], true, 'rA');
     makeLcarsKnob(host, l, cc, 64, true, 'lA');
-    makeLegacyKnob(host, l, cc, 64, true, 'tA'); make82Knob(host, l, cc, 64, true, 'oA'); makeClassicKnob(host, l, cc, 64, true, 'cA'); makeExtremeKnob(host, l, cc, 64, true, 'xA');
+    makeLegacyKnob(host, l, cc, 64, true, 'tA'); make82Knob(host, l, cc, 64, true, 'oA'); makeClassicKnob(host, l, cc, 64, true, 'cA'); makeExtremeKnob(host, l, cc, 64, true, 'xA'); makeNixieKnob(host, l, cc, 64, true, 'nA');
   });
   buildKnobsB();
   [['Volume',7,127],['Expression',11,127],['Pan',10,64]].forEach(([l,cc,init]) => makeFader($('#levelSliders'), l, cc, init, '', 'flatL'));
@@ -2215,12 +2350,12 @@ const KNOBS_A = [['Cutoff',74,'green','bi'],['Resonance',71,'green','bi'],['EG I
   makePadKnob($('#cpOut'), 'Pan', 10, 64, true, 'pO');
   makeRetroKnob($('#cpOut'), 'Pan', 10, 64, 'grey', true, 'rO');
   makeLcarsKnob($('#cpOut'), 'Pan', 10, 64, true, 'lO');
-  makeLegacyKnob($('#cpOut'), 'Pan', 10, 64, true, 'tO'); make82Knob($('#cpOut'), 'Pan', 10, 64, true, 'oO'); makeClassicKnob($('#cpOut'), 'Pan', 10, 64, true, 'cO'); makeExtremeKnob($('#cpOut'), 'Pan', 10, 64, true, 'xO');
+  makeLegacyKnob($('#cpOut'), 'Pan', 10, 64, true, 'tO'); make82Knob($('#cpOut'), 'Pan', 10, 64, true, 'oO'); makeClassicKnob($('#cpOut'), 'Pan', 10, 64, true, 'cO'); makeExtremeKnob($('#cpOut'), 'Pan', 10, 64, true, 'xO'); makeNixieKnob($('#cpOut'), 'Pan', 10, 64, true, 'nO');
   makeFader($('#cpOut'), 'Volume', 7, 127, 'vf', 'mO');
   makeFader($('#cpOut'), 'Expr', 11, 127, 'vf', 'mO');
 })();
 function buildKnobsB(){
-  dropCC('flatB'); dropCC('mB'); dropCC('sB'); dropCC('pB'); dropCC('rB'); dropCC('lB'); dropCC('tB'); dropCC('oB'); dropCC('cB'); dropCC('xB');
+  dropCC('flatB'); dropCC('mB'); dropCC('sB'); dropCC('pB'); dropCC('rB'); dropCC('lB'); dropCC('tB'); dropCC('oB'); dropCC('cB'); dropCC('xB'); dropCC('nB');
   const B = $('#knobsB'), M = $('#cpAssign'); B.innerHTML = ''; M.innerHTML = '';
   cfg.knobB.forEach((cc,i) => { makeKnob(B, 'Knob '+(i+1)+'-B', cc, 64, 'flatB'); makeMackieKnob(M, (i+1)+'-B · CC'+cc, cc, 64, 'yellow', 'bi', 'mB');
     makeScgKnob(M, 'Knob '+(i+1)+'-B', cc, 64, 0xD8453B, true, 'sB');
@@ -2228,7 +2363,7 @@ function buildKnobsB(){
     makeRetroKnob(M, 'Knob '+(i+1)+'-B', cc, 64, 'grey', true, 'rB');
     makeLcarsKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'lB');
     makeLegacyKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'tB'); make82Knob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'oB');
-    makeClassicKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'cB'); makeExtremeKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'xB'); });
+    makeClassicKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'cB'); makeExtremeKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'xB'); makeNixieKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'nB'); });
 }
 function toggleBtn(id, cc){
   const b = $(id); let on = false;
