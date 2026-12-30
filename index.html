@@ -298,6 +298,14 @@ html[data-theme=scg] select{background-color:rgb(16,21,18)}
 html[data-theme=scg] select option{background-color:rgb(33,35,37);color:#F2F5F8}
 select option:checked{background-color:#3fb6c9;color:#06232a}
 html[data-theme=scg] select option:checked{background-color:rgb(76,200,110);color:rgb(8,36,14)}
+input[type=search]{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:16px;min-height:44px;-webkit-appearance:none;appearance:none}
+html[data-theme=console] input[type=search]{background:linear-gradient(180deg,#121417,#1a1d21);border-color:#07080a;box-shadow:inset 0 2px 4px #000b}
+html[data-theme=scg] input[type=search]{background:linear-gradient(180deg,rgb(10,14,12),rgb(22,28,24));border:1px solid #000;border-radius:0;color:#E3E9F0;box-shadow:0 1px 0 rgba(255,255,255,.10)}
+.plist mark{background:var(--accent2);color:#1c1300;border-radius:3px;padding:0 1px}
+html[data-theme=scg] .plist button{background:rgb(44,47,49);border:1px solid rgb(26,28,30)}
+html[data-theme=scg] .plist button.cur{border-color:rgb(76,200,110);box-shadow:inset 0 0 0 1px rgb(76,200,110)}
+html[data-theme=console] .plist button{background:linear-gradient(180deg,#24282d,#1c1f23);border-color:#0a0b0d}
+html[data-theme=scg] .plist mark{background:rgb(255,201,77)}
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;max-width:560px;width:92%}
 dialog::backdrop{background:#000a}
 @media (max-width:900px){.perf,.grid2{grid-template-columns:1fr}.plist{grid-template-columns:repeat(2,1fr)}.mixer{grid-template-columns:repeat(4,1fr)}}
@@ -344,6 +352,7 @@ dialog::backdrop{background:#000a}
         </div>
         <button class="btn" id="prevPatch">◀ Prev</button>
         <button class="btn" id="nextPatch">Next ▶</button>
+        <button class="btn" id="findGo">Find…</button>
       </div>
       <div class="row">
         <button class="btn" id="refreshCur">Read current</button>
@@ -411,6 +420,10 @@ dialog::backdrop{background:#000a}
         <button class="btn" id="readBank">Read names from Triton</button>
         <button class="btn" id="readAllBanks">Read all banks</button>
       </div>
+    </div>
+    <div class="row findrow" style="margin-top:12px">
+      <input type="search" id="findBox" placeholder="Find…  (e.g. piano)" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1">
+      <button class="btn" id="findClear">Clear</button>
     </div>
     <div class="banks" id="bankBtns" style="margin-top:12px"></div>
     <div class="progress" id="bankProg"><div></div></div>
@@ -1102,6 +1115,7 @@ function setMode(code, fromTriton){
     if (newK && newK !== oldK){ const s = state.slots[newK] || {lsb:null, prog:null}; state.bankLsb = s.lsb; state.prog = s.prog; }
   }
   state.mode = code; renderLcd();
+  if (changed && findQuery()) renderBrowser();
   if (changed && fromTriton && (code === 0 || code === 2)) scheduleNameRead();
 }
 let statusTimer;
@@ -1310,6 +1324,8 @@ function makeFader(parent, label, cc, init, cls, tag){
   const r = w0.querySelector('input'); parent.appendChild(w0); paintRange(r);
   const w = { tag, set(x){ r.value = x; paintRange(r); } };
   r.oninput = () => ccOut(cc, +r.value, w);
+  r.title = 'Double-tap to return to ' + init;
+  onDoubleTap(r, () => { r.value = init; paintRange(r); ccOut(cc, init, w); });
   addCC(cc, w);
 }
 const KNOBS_A = [['Cutoff',74,'green','bi'],['Resonance',71,'green','bi'],['EG Int',79,'green','bi'],['Release',72,'blue','bi']];
@@ -1501,7 +1517,10 @@ function typedEntry(out, f, get, set, upd){
     set(clamp(v, f.mn, f.mx)); upd();
   }));
 }
-function makeCtl(parent, f, get, set){
+function makeCtl(parent, f, get, set, orig){
+  // orig(): the saved value a double-tap on the control returns to (omit for no revert)
+  const revert = (target) => { if (!orig) return; target.title = 'Double-tap to return to the saved value';
+    onDoubleTap(target, () => { const o = orig(); if (o == null || isNaN(o)) return; set(clamp(o, f.mn, f.mx)); upd(); }); };
   // generic parameter control: f has n, mn, mx, e/fmt; get() -> value, set(v) user change
   const el = document.createElement('div'); el.className = 'pc';
   const e = enumOf(f); const keys = e ? Object.keys(e).map(Number) : [];
@@ -1518,6 +1537,7 @@ function makeCtl(parent, f, get, set){
     const w = document.createElement('div'); w.className = 'tg';
     keys.sort((a,b)=>a-b).forEach(k => { const b = document.createElement('button'); b.textContent = e[k]; b.dataset.v = k; b.onclick = () => { set(k); upd(); }; w.appendChild(b); });
     el.appendChild(w); upd = () => { const v = get(); w.querySelectorAll('button').forEach(b => b.classList.toggle('active', +b.dataset.v === v)); out.textContent = ''; };
+    revert(w);
   } else if (isSelect){
     const s = document.createElement('select');
     for (let v = f.mn; v <= f.mx; v++) s.add(new Option(fmtVal(f, v) + (e && e[v] == null ? '' : ''), v));
@@ -1532,6 +1552,7 @@ function makeCtl(parent, f, get, set){
     upb.onclick = () => { const v = clamp(get()+1, f.mn, f.mx); set(v); upd(); };
     upd = () => { const v = get(); r.value = v; paintRange(r); if (!out.querySelector('input')) out.textContent = fmtVal(f, v); };
     typedEntry(out, f, get, set, () => upd());
+    revert(r);
     if (f.hint) el.title = f.hint;
   }
   parent.appendChild(el); upd();
@@ -1543,13 +1564,13 @@ function renderPerform(){
   const ed = state.edit && state.edit.kind === 'program' ? state.edit : null;
   MAP.PERF_PROG.forEach(p => {
     const f = {n:p.n, mn:p.mn, mx:p.mx, fmt:['lin',p.mn,p.mx,p.mn,p.mx,0,'']};
-    let v = 0; perfCtl['2:'+p.p[0]+':'+p.p[1]] = makeCtl(g, f, () => v, x => { v = x; perfSend(MODE.PROG, p.p[0], p.p[1], v); });
+    let v = 0; perfCtl['2:'+p.p[0]+':'+p.p[1]] = makeCtl(g, f, () => v, x => { v = x; perfSend(MODE.PROG, p.p[0], p.p[1], v); }, () => 0);
   });
   const arpT = MAP.PROG.find(f => f.n === 'TEMPO'), arpS = MAP.PROG.find(f => f.n === 'SWITCH' && f.g === 'Arpeggiator');
   [[{n:'Arpeggiator', mn:0, mx:1, e:{0:'Off',1:'On'}}, 1, 1, () => ed ? getVal(ed.data, arpS) : 0],
    [{n:'Arp Tempo', mn:40, mx:240}, 1, 0, () => ed ? getVal(ed.data, arpT) : 120],
    [{n:'Arp Gate', mn:-64, mx:63}, 1, 2, () => 0], [{n:'Arp Velocity', mn:-64, mx:63}, 1, 3, () => 0]].forEach(([f, id, sub, init]) => {
-    let v = init(); perfCtl['2:'+id+':'+sub] = makeCtl(g, f, () => v, x => { v = x; perfSend(MODE.PROG, id, sub, v); });
+    let v = init(); perfCtl['2:'+id+':'+sub] = makeCtl(g, f, () => v, x => { v = x; perfSend(MODE.PROG, id, sub, v); }, init);
   });
   // combination: arpeggiator + 8-timbre mixer
   const ca = $('#perfCombiArp'); ca.innerHTML = '';
@@ -1558,8 +1579,9 @@ function renderPerform(){
   [[{n:'Arpeggiator', mn:0, mx:1, e:{0:'Off',1:'On'}}, 8, 1, 'SWITCH'], [{n:'Arp Run A', mn:0, mx:1, e:{0:'Off',1:'On'}}, 8, 2, 'ARPEGGIATOR RUN A'],
    [{n:'Arp Run B', mn:0, mx:1, e:{0:'Off',1:'On'}}, 8, 3, 'ARPEGGIATOR RUN B'], [{n:'Arp Tempo', mn:40, mx:240}, 8, 0, 'TEMPO'],
    [{n:'Arp Gate', mn:-64, mx:63}, 8, 4, null], [{n:'Arp Velocity', mn:-64, mx:63}, 8, 5, null]].forEach(([f, id, sub, src]) => {
-    let v = ced && src ? getVal(ced.data, cf(src)) : (f.n === 'Arp Tempo' ? 120 : 0);
-    perfCtl['0:'+id+':'+sub] = makeCtl(ca, f, () => v, x => { v = x; perfSend(MODE.COMBI, id, sub, v); });
+    const v0 = ced && src ? getVal(ced.orig, cf(src)) : (f.n === 'Arp Tempo' ? 120 : 0);
+    let v = ced && src ? getVal(ced.data, cf(src)) : v0;
+    perfCtl['0:'+id+':'+sub] = makeCtl(ca, f, () => v, x => { v = x; perfSend(MODE.COMBI, id, sub, v); }, () => v0);
   });
   const mx = $('#mixer'); mx.innerHTML = '';
   for (let t=0;t<8;t++){
@@ -1578,6 +1600,11 @@ function renderPerform(){
       onDoubleTap(vv, () => editInPlace(vv, vv.textContent, txt => { const n = numericOf(txt); if (n == null) return;
         const v = clamp(Math.round(n), 0, 127); vr.value = v; paintRange(vr); vv.textContent = v; perfSend(MODE.COMBI, t, 2, v); })); }
     s.querySelector('.pan').oninput = e => perfSend(MODE.COMBI, t, 1, +e.target.value);
+    { const vr = s.querySelector('.vol'), pr = s.querySelector('.pan');
+      const vol0 = ced ? ced.orig[tb+5] : 100, pan0 = ced ? ced.orig[tb+11] : 64;
+      vr.title = pr.title = 'Double-tap to return to the saved value';
+      onDoubleTap(vr, () => { vr.value = vol0; paintRange(vr); s.querySelector('.vv').textContent = vol0; perfSend(MODE.COMBI, t, 2, vol0); });
+      onDoubleTap(pr, () => { pr.value = pan0; paintRange(pr); perfSend(MODE.COMBI, t, 1, pan0); }); }
     perfCtl['0:'+t+':2'] = { upd(){}, set(v){ const r = s.querySelector('.vol'); r.value = v; paintRange(r); s.querySelector('.vv').textContent = v; } };
     mx.appendChild(s);
   }
@@ -1592,7 +1619,43 @@ let browseKind = 'program', browseBank = PROG_BANKS[0];
 $$('#browseKind button').forEach(b => b.onclick = () => {
   browseKind = b.dataset.k; $$('#browseKind button').forEach(x => x.classList.toggle('active', x===b));
   browseBank = bankListFor(browseKind)[0]; renderBrowser(); });
+/* ---------- Find: search the names of the current mode's sounds (program or combi) ---------- */
+const findQuery = () => $('#findBox').value.trim().toLowerCase();
+const findKind = () => kindOfMode(state.mode) || browseKind;   // follows the Triton's mode; Global etc. use the list you're viewing
+function renderFind(q){
+  const kind = findKind(), banks = bankListFor(kind), hits = [], unread = [];
+  banks.forEach(bk => { const list = names[kind][bk.id];
+    if (!list){ if (bk.dump != null) unread.push(bk); return; }
+    list.forEach((n, i) => { if (n.toLowerCase().includes(q)) hits.push([bk, i, n]); }); });
+  $('#bankBtns').style.display = 'none';
+  $('#readBank').disabled = true;
+  const what = kind === 'combi' ? 'combination' : 'program';
+  const note = $('#bankNote');
+  note.innerHTML = `${hits.length} ${what}${hits.length === 1 ? '' : 's'} with “${escapeHtml(q)}” in the name` +
+    (kindOfMode(state.mode) ? '' : ` <span class="note">(the Triton isn't in Program or Combi mode, so this searches the ${what}s list)</span>`) +
+    (unread.length ? `<br>Not searched yet: bank${unread.length > 1 ? 's' : ''} ${unread.map(b => b.id).join(', ')} — their names haven't been read. <button class="btn sm" id="findReadMissing">Read ${unread.length > 1 ? 'them' : 'it'} now</button>` : '');
+  const rm = $('#findReadMissing');
+  if (rm) rm.onclick = () => busy('Reading ' + unread.length + ' bank' + (unread.length > 1 ? 's' : ''), async () => {
+    for (const bk of unread){ status('Reading ' + what + ' bank ' + bk.id + '…'); await readBankNames(kind, bk); renderBrowser(); } });
+  const pl = $('#plist'); pl.innerHTML = '';
+  hits.forEach(([bk, i, n]) => {
+    const b = document.createElement('button'); b.dataset.i = i; b.dataset.lsb = bk.lsb; b.dataset.kind = kind;
+    const k = n.toLowerCase().indexOf(q);
+    b.innerHTML = `<span class="n">${bk.id}${String(i).padStart(3,'0')}</span><span class="t">${escapeHtml(n.slice(0,k))}<mark>${escapeHtml(n.slice(k, k+q.length))}</mark>${escapeHtml(n.slice(k+q.length))}</span>`;
+    b.onclick = () => choosePatch(kind, bk, i);
+    pl.appendChild(b);
+  });
+  highlightCurrentInList();
+}
+$('#findBox').addEventListener('input', () => renderBrowser());
+$('#findBox').addEventListener('keydown', e => { if (e.key === 'Escape'){ $('#findBox').value = ''; renderBrowser(); } });
+$('#findClear').onclick = () => { $('#findBox').value = ''; renderBrowser(); };
+$('#findGo').onclick = () => { $('#tabs [data-tab=browse]').click(); $('#findBox').focus(); $('#findBox').select(); };
+
 function renderBrowser(){
+  const q = findQuery();
+  if (q){ renderFind(q); return; }
+  $('#bankBtns').style.display = '';
   const bb = $('#bankBtns'); bb.innerHTML = '';
   bankListFor(browseKind).forEach(bk => { const b = document.createElement('button'); b.className = 'btn' + (bk===browseBank?' on':''); b.textContent = bk.id;
     b.onclick = () => { browseBank = bk; renderBrowser(); }; bb.appendChild(b); });
@@ -1611,7 +1674,9 @@ function renderBrowser(){
 }
 function highlightCurrentInList(){
   const kind = isCombiMode() ? 'combi' : 'program';
-  $$('#plist button').forEach(b => b.classList.toggle('cur', kind===browseKind && browseBank.lsb===state.bankLsb && +b.dataset.i===state.prog));
+  $$('#plist button').forEach(b => b.classList.toggle('cur', b.dataset.lsb != null
+    ? (b.dataset.kind === kind && +b.dataset.lsb === state.bankLsb && +b.dataset.i === state.prog)
+    : (kind===browseKind && browseBank.lsb===state.bankLsb && +b.dataset.i===state.prog)));
 }
 function startProgress(cb, ms){
   const bar = $('#bankProg'); bar.style.display = 'block'; const t0 = Date.now();
@@ -1664,12 +1729,13 @@ function renderMethod(){
 }
 function fieldCtl(parent, f, base=0, fxBlock=null){
   const ed = state.edit;
+  const saved = () => (f.s.every(sg => ed.orig[sg[0]+base] >= 0) ? getVal(ed.orig, f, base) : null);
   const c = makeCtl(parent, f, () => getVal(ed.data, f, base), v => {
     setVal(ed.data, f, clamp(v, f.mn, f.mx), base);
     c.el.classList.toggle('chg', getVal(ed.data, f, base) !== getVal(ed.orig, f, base));
     updateEdInfo(); sendField(currentList(), f, base, fxBlock);
     if (/Effect Type/.test(f.n) || f.n === 'OSCILLATOR MODE') onStructuralChange(f);
-  });
+  }, saved);
   c.el.classList.toggle('chg', getVal(ed.data, f, base) !== getVal(ed.orig, f, base));
   ctlList.push(c); return c;
 }
@@ -1843,7 +1909,8 @@ function glFieldCtl(parent, f){
       s = s.replace(/[^\x20-\x7E]/g,'').slice(0, f.str[1]).padEnd(f.str[1], ' ');
       for (let k=0;k<f.str[1];k++) g.data[f.str[0]+k] = s.charCodeAt(k); glChanged(); });
   }
-  return makeCtl(parent, f, () => getVal(g.data, f), v => { setVal(g.data, f, clamp(v, f.mn, f.mx)); glChanged(); });
+  return makeCtl(parent, f, () => getVal(g.data, f), v => { setVal(g.data, f, clamp(v, f.mn, f.mx)); glChanged(); },
+    () => (f.s.every(sg => g.orig[sg[0]] >= 0) ? getVal(g.orig, f) : null));
 }
 function renderGlobal(){
   const g = state.global, pg = $('#glPages'), body = $('#glBody');
