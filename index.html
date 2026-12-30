@@ -1769,7 +1769,8 @@ function buildIndex(list){
   return idx;
 }
 const IDX = { program: buildIndex(MAP.PROG), combi: buildIndex(MAP.COMBI) };
-const typeFieldFor = (list, fxField) => list.find(f => f.s && /Effect Type/.test(f.n) && f.g === fxField.g);
+const typeFieldFor = (list, fxField) => { const m = /^(MFX\d)/.exec(fxField.n || '');   // Master Effect has two blocks (MFX1, MFX2) in one group
+  return (m && list.find(f => f.s && f.g === fxField.g && f.n === m[1] + ' Effect Type')) || list.find(f => f.s && /Effect Type/.test(f.n) && f.g === fxField.g); };
 
 /* ======================================================================
    MIDI transport (real Web MIDI ports, or the built-in simulator)
@@ -3204,14 +3205,15 @@ function renderEditor(){
     card.innerHTML = `<h2>${escapeHtml(niceGroup(g))}</h2>`;
     const grid = document.createElement('div'); grid.className = 'pgrid'; card.appendChild(grid);
     const fields = list.filter(f => f.g === g);
-    const fxField = fields.find(f => f.fx != null);
+    const fxFields = fields.filter(f => f.fx != null);
     fields.forEach(f => { if (f.s) fieldCtl(grid, f); });
-    if (fxField){
+    fxFields.forEach(fxField => {   // one titled block per effect: IFX pages have one, Master Effect has MFX1 and MFX2
       const tf = typeFieldFor(list, fxField), type = getVal(ed.data, tf), fx = MAP.FX[type];
-      const h = document.createElement('h3'); h.textContent = type ? (fx ? fx.n : 'Effect ' + type) : 'No effect'; card.appendChild(h);
+      const tag = fxFields.length > 1 ? (/^(MFX\d)/.exec(fxField.n) || [, fxField.n])[1] + ' · ' : '';
+      const h = document.createElement('h3'); h.textContent = tag + (type ? (fx ? fx.n : 'Effect ' + type) : 'No effect'); card.appendChild(h);
       if (fx){ const g2 = document.createElement('div'); g2.className = 'pgrid'; card.appendChild(g2);
         fx.f.forEach(p => fieldCtl(g2, Object.assign({}, p, {p:[fxField.p, p.p]}), fxField.fx, fxField)); }
-    }
+    });
     body.appendChild(card);
   });
 }
