@@ -284,6 +284,20 @@ html[data-theme=studio] .sk{display:none}
 .sk .kv{font-size:13px;color:#E3E9F0;background:linear-gradient(180deg,rgb(10,14,12),rgb(22,28,24));border:1px solid #000;box-shadow:0 1px 0 rgba(255,255,255,.10);
   min-width:62px;text-align:center;padding:1px 4px}
 
+/* typed entry (double-click / double-tap a value) */
+.pc .top b, .kv, .strip .vv{cursor:text}
+input.inl{width:96px;min-height:0;padding:1px 4px;margin:0;font:inherit;font-size:13px;text-align:center;color:#fff;background:#05070a;
+  border:1px solid var(--accent);border-radius:4px;outline:none;-webkit-user-select:text;user-select:text}
+html[data-theme=scg] input.inl{border-color:rgb(76,200,110);border-radius:0;background:rgb(10,14,12)}
+/* drop-down lists: the gradient themes left the open list with light text on a light background */
+html{color-scheme:dark}
+select option, select optgroup{background-color:#1d232c;color:#e6e9ee}
+html[data-theme=console] select{background-color:#16191d}
+html[data-theme=console] select option{background-color:#22262b;color:#eef1f4}
+html[data-theme=scg] select{background-color:rgb(16,21,18)}
+html[data-theme=scg] select option{background-color:rgb(33,35,37);color:#F2F5F8}
+select option:checked{background-color:#3fb6c9;color:#06232a}
+html[data-theme=scg] select option:checked{background-color:rgb(76,200,110);color:rgb(8,36,14)}
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;max-width:560px;width:92%}
 dialog::backdrop{background:#000a}
 @media (max-width:900px){.perf,.grid2{grid-template-columns:1fr}.plist{grid-template-columns:repeat(2,1fr)}.mixer{grid-template-columns:repeat(4,1fr)}}
@@ -1180,9 +1194,14 @@ function paintRange(r){ const mn = +r.min || 0, mx = +r.max || 100; r.style.setP
 function paintAllRanges(root=document){ root.querySelectorAll('input[type=range]').forEach(paintRange); }
 document.addEventListener('input', e => { if (e.target.type === 'range') paintRange(e.target); }, true);
 
-function knobDrag(el, cc, init, getV, setV){
+function knobDrag(el, cc, init, getV, setV, offset=0){
   let startY = null, startV, lastTap = 0;
-  el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); startY = e.clientY; startV = getV();
+  const kv = el.querySelector('.kv');
+  if (kv){ kv.title = 'Double-tap to type a value';
+    onDoubleTap(kv, () => editInPlace(kv, kv.textContent, txt => {
+      const n = numericOf(txt); if (n == null){ status('Couldn’t read “' + txt + '”', true); return; }
+      setV(clamp(Math.round(n + offset), 0, 127)); })); }
+  el.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('.kv')) return; el.setPointerCapture(e.pointerId); startY = e.clientY; startV = getV();
     const now = Date.now(); if (now - lastTap < 300){ setV(init); } lastTap = now; });
   el.addEventListener('pointermove', e => { if (startY == null) return;
     const nv = clamp(Math.round(startV + (startY - e.clientY) * 0.6), 0, 127); if (nv !== getV()) setV(nv); });
@@ -1275,13 +1294,13 @@ function makeScgKnob(parent, label, cc, init, hex, bipolar, tag){
     </svg><div class="kv">${init}</div>`;
   parent.appendChild(el);
   let v = init;
-  const draw = () => { const a = -2.356 + v/127*4.712;
+  const draw = () => { if (el.querySelector('input.inl')) return; const a = -2.356 + v/127*4.712;
     el.querySelectorAll('.rot').forEach(g => g.setAttribute('transform', `rotate(${a*180/P} ${C} ${C})`));
     el.querySelector('.va').setAttribute('d', bipolar ? arc(0, a, R+1.2) : arc(-2.356, a, R+1.2));
     el.querySelector('.kv').textContent = bipolar ? (v-64 > 0 ? '+' : '') + (v-64) : v; };
   draw();
   const w = { tag, set(x){ v = x; draw(); } };
-  knobDrag(el, cc, init, () => v, x => { v = x; draw(); ccOut(cc, v, w); });
+  knobDrag(el, cc, init, () => v, x => { v = x; draw(); ccOut(cc, v, w); }, bipolar ? 64 : 0);
   addCC(cc, w);
 }
 function makeFader(parent, label, cc, init, cls, tag){
@@ -1419,6 +1438,69 @@ function perfSend(mode, id, sub, v){
   if (!state.connected) return;
   (async () => { try { await ensureMode(mode); } catch(e){} queueParam('perf:'+mode+':'+id+':'+sub, mode, id, sub, v); })();
 }
+/* ---------- typed entry ---------- */
+function onDoubleTap(el, fn){
+  let t = 0, x = 0, y = 0;
+  el.addEventListener('pointerup', e => {
+    const n = Date.now();
+    if (n - t < 400 && Math.abs(e.clientX-x) + Math.abs(e.clientY-y) < 20){ t = 0; e.preventDefault(); fn(e); }
+    else { t = n; x = e.clientX; y = e.clientY; }
+  });
+  el.addEventListener('pointerdown', e => e.stopPropagation());   // a readout never starts a knob drag
+}
+function editInPlace(el, text, commit){
+  if (el.querySelector('input.inl')) return;
+  const old = el.textContent, inp = document.createElement('input');
+  inp.type = 'text'; inp.className = 'inl'; inp.value = text; inp.autocomplete = 'off'; inp.spellcheck = false;
+  inp.setAttribute('autocapitalize', 'off');
+  el.textContent = ''; el.appendChild(inp); inp.focus(); inp.select();
+  let done = false;
+  const finish = ok => { if (done) return; done = true; const val = inp.value; inp.remove(); el.textContent = old; if (ok && val.trim() !== '' && val !== text) commit(val); };
+  inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter'){ e.preventDefault(); finish(true); inp.blur(); } else if (e.key === 'Escape'){ finish(false); } });
+  inp.addEventListener('blur', () => finish(true));
+  inp.addEventListener('pointerdown', e => e.stopPropagation());
+  inp.addEventListener('pointerup', e => e.stopPropagation());
+}
+// Turn displayed text into a number so typed values compare with how values are shown:
+// "L32" = -32, "R10" = +10, "C" = 0, "C#4" = MIDI note, "3.5k" = 3500, "-2.5 dB" = -2.5
+function numericOf(str){
+  const t = String(str).trim();
+  let m = t.match(/^([A-G])(#?)\s*(-?\d+)$/i);
+  if (m){ const i = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'].indexOf(m[1].toUpperCase() + m[2]); return (+m[3] + 1) * 12 + i; }
+  m = t.match(/^([LRC])\s*(\d*\.?\d*)/i);
+  if (m && (m[2] !== '' || /^c$/i.test(t))){ const n = m[2] === '' ? 0 : +m[2]; return m[1].toUpperCase() === 'L' ? -n : m[1].toUpperCase() === 'R' ? n : 0; }
+  m = t.match(/[+\-−]?\d*\.?\d+/);
+  if (!m) return null;
+  let n = parseFloat(m[0].replace('−','-'));
+  if (/^\s*k/i.test(t.slice(m.index + m[0].length))) n *= 1000;
+  return n;
+}
+function parseTyped(f, text){
+  const s0 = text.trim(); if (!s0) return null;
+  const e = enumOf(f);
+  if (e) for (const k in e) if (String(e[k]).toLowerCase() === s0.toLowerCase()) return +k;
+  if (f.fmt === 'pan'){   // Triton pan shows the raw value with a side letter: L020 = 20, C064 = 64
+    if (/^c$/i.test(s0)) return 64;
+    const m = s0.match(/\d+/); return m ? clamp(+m[0], f.mn, f.mx) : null;
+  }
+  if (f.fmt === 'note' && /^[+\-]?\d+$/.test(s0)) return clamp(+s0, f.mn, f.mx);   // plain number = MIDI note number
+  const want = numericOf(s0); if (want == null) return null;
+  let best = null, bd = Infinity;
+  for (let v = f.mn; v <= f.mx; v++){
+    const n = numericOf(fmtVal(f, v)); if (n == null) continue;
+    const d = Math.abs(n - want) + Math.abs(v) * 1e-9;
+    if (d < bd){ bd = d; best = v; }
+  }
+  return best;
+}
+function typedEntry(out, f, get, set, upd){
+  out.title = 'Double-tap to type a value';
+  onDoubleTap(out, () => editInPlace(out, fmtVal(f, get()).replace(/\s*(msec|ms|cent|dB|%)$/,''), txt => {
+    const v = parseTyped(f, txt);
+    if (v == null){ status('Couldn’t read “' + txt + '”', true); return; }
+    set(clamp(v, f.mn, f.mx)); upd();
+  }));
+}
 function makeCtl(parent, f, get, set){
   // generic parameter control: f has n, mn, mx, e/fmt; get() -> value, set(v) user change
   const el = document.createElement('div'); el.className = 'pc';
@@ -1448,7 +1530,8 @@ function makeCtl(parent, f, get, set){
     r.oninput = () => { set(+r.value); out.textContent = fmtVal(f, +r.value); };
     dn.onclick = () => { const v = clamp(get()-1, f.mn, f.mx); set(v); upd(); };
     upb.onclick = () => { const v = clamp(get()+1, f.mn, f.mx); set(v); upd(); };
-    upd = () => { const v = get(); r.value = v; paintRange(r); out.textContent = fmtVal(f, v); };
+    upd = () => { const v = get(); r.value = v; paintRange(r); if (!out.querySelector('input')) out.textContent = fmtVal(f, v); };
+    typedEntry(out, f, get, set, () => upd());
     if (f.hint) el.title = f.hint;
   }
   parent.appendChild(el); upd();
@@ -1491,6 +1574,9 @@ function renderPerform(){
     s.querySelector('.st').value = stat;
     s.querySelector('.st').onchange = e => perfSend(MODE.COMBI, t, 3, +e.target.value);
     s.querySelector('.vol').oninput = e => { s.querySelector('.vv').textContent = e.target.value; perfSend(MODE.COMBI, t, 2, +e.target.value); };
+    { const vv = s.querySelector('.vv'), vr = s.querySelector('.vol'); vv.title = 'Double-tap to type a value';
+      onDoubleTap(vv, () => editInPlace(vv, vv.textContent, txt => { const n = numericOf(txt); if (n == null) return;
+        const v = clamp(Math.round(n), 0, 127); vr.value = v; paintRange(vr); vv.textContent = v; perfSend(MODE.COMBI, t, 2, v); })); }
     s.querySelector('.pan').oninput = e => perfSend(MODE.COMBI, t, 1, +e.target.value);
     perfCtl['0:'+t+':2'] = { upd(){}, set(v){ const r = s.querySelector('.vol'); r.value = v; paintRange(r); s.querySelector('.vv').textContent = v; } };
     mx.appendChild(s);
