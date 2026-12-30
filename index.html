@@ -141,12 +141,86 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px;margin:0}
 .log .out{color:#9cc8ff}
 .log .d{color:var(--dim)}
 
+/* ======================= CONSOLE THEME (3D, mixer-style) ======================= */
+html[data-theme=console] body{background:#111316 repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 3px)}
+html[data-theme=console] header, html[data-theme=console] nav{background:linear-gradient(180deg,#2c3036,#1b1e22);border-bottom:1px solid #050607;box-shadow:0 2px 6px #0008}
+html[data-theme=console] .lcd{box-shadow:inset 0 3px 8px #000c, 0 1px 0 #ffffff14;border-color:#0a1a15;background:linear-gradient(180deg,#0b231c,#123328)}
+html[data-theme=console] .lcd .name, html[data-theme=console] .lcd .slot{text-shadow:0 0 8px #63f2be66}
+html[data-theme=console] .card{background:linear-gradient(180deg,#2b2f35 0%,#22252a 60%,#1d2024 100%);border:1px solid #08090b;
+  box-shadow:inset 0 1px 0 #ffffff17, inset 0 -1px 0 #00000080, 0 8px 18px #0008}
+html[data-theme=console] .card h2{color:#e9edf2;letter-spacing:1.4px;font-size:12px;font-weight:700}
+html[data-theme=console] .card h2 .note{text-transform:none;letter-spacing:0}
+html[data-theme=console] .btn, html[data-theme=console] .seg button, html[data-theme=console] .tg button,
+html[data-theme=console] .pages button, html[data-theme=console] nav button, html[data-theme=console] .pc .sl button{
+  background:linear-gradient(180deg,#454b53 0%,#2f343a 55%,#262a2f 100%);border:1px solid #07080a;color:#dfe4ea;
+  box-shadow:inset 0 1px 0 #ffffff26, 0 2px 3px #000a}
+html[data-theme=console] .btn:active, html[data-theme=console] .tg button:active, html[data-theme=console] .pc .sl button:active{box-shadow:inset 0 2px 5px #000c;transform:translateY(1px)}
+html[data-theme=console] .seg{border-color:#07080a;gap:2px;background:#0c0e10}
+html[data-theme=console] .btn.primary, html[data-theme=console] .seg button.active, html[data-theme=console] .tg button.active,
+html[data-theme=console] .pages button.active, html[data-theme=console] nav button.active{
+  background:linear-gradient(180deg,#7fdbe8 0%,#3fb6c9 45%,#23879a 100%);color:#04252c;text-shadow:0 1px 0 #ffffff55;
+  box-shadow:inset 0 1px 0 #ffffff80, inset 0 -2px 4px #0005, 0 0 12px #3fb6c966, 0 2px 3px #000a}
+html[data-theme=console] .btn.on{background:linear-gradient(180deg,#ffd27a,#e0a43a 50%,#a8721c);color:#2a1a00;box-shadow:inset 0 1px 0 #fff8, 0 0 12px #e0a43a77, 0 2px 3px #000a}
+html[data-theme=console] .btn.warn{background:linear-gradient(180deg,#7a2d2a,#4c1b1a);color:#ffd2cc}
+html[data-theme=console] .pc{background:linear-gradient(180deg,#191c20,#1e2125);border-color:#0a0b0d;box-shadow:inset 0 2px 5px #000a, 0 1px 0 #ffffff10}
+html[data-theme=console] select, html[data-theme=console] input[type=text], html[data-theme=console] input[type=number]{
+  background:linear-gradient(180deg,#121417,#1a1d21);border-color:#07080a;box-shadow:inset 0 2px 4px #000b}
+html[data-theme=console] .strip{background:linear-gradient(180deg,#2a2e34,#1c1f23);border-color:#07080a;box-shadow:inset 0 1px 0 #ffffff14, 0 3px 8px #0007}
+html[data-theme=console] .key.w{background:linear-gradient(180deg,#e9ebee,#ffffff 70%,#d9dce0);box-shadow:inset 0 -6px 0 #c9ccd1, 0 2px 3px #0008}
+html[data-theme=console] .key.b{background:linear-gradient(180deg,#0a0a0a,#2b2b2b 80%,#111);box-shadow:inset 0 -5px 0 #000, 2px 3px 4px #000c}
+
+/* 3D sliders: a raised, lit ridge for the filled part and a spherical thumb */
+html[data-theme=console] input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:32px}
+html[data-theme=console] input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;
+  background:linear-gradient(180deg,#d6f8fc 0%,#7fdbe8 18%,#3fb6c9 48%,#1f8293 78%,#0f4c57 100%) 0 0/var(--pct,50%) 100% no-repeat,
+             linear-gradient(180deg,#040506,#15181c);
+  box-shadow:inset 0 2px 3px #000d, 0 1px 0 #ffffff1a}
+html[data-theme=console] input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-8px;border:0;border-radius:50%;
+  background:radial-gradient(circle at 33% 28%,#ffffff 0%,#f3f6f9 9%,#c9d0d8 28%,#8a949f 55%,#4b535d 80%,#2a2f35 100%);
+  box-shadow:0 5px 7px #000b, 0 2px 2px #0009, inset 0 -2px 3px #0006}
+html[data-theme=console] input[type=range]::-moz-range-track{height:12px;border-radius:6px;background:linear-gradient(180deg,#040506,#15181c);box-shadow:inset 0 2px 3px #000d}
+html[data-theme=console] input[type=range]::-moz-range-progress{height:12px;border-radius:6px;background:linear-gradient(180deg,#d6f8fc,#7fdbe8 18%,#3fb6c9 48%,#1f8293 78%,#0f4c57)}
+html[data-theme=console] input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;
+  background:radial-gradient(circle at 33% 28%,#fff 0%,#f3f6f9 9%,#c9d0d8 28%,#8a949f 55%,#4b535d 80%,#2a2f35 100%);box-shadow:0 5px 7px #000b}
+/* vertical faders */
+html[data-theme=console] input.vf{width:34px;height:150px;writing-mode:vertical-lr;direction:rtl}
+html[data-theme=console] .strip input.vf{height:140px;margin:0 auto}
+html[data-theme=console] input.vf::-webkit-slider-runnable-track{width:12px;height:100%;
+  background:linear-gradient(90deg,#d6f8fc 0%,#7fdbe8 18%,#3fb6c9 48%,#1f8293 78%,#0f4c57 100%) 0 100%/100% var(--pct,50%) no-repeat,
+             linear-gradient(90deg,#040506,#15181c)}
+html[data-theme=console] input.vf::-webkit-slider-thumb{margin-top:0;margin-left:-8px}
+
+/* Mackie-style control panel */
+#consolePanel{display:none}
+html[data-theme=console] #consolePanel{display:block}
+html[data-theme=console] .flatOnly{display:none !important}
+html[data-theme=console] .perf{grid-template-columns:1fr}
+html[data-theme=console] .perf > .rightcol{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px;align-items:start}
+.cp{display:flex;flex-wrap:wrap;gap:0;align-items:stretch}
+.cps{padding:4px 14px 8px;border-left:2px solid #0b0c0e;box-shadow:inset 1px 0 0 #ffffff12;display:flex;flex-direction:column;align-items:center}
+.cps:first-child{border-left:0;box-shadow:none}
+.cpt{font-size:11px;font-weight:800;letter-spacing:1.8px;color:#f1f3f5;background:#0c0d0f;border-radius:4px;padding:3px 10px;margin-bottom:8px;box-shadow:inset 0 1px 2px #000}
+.cpk{display:flex;gap:6px;align-items:flex-end}
+.mk{display:flex;flex-direction:column;align-items:center;touch-action:none;width:92px}
+.mk svg{width:92px;height:92px;overflow:visible}
+.mk .kl{font-size:11px;font-weight:700;letter-spacing:.8px;color:#e9edf2;text-transform:uppercase;text-align:center;margin-top:-2px}
+.mk .kv{font-family:Menlo,monospace;font-size:11px;color:#9ff2cf;background:#0b1512;border-radius:4px;padding:1px 6px;margin-top:3px;box-shadow:inset 0 1px 2px #000}
+.mfader{display:flex;flex-direction:column;align-items:center;gap:4px;width:64px}
+.mfader input{writing-mode:vertical-lr;direction:rtl;height:150px}
+.mfader .kl{font-size:11px;font-weight:700;letter-spacing:.8px;color:#e9edf2;text-transform:uppercase}
+
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;max-width:560px;width:92%}
 dialog::backdrop{background:#000a}
 @media (max-width:900px){.perf,.grid2{grid-template-columns:1fr}.plist{grid-template-columns:repeat(2,1fr)}.mixer{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="mkSkirt" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#3b4047"/><stop offset=".7" stop-color="#1b1e22"/><stop offset="1" stop-color="#0b0c0e"/></radialGradient>
+  <linearGradient id="mkTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5058"/><stop offset=".5" stop-color="#2a2e34"/><stop offset="1" stop-color="#15171a"/></linearGradient>
+  <radialGradient id="mkGloss" cx="38%" cy="25%" r="55%"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <filter id="mkShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="3.5"/></filter>
+</defs></svg>
 <div id="app">
 <header>
   <div class="led" id="led" title="MIDI connection"></div>
@@ -188,6 +262,14 @@ dialog::backdrop{background:#000a}
       </div>
     </div>
   </div>
+  <div class="card" id="consolePanel">
+    <div class="cp">
+      <div class="cps"><div class="cpt">FILTER</div><div class="cpk" id="cpFilter"></div></div>
+      <div class="cps"><div class="cpt">AMP</div><div class="cpk" id="cpAmp"></div></div>
+      <div class="cps"><div class="cpt">ASSIGNABLE · KNOB B</div><div class="cpk" id="cpAssign"></div></div>
+      <div class="cps"><div class="cpt">OUTPUT</div><div class="cpk" id="cpOut"></div></div>
+    </div>
+  </div>
   <div class="card" id="perfProg">
     <h2>Performance Editor &amp; Arpeggiator <span class="note">(program play)</span></h2>
     <div class="pgrid" id="perfProgGrid"></div>
@@ -198,12 +280,12 @@ dialog::backdrop{background:#000a}
     <div class="mixer" id="mixer"></div>
   </div>
   <div class="perf">
-    <div>
+    <div class="flatOnly">
       <div class="card"><h2>Realtime Control A</h2><div class="knobs" id="knobsA"></div></div>
       <div class="card"><h2>Realtime Control B <span class="note">(CCs set in Setup)</span></h2><div class="knobs" id="knobsB"></div></div>
       <div class="card"><h2>Levels</h2><div class="sliders" id="levelSliders"></div></div>
     </div>
-    <div>
+    <div class="rightcol">
       <div class="card"><h2>Joystick <span class="note">X = bend · Y+ = CC1 · Y− = CC2</span></h2>
         <div class="xy" id="xy"><div class="dot"></div>
           <span class="lab" style="top:6px;left:50%;transform:translateX(-50%)">JS+Y</span>
@@ -372,6 +454,11 @@ dialog::backdrop{background:#000a}
       <p class="note">Match these to the Knob 1-B…4-B CC assignments on the Triton (defaults: CC17, 19, 20, 21).</p>
     </div>
     <div class="card">
+      <h2>Appearance</h2>
+      <div class="seg" id="themeSeg"><button data-theme="studio">Studio (flat)</button><button data-theme="console">Console (3D)</button></div>
+      <p class="note">Console gives mixer-style knobs, raised sliders and panel-style buttons.</p>
+    </div>
+    <div class="card">
       <h2>Editing</h2>
       <label class="row note"><input type="checkbox" id="optEditMode"> Put the Triton into Program/Combi Edit while I edit (needed for single-parameter updates)</label>
       <p class="note">With this on, each change is sent as one small parameter message. With it off, the whole sound is re-sent after each change.</p>
@@ -469,6 +556,7 @@ const store = {
 };
 const cfg = { ch: store.get('ch', 0), inId: store.get('inId', ''), outId: store.get('outId', ''),
   knobB: store.get('knobB', [17,19,20,21]), editMode: store.get('editMode', true) };
+cfg.theme = store.get('theme', 'studio');
 const saveCfg = () => Object.entries(cfg).forEach(([k,v]) => store.set(k, v));
 const names = store.get('names', {program:{}, combi:{}});
 const saveNames = () => store.set('names', names);
@@ -1007,9 +1095,27 @@ function onInquiry(m){ cfg.ch = m[2] & 0x0F; saveCfg(); found = found || {}; fou
 /* ======================================================================
    PERFORM
    ====================================================================== */
+/* CC widgets: several widgets may show the same controller (flat and console views) */
 const ccControls = {};
-function ccOut(cc, v){ io.send([0xB0 | cfg.ch, cc, clamp(Math.round(v),0,127)]); }
-function makeKnob(parent, label, cc, init){
+function addCC(cc, w){ (ccControls[cc] = ccControls[cc] || []).push(w); }
+function dropCC(tag){ for (const k in ccControls) ccControls[k] = ccControls[k].filter(w => w.tag !== tag); }
+function ccOut(cc, v, src){ v = clamp(Math.round(v),0,127); io.send([0xB0 | cfg.ch, cc, v]); (ccControls[cc]||[]).forEach(w => { if (w !== src) w.set(v); }); }
+function ctlFromRemote(cc, v){ (ccControls[cc]||[]).forEach(w => w.set(v)); }
+function paintRange(r){ const mn = +r.min || 0, mx = +r.max || 100; r.style.setProperty('--pct', ((+r.value - mn) / (mx - mn) * 100) + '%'); }
+function paintAllRanges(root=document){ root.querySelectorAll('input[type=range]').forEach(paintRange); }
+document.addEventListener('input', e => { if (e.target.type === 'range') paintRange(e.target); }, true);
+
+function knobDrag(el, cc, init, getV, setV){
+  let startY = null, startV, lastTap = 0;
+  el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); startY = e.clientY; startV = getV();
+    const now = Date.now(); if (now - lastTap < 300){ setV(init); } lastTap = now; });
+  el.addEventListener('pointermove', e => { if (startY == null) return;
+    const nv = clamp(Math.round(startV + (startY - e.clientY) * 0.6), 0, 127); if (nv !== getV()) setV(nv); });
+  el.addEventListener('pointerup', () => startY = null);
+  el.addEventListener('pointercancel', () => startY = null);
+}
+// flat (Studio theme) knob
+function makeKnob(parent, label, cc, init, tag){
   const el = document.createElement('div'); el.className = 'knob';
   el.innerHTML = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#11161c" stroke="#2a323d" stroke-width="2"/>
     <path class="trk" fill="none" stroke="#2a323d" stroke-width="7" stroke-linecap="round"/>
@@ -1027,34 +1133,77 @@ function makeKnob(parent, label, cc, init){
     el.querySelector('.ptr').setAttribute('transform', `rotate(${a*180/Math.PI} 50 50)`);
     el.querySelector('.kv').textContent = v; };
   draw();
-  let startY = null, startV, lastTap = 0;
-  el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); startY = e.clientY; startV = v;
-    const now = Date.now(); if (now - lastTap < 300){ v = init; draw(); ccOut(cc, v); } lastTap = now; });
-  el.addEventListener('pointermove', e => { if (startY == null) return;
-    const nv = clamp(Math.round(startV + (startY - e.clientY) * 0.6), 0, 127);
-    if (nv !== v){ v = nv; draw(); ccOut(cc, v); } });
-  el.addEventListener('pointerup', () => startY = null);
-  el.addEventListener('pointercancel', () => startY = null);
-  ccControls[cc] = { set(x){ v = x; draw(); } };
+  const w = { tag, set(x){ v = x; draw(); } };
+  knobDrag(el, cc, init, () => v, x => { v = x; draw(); ccOut(cc, v, w); });
+  addCC(cc, w);
 }
+// Mixer-style (Console theme) knob: knurled black skirt, coloured cap, white pointer, printed scale
+const CAP = { green:['#b8f0a8','#5fbf4a','#2d6e22'], blue:['#b5d8ff','#3d8fe0','#1c4f88'], yellow:['#fff1a8','#f0c419','#97760a'],
+  red:['#ffb3ab','#e0453a','#7d1d17'], white:['#ffffff','#e9edf2','#9aa3ad'] };
+function makeMackieKnob(parent, label, cc, init, color, scale, tag){
+  const id = 'cap' + color;
+  if (!document.getElementById(id)){
+    const [a,b,c] = CAP[color];
+    document.querySelector('svg defs').insertAdjacentHTML('beforeend',
+      `<radialGradient id="${id}" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`);
+  }
+  const el = document.createElement('div'); el.className = 'mk';
+  const ticks = [], ridges = [];
+  for (let i=0;i<=10;i++){ const a = (-135 + 27*i) * Math.PI/180, r1 = 46, r2 = (i===0||i===10||i===5) ? 53 : 50;
+    ticks.push(`<line x1="${60+r1*Math.sin(a)}" y1="${60-r1*Math.cos(a)}" x2="${60+r2*Math.sin(a)}" y2="${60-r2*Math.cos(a)}" stroke="#c9d0d8" stroke-width="${i===5&&scale!=='0'?2.2:1.4}" stroke-linecap="round"/>`); }
+  for (let i=0;i<40;i++){ const a = i*9*Math.PI/180;
+    ridges.push(`<line x1="${60+34.5*Math.sin(a)}" y1="${60-34.5*Math.cos(a)}" x2="${60+39.5*Math.sin(a)}" y2="${60-39.5*Math.cos(a)}" stroke="${i%2?'#000':'#5b626b'}" stroke-opacity="${i%2?.6:.55}" stroke-width="2"/>`); }
+  const [lo, hi] = scale === 'pan' ? ['L','R'] : scale === 'bi' ? ['−','+'] : ['0','10'];
+  el.innerHTML = `<svg viewBox="0 0 120 120">
+      ${ticks.join('')}
+      <text x="${60+55*Math.sin(-2.36)}" y="${60-55*Math.cos(-2.36)+9}" fill="#c9d0d8" font-size="10" font-weight="700" text-anchor="middle">${lo}</text>
+      <text x="${60+55*Math.sin(2.36)}" y="${60-55*Math.cos(2.36)+9}" fill="#c9d0d8" font-size="10" font-weight="700" text-anchor="middle">${hi}</text>
+      <ellipse cx="62" cy="68" rx="39" ry="38" fill="#000" opacity=".75" filter="url(#mkShadow)"/>
+      <circle cx="60" cy="60" r="40" fill="url(#mkSkirt)"/>
+      <g class="rot">${ridges.join('')}</g>
+      <circle cx="60" cy="60" r="33" fill="url(#mkTop)" stroke="#0a0b0d" stroke-width="1"/>
+      <circle cx="60" cy="60" r="31.5" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="1"/>
+      <circle cx="60" cy="60" r="15" fill="url(#${id})" stroke="#000" stroke-opacity=".5" stroke-width="1"/>
+      <g class="rot"><line x1="60" y1="44" x2="60" y2="29" stroke="#f5f7fa" stroke-width="3.2" stroke-linecap="round"/></g>
+      <circle cx="60" cy="60" r="33" fill="url(#mkGloss)" pointer-events="none"/>
+    </svg><div class="kl">${label}</div><div class="kv">${init}</div>`;
+  parent.appendChild(el);
+  let v = init;
+  const draw = () => { const a = -135 + 270*v/127; el.querySelectorAll('.rot').forEach(g => g.setAttribute('transform', `rotate(${a} 60 60)`)); el.querySelector('.kv').textContent = v; };
+  draw();
+  const w = { tag, set(x){ v = x; draw(); } };
+  knobDrag(el, cc, init, () => v, x => { v = x; draw(); ccOut(cc, v, w); });
+  addCC(cc, w);
+}
+function makeFader(parent, label, cc, init, cls, tag){
+  const w0 = document.createElement('div'); w0.className = cls === 'vf' ? 'mfader' : 'vs';
+  w0.innerHTML = cls === 'vf' ? `<input class="vf" type="range" min="0" max="127" value="${init}"><div class="kl">${label}</div>`
+                              : `${label} (CC${cc}) <input type="range" min="0" max="127" value="${init}">`;
+  const r = w0.querySelector('input'); parent.appendChild(w0); paintRange(r);
+  const w = { tag, set(x){ r.value = x; paintRange(r); } };
+  r.oninput = () => ccOut(cc, +r.value, w);
+  addCC(cc, w);
+}
+const KNOBS_A = [['Cutoff',74,'green','bi'],['Resonance',71,'green','bi'],['EG Int',79,'green','bi'],['Release',72,'blue','bi']];
 (function(){
-  const A = $('#knobsA');
-  [['Cutoff',74],['Resonance',71],['Filter EG Int',79],['Release',72]].forEach(([l,cc]) => makeKnob(A, l, cc, 64));
+  KNOBS_A.forEach(([l,cc]) => makeKnob($('#knobsA'), l === 'EG Int' ? 'Filter EG Int' : l, cc, 64, 'flatA'));
+  KNOBS_A.forEach(([l,cc,col,sc]) => makeMackieKnob(cc === 72 ? $('#cpAmp') : $('#cpFilter'), l, cc, 64, col, sc, 'mA'));
   buildKnobsB();
-  const S = $('#levelSliders');
-  [['Volume',7,127],['Expression',11,127],['Pan',10,64]].forEach(([l,cc,init]) => {
-    const w = document.createElement('label'); w.className = 'vs';
-    w.innerHTML = `${l} (CC${cc}) <input type="range" min="0" max="127" value="${init}">`;
-    const r = w.querySelector('input'); r.oninput = () => ccOut(cc, +r.value);
-    ccControls[cc] = { set(x){ r.value = x; } }; S.appendChild(w);
-  });
+  [['Volume',7,127],['Expression',11,127],['Pan',10,64]].forEach(([l,cc,init]) => makeFader($('#levelSliders'), l, cc, init, '', 'flatL'));
+  makeMackieKnob($('#cpOut'), 'Pan', 10, 64, 'white', 'pan', 'mO');
+  makeFader($('#cpOut'), 'Volume', 7, 127, 'vf', 'mO');
+  makeFader($('#cpOut'), 'Expr', 11, 127, 'vf', 'mO');
 })();
-function buildKnobsB(){ const B = $('#knobsB'); B.innerHTML = ''; cfg.knobB.forEach((cc,i) => makeKnob(B, 'Knob '+(i+1)+'-B', cc, 64)); }
+function buildKnobsB(){
+  dropCC('flatB'); dropCC('mB');
+  const B = $('#knobsB'), M = $('#cpAssign'); B.innerHTML = ''; M.innerHTML = '';
+  cfg.knobB.forEach((cc,i) => { makeKnob(B, 'Knob '+(i+1)+'-B', cc, 64, 'flatB'); makeMackieKnob(M, (i+1)+'-B · CC'+cc, cc, 64, 'yellow', 'bi', 'mB'); });
+}
 function toggleBtn(id, cc){
   const b = $(id); let on = false;
-  const set = x => { on = x; b.classList.toggle('on', on); };
-  b.onclick = () => { set(!on); ccOut(cc, on ? 127 : 0); };
-  ccControls[cc] = { set(x){ set(x >= 64); } };
+  const w = { set(x){ on = x >= 64; b.classList.toggle('on', on); } };
+  b.onclick = () => { on = !on; b.classList.toggle('on', on); ccOut(cc, on ? 127 : 0, w); };
+  addCC(cc, w);
 }
 toggleBtn('#sw1', 80); toggleBtn('#sw2', 81); toggleBtn('#damper', 64); toggleBtn('#sost', 66);
 let joyRemote = () => {};
@@ -1076,8 +1225,8 @@ let joyRemote = () => {};
   const release = () => { place(.5,.5); out(.5,.5); };
   pad.addEventListener('pointerup', release); pad.addEventListener('pointercancel', release);
   joyRemote = v => { dot.style.left = (50 + v/8192*50) + '%'; };
-  ccControls[1] = { set(v){ dot.style.top = (50 - v/127*50) + '%'; } };
-  ccControls[2] = { set(v){ dot.style.top = (50 + v/127*50) + '%'; } };
+  addCC(1, { set(v){ dot.style.top = (50 - v/127*50) + '%'; } });
+  addCC(2, { set(v){ dot.style.top = (50 + v/127*50) + '%'; } });
 })();
 (function(){
   const rb = $('#ribbon'), mk = rb.querySelector('.mark'); let last = -1;
@@ -1087,9 +1236,8 @@ let joyRemote = () => {};
   rb.addEventListener('pointermove', e => { if (rb.hasPointerCapture(e.pointerId)) go(e); });
   const up = () => { mk.style.display = 'none'; last = 64; ccOut(16, 64); };
   rb.addEventListener('pointerup', up); rb.addEventListener('pointercancel', up);
-  ccControls[16] = { set(v){ mk.style.display = 'block'; mk.style.left = `calc(${v/127*100}% - 3px)`; } };
+  addCC(16, { set(v){ mk.style.display = 'block'; mk.style.left = `calc(${v/127*100}% - 3px)`; } });
 })();
-function ctlFromRemote(cc, v){ if (ccControls[cc]) ccControls[cc].set(v); }
 
 let octave = 4;
 const keyEls = {};
@@ -1185,7 +1333,7 @@ function makeCtl(parent, f, get, set){
     r.oninput = () => { set(+r.value); out.textContent = fmtVal(f, +r.value); };
     dn.onclick = () => { const v = clamp(get()-1, f.mn, f.mx); set(v); upd(); };
     upb.onclick = () => { const v = clamp(get()+1, f.mn, f.mx); set(v); upd(); };
-    upd = () => { const v = get(); r.value = v; out.textContent = fmtVal(f, v); };
+    upd = () => { const v = get(); r.value = v; paintRange(r); out.textContent = fmtVal(f, v); };
     if (f.hint) el.title = f.hint;
   }
   parent.appendChild(el); upd();
@@ -1223,15 +1371,16 @@ function renderPerform(){
     const vol = ced ? ced.data[tb+5] : 100, stat = ced ? (ced.data[tb+2] >> 5) & 7 : 0, pan = ced ? ced.data[tb+11] : 64;
     s.innerHTML = `<div class="tn">T${t+1}</div><div class="pn" title="${escapeHtml(pname)}">${letter}${String(pnum).padStart(3,'0')} ${escapeHtml(pname)}</div>
       <select class="st"><option value="0">INT</option><option value="1">Off</option><option value="2">EXT</option><option value="3">EX2</option></select>
-      <input class="vol" type="range" min="0" max="127" value="${vol}"><div class="vv">${vol}</div>
+      <input class="vol vf" type="range" min="0" max="127" value="${vol}"><div class="vv">${vol}</div>
       <input class="pan" type="range" min="0" max="127" value="${pan}" title="Pan">`;
     s.querySelector('.st').value = stat;
     s.querySelector('.st').onchange = e => perfSend(MODE.COMBI, t, 3, +e.target.value);
     s.querySelector('.vol').oninput = e => { s.querySelector('.vv').textContent = e.target.value; perfSend(MODE.COMBI, t, 2, +e.target.value); };
     s.querySelector('.pan').oninput = e => perfSend(MODE.COMBI, t, 1, +e.target.value);
-    perfCtl['0:'+t+':2'] = { upd(){}, set(v){ s.querySelector('.vol').value = v; s.querySelector('.vv').textContent = v; } };
+    perfCtl['0:'+t+':2'] = { upd(){}, set(v){ const r = s.querySelector('.vol'); r.value = v; paintRange(r); s.querySelector('.vv').textContent = v; } };
     mx.appendChild(s);
   }
+  paintAllRanges($('#perform'));
 }
 function perfRemote(mode, id, sub, v){ const c = perfCtl[mode+':'+id+':'+sub]; if (c && c.set) c.set(v); }
 
@@ -1615,8 +1764,14 @@ $('#monPause').onclick = () => { monPaused = !monPaused; $('#monPause').textCont
 $('#monClear').onclick = () => logEl.innerHTML = '';
 $('#monInq').onclick = () => triton.inquiry();
 
+/* ---------------- theme ---------------- */
+function applyTheme(t){ cfg.theme = t; saveCfg(); document.documentElement.dataset.theme = t;
+  $$('#themeSeg button').forEach(b => b.classList.toggle('active', b.dataset.theme === t)); paintAllRanges(); }
+$$('#themeSeg button').forEach(b => b.onclick = () => applyTheme(b.dataset.theme));
+applyTheme(cfg.theme);
+
 /* ---------------- boot ---------------- */
-renderLcd(); renderEditor(); renderGlobal(); renderPerform(); io.init();
+renderLcd(); renderEditor(); renderGlobal(); renderPerform(); paintAllRanges(); io.init();
 window.TR = { pack7, unpack7, packedLen, triton, state, io, cfg, MAP, getVal, setVal, fmtVal, PROG_BANKS, COMBI_BANKS };
 </script>
 </body>
