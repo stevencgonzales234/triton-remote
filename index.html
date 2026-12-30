@@ -584,6 +584,163 @@ html[data-theme=lcars] .lk .kv input.inl{pointer-events:auto;width:70px;font-siz
 .lk .kv{position:absolute;left:0;right:0;top:27px;pointer-events:none;text-align:center;font-size:22px;font-weight:700;color:#FF9900;background:none;border:0;padding:0}
 .lk .kl{font-size:14px;font-weight:700;color:#FFCC99;letter-spacing:.08em;white-space:nowrap;margin-top:-2px}
 
+/* ======================= GRID (LEGACY) THEME: black glass, glowing cyan lines, cut corners, perspective grid floor ======================= */
+html[data-theme=legacy] body{background:#000 radial-gradient(ellipse at 50% -10%,#06303a 0%,#000 60%) fixed;font-family:"Avenir Next","Helvetica Neue",Helvetica,sans-serif;color:#d8fbff}
+html[data-theme=legacy] body::before{content:"";position:fixed;left:-50%;right:-50%;bottom:-8%;height:62%;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(0,229,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.22) 1px,transparent 1px);background-size:70px 70px;
+  transform:perspective(420px) rotateX(62deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(to top,#000 25%,transparent 95%);mask-image:linear-gradient(to top,#000 25%,transparent 95%)}
+html[data-theme=legacy] #app{position:relative;z-index:1}
+html[data-theme=legacy] header, html[data-theme=legacy] nav{background:rgba(0,8,12,.85);border-bottom:1px solid rgba(0,229,255,.6);box-shadow:0 0 14px rgba(0,229,255,.3)}
+html[data-theme=legacy] .brand{color:#e8fdff;letter-spacing:.28em;font-weight:500;text-transform:uppercase;text-shadow:0 0 8px #00e5ff}
+html[data-theme=legacy] .brand small{color:#6ff3ff;letter-spacing:.12em}
+html[data-theme=legacy] .lcd{background:rgba(0,0,0,.75);border:1px solid #00e5ff;border-radius:0;box-shadow:inset 0 0 18px rgba(0,229,255,.25),0 0 12px rgba(0,229,255,.45);color:#bff8ff}
+html[data-theme=legacy] .lcd .name, html[data-theme=legacy] .lcd .slot{color:#e6feff;text-shadow:0 0 10px #00e5ff;font-family:"Avenir Next",sans-serif;letter-spacing:.12em;font-weight:500}
+html[data-theme=legacy] .lcd .mode{color:#6ff3ff;letter-spacing:.2em}
+html[data-theme=legacy] .busy{color:#ffb066}
+html[data-theme=legacy] .card{background:linear-gradient(180deg,rgba(0,22,28,.88),rgba(0,6,9,.92));border:1px solid rgba(0,229,255,.55);border-radius:0;
+  box-shadow:inset 0 0 22px rgba(0,229,255,.09);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+html[data-theme=legacy] .card h2{color:#6ff3ff;letter-spacing:.28em;font-weight:500;text-shadow:0 0 8px rgba(0,229,255,.7)}
+html[data-theme=legacy] .card h2 .note{color:#7fb7c0;letter-spacing:.04em;text-transform:none}
+html[data-theme=legacy] .card h3{color:#e6feff;text-shadow:0 0 8px #00e5ff;letter-spacing:.2em}
+html[data-theme=legacy] .note{color:#7fb7c0}
+html[data-theme=legacy] .pc{background:rgba(0,229,255,.035);border:1px solid rgba(0,229,255,.25);border-radius:0}
+html[data-theme=legacy] .pc .top{color:#8fdfea;letter-spacing:.06em}
+html[data-theme=legacy] .pc .top b{color:#fff;text-shadow:0 0 8px #00e5ff}
+html[data-theme=legacy] .pc.chg{border-color:#ff9a1f;box-shadow:inset 0 0 10px rgba(255,154,31,.25)}
+html[data-theme=legacy] select, html[data-theme=legacy] input[type=text], html[data-theme=legacy] input[type=number], html[data-theme=legacy] input[type=search]{background:#000;background-color:#000;border:1px solid rgba(0,229,255,.6);border-radius:0;color:#bff8ff;box-shadow:inset 0 0 8px rgba(0,229,255,.15)}
+html[data-theme=legacy] select option{background-color:#001015;color:#bff8ff} html[data-theme=legacy] select option:checked{background-color:#00b8d4;color:#001418}
+html[data-theme=legacy] .strip, html[data-theme=legacy] .plist button{background:rgba(0,229,255,.04);border:1px solid rgba(0,229,255,.3);border-radius:0;color:#d8fbff}
+html[data-theme=legacy] .plist button .n{color:#6ff3ff}
+html[data-theme=legacy] .plist button.cur{border-color:#00e5ff;box-shadow:inset 0 0 12px rgba(0,229,255,.35)}
+html[data-theme=legacy] .plist mark{background:#00e5ff;color:#001418}
+html[data-theme=legacy] .hex .b{background:rgba(0,229,255,.06)} html[data-theme=legacy] .log{background:rgba(0,0,0,.8);color:#bff8ff}
+html[data-theme=legacy] .btn, html[data-theme=legacy] .seg button, html[data-theme=legacy] .tg button, html[data-theme=legacy] .pages button, html[data-theme=legacy] nav button, html[data-theme=legacy] .pc .sl button{background:rgba(0,0,0,.65);color:#9ff4ff;border:1px solid rgba(0,229,255,.75);border-radius:0;
+  letter-spacing:.14em;text-transform:uppercase;font-weight:500;font-size:13px;box-shadow:inset 0 0 10px rgba(0,229,255,.18);
+  clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+html[data-theme=legacy] .btn:active, html[data-theme=legacy] .tg button:active, html[data-theme=legacy] .pc .sl button:active{background:rgba(0,229,255,.25)}
+html[data-theme=legacy] .seg{border:0;gap:6px;background:none;overflow:visible}
+html[data-theme=legacy] .btn.primary, html[data-theme=legacy] .seg button.active, html[data-theme=legacy] .tg button.active, html[data-theme=legacy] .pages button.active, html[data-theme=legacy] nav button.active, html[data-theme=legacy] .btn.on{
+  background:linear-gradient(180deg,#e6feff,#5ff0ff 45%,#00b8d4);color:#001418;border-color:#e6feff;box-shadow:inset 0 0 12px #ffffffaa;text-shadow:none}
+html[data-theme=legacy] .btn.warn{border-color:#ff9a1f;color:#ffb066;box-shadow:inset 0 0 10px rgba(255,154,31,.25)}
+html[data-theme=legacy] .rightcol .card:last-child .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html[data-theme=legacy] #sw1, html[data-theme=legacy] #sw2, html[data-theme=legacy] #damper, html[data-theme=legacy] #sost{min-height:64px}
+html[data-theme=legacy] input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:30px}
+html[data-theme=legacy] input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:0;
+  background:linear-gradient(180deg,transparent 22%,rgba(0,229,255,.35) 36%,#f0ffff 50%,rgba(0,229,255,.35) 64%,transparent 78%) 0 0/var(--pct,50%) 100% no-repeat,
+             linear-gradient(180deg,transparent 44%,rgba(0,229,255,.35) 44% 56%,transparent 56%)}
+html[data-theme=legacy] input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-5px;border:0;border-radius:50%;
+  background:radial-gradient(circle,#000 0 40%,#e6feff 46%,#00e5ff 56%,rgba(0,229,255,.35) 64%,rgba(0,229,255,0) 74%)}
+html[data-theme=legacy] input[type=range]::-moz-range-track{height:2px;background:rgba(0,229,255,.35)}
+html[data-theme=legacy] input[type=range]::-moz-range-progress{height:3px;background:#e6feff;box-shadow:0 0 8px #00e5ff}
+html[data-theme=legacy] input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#000;border:2px solid #00e5ff;box-shadow:0 0 10px #00e5ff}
+html[data-theme=legacy] input.vf{width:34px;height:150px;writing-mode:vertical-lr;direction:rtl}
+html[data-theme=legacy] .strip input.vf{height:140px;margin:0 auto}
+html[data-theme=legacy] input.vf::-webkit-slider-runnable-track{width:14px;height:100%;
+  background:linear-gradient(90deg,transparent 22%,rgba(0,229,255,.35) 36%,#f0ffff 50%,rgba(0,229,255,.35) 64%,transparent 78%) 0 100%/100% var(--pct,50%) no-repeat,
+             linear-gradient(90deg,transparent 44%,rgba(0,229,255,.35) 44% 56%,transparent 56%)}
+html[data-theme=legacy] input.vf::-webkit-slider-thumb{margin-top:0;margin-left:-5px}
+html[data-theme=legacy] .cps{border-left:1px solid rgba(0,229,255,.35);box-shadow:none}
+html[data-theme=legacy] .cps:first-child{border-left:0}
+html[data-theme=legacy] .cpt{background:none;box-shadow:none;color:#6ff3ff;letter-spacing:.3em;font-weight:500;border-bottom:1px solid rgba(0,229,255,.6);border-radius:0;text-shadow:0 0 6px #00e5ff}
+html[data-theme=legacy] .mfader .kl{color:#8fdfea;letter-spacing:.15em;font-weight:500}
+html[data-theme=legacy] .xy, html[data-theme=legacy] .ribbon{background-color:#000;background-image:linear-gradient(rgba(0,229,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.14) 1px,transparent 1px);background-size:25px 25px;border:1px solid rgba(0,229,255,.6);border-radius:0}
+html[data-theme=legacy] .xy .dot{background:radial-gradient(circle,#000 0 40%,#e6feff 46%,#00e5ff 58%,rgba(0,229,255,0) 72%);box-shadow:none;width:44px;height:44px;margin:-22px 0 0 -22px}
+html[data-theme=legacy] .xy .lab{color:#6ff3ff}
+html[data-theme=legacy] .ribbon .mark{background:#e6feff;box-shadow:0 0 12px #00e5ff}
+html[data-theme=legacy] .key.w{background:linear-gradient(180deg,#02161b,#000);border:1px solid rgba(0,229,255,.55);box-shadow:inset 0 -2px 8px rgba(0,229,255,.25)}
+html[data-theme=legacy] .key.b{background:#000;border:1px solid rgba(0,229,255,.8);box-shadow:0 0 6px rgba(0,229,255,.4)}
+html[data-theme=legacy] .key .c{color:#6ff3ff}
+html[data-theme=legacy] .key.down.w, html[data-theme=legacy] .key.down.b{background:#00e5ff;box-shadow:0 0 16px #00e5ff}
+html[data-theme=legacy] .key.ext.w, html[data-theme=legacy] .key.ext.b{background:#ff9a1f}
+html[data-theme=legacy] dialog{background:#000a10;color:#d8fbff;border:1px solid #00e5ff;border-radius:0;box-shadow:0 0 20px rgba(0,229,255,.4)}
+.tk{flex-direction:column;align-items:center;touch-action:none;width:88px}
+.tk svg{width:84px;height:84px;overflow:visible}
+.tk .kl{font-size:11px;letter-spacing:.2em;color:#8fdfea;text-transform:uppercase;white-space:nowrap;font-weight:500}
+.tk .kv{font-size:14px;color:#fff;text-shadow:0 0 8px #00e5ff;min-width:50px;text-align:center;font-weight:600;border-bottom:1px solid rgba(0,229,255,.5);margin-top:2px}
+
+/* ======================= GRID '82 THEME: vector graphics, flat blue grid, CRhtml[data-theme=grid82] scanlines, blue / yellow / red ======================= */
+html[data-theme=grid82] body{background:#000;background-image:linear-gradient(rgba(47,123,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(47,123,255,.22) 1px,transparent 1px);
+  background-size:44px 44px;background-attachment:fixed;font-family:Menlo,"Courier New",monospace;color:#9fd0ff}
+html[data-theme=grid82] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+html[data-theme=grid82] header, html[data-theme=grid82] nav{background:#000;border-bottom:3px solid #2f7bff;box-shadow:0 0 14px #2f7bffaa}
+html[data-theme=grid82] .brand{color:#ffd400;font-weight:800;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 0 6px #ff9d00}
+html[data-theme=grid82] .brand small{color:#8fd3ff;text-shadow:0 0 4px #2f7bff}
+html[data-theme=grid82] .lcd{background:#000;border:2px solid #2f7bff;border-radius:14px;box-shadow:0 0 12px #2f7bffaa,inset 0 0 12px #2f7bff55;color:#8fd3ff}
+html[data-theme=grid82] .lcd .slot{color:#ffd400;text-shadow:0 0 8px #ff9d00} html[data-theme=grid82] .lcd .name{color:#cfe9ff;text-shadow:0 0 8px #2f7bff} html[data-theme=grid82] .lcd .mode{color:#ff3b3b;text-shadow:0 0 6px #ff0000}
+html[data-theme=grid82] .busy{color:#ffd400}
+html[data-theme=grid82] .card{background:rgba(0,0,12,.88);border:2px solid #2f7bff;border-radius:16px;box-shadow:0 0 12px #2f7bffaa,inset 0 0 12px #2f7bff44}
+html[data-theme=grid82] .card h2{color:#ffd400;font-weight:800;letter-spacing:.14em;text-shadow:0 0 6px #ff9d00}
+html[data-theme=grid82] .card h2 .note{color:#8fd3ff;text-shadow:none;letter-spacing:0;text-transform:none}
+html[data-theme=grid82] .card h3{color:#ff3b3b;text-shadow:0 0 6px #ff0000}
+html[data-theme=grid82] .note{color:#8fb8e0}
+html[data-theme=grid82] .pc{background:#000814;border:1px solid #2f7bff99;border-radius:10px;box-shadow:inset 0 0 8px #2f7bff33}
+html[data-theme=grid82] .pc .top{color:#8fd3ff;text-transform:uppercase;font-size:11px}
+html[data-theme=grid82] .pc .top b{color:#ffd400;text-shadow:0 0 6px #ff9d00}
+html[data-theme=grid82] .pc.chg{border-color:#ff3b3b;box-shadow:0 0 8px #ff3b3b88}
+html[data-theme=grid82] select, html[data-theme=grid82] input[type=text], html[data-theme=grid82] input[type=number], html[data-theme=grid82] input[type=search]{background:#000;background-color:#000;border:2px solid #2f7bff;border-radius:10px;color:#cfe9ff;font-family:Menlo,monospace}
+html[data-theme=grid82] select option{background-color:#000814;color:#cfe9ff} html[data-theme=grid82] select option:checked{background-color:#ffd400;color:#000}
+html[data-theme=grid82] .strip, html[data-theme=grid82] .plist button{background:#000814;border:1px solid #2f7bff;border-radius:10px;color:#cfe9ff}
+html[data-theme=grid82] .plist button .n{color:#ffd400}
+html[data-theme=grid82] .plist button.cur{border-color:#ffd400;box-shadow:0 0 10px #ffd400aa}
+html[data-theme=grid82] .plist mark{background:#ffd400;color:#000}
+html[data-theme=grid82] .hex .b{background:#000814;color:#8fd3ff} html[data-theme=grid82] .log{background:#000;color:#8fd3ff}
+html[data-theme=grid82] .btn, html[data-theme=grid82] .seg button, html[data-theme=grid82] .tg button, html[data-theme=grid82] .pages button, html[data-theme=grid82] nav button, html[data-theme=grid82] .pc .sl button{background:#000;color:#8fd3ff;border:2px solid #2f7bff;border-radius:12px;
+  font-family:Menlo,monospace;font-weight:800;text-transform:uppercase;letter-spacing:.08em;box-shadow:0 0 8px #2f7bff88,inset 0 0 6px #2f7bff44;text-shadow:0 0 4px #2f7bff}
+html[data-theme=grid82] .btn:active, html[data-theme=grid82] .tg button:active, html[data-theme=grid82] .pc .sl button:active{background:#0a1f4d}
+html[data-theme=grid82] .seg{border:0;gap:6px;background:none;overflow:visible}
+html[data-theme=grid82] .btn.primary, html[data-theme=grid82] .seg button.active, html[data-theme=grid82] .tg button.active, html[data-theme=grid82] .pages button.active, html[data-theme=grid82] nav button.active, html[data-theme=grid82] .btn.on{
+  background:#ffd400;color:#000;border-color:#fff3a0;box-shadow:0 0 14px #ffd400,inset 0 0 8px #fff8;text-shadow:none}
+html[data-theme=grid82] .btn.warn{border-color:#ff3b3b;color:#ff7b7b;box-shadow:0 0 10px #ff3b3baa;text-shadow:0 0 4px #ff0000}
+html[data-theme=grid82] .rightcol .card:last-child .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html[data-theme=grid82] #sw1, html[data-theme=grid82] #sw2, html[data-theme=grid82] #damper, html[data-theme=grid82] #sost{min-height:64px}
+html[data-theme=grid82] input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:30px}
+html[data-theme=grid82] input[type=range]::-webkit-slider-runnable-track{height:10px;border:2px solid #2f7bff;border-radius:6px;box-shadow:0 0 8px #2f7bff88;
+  background:linear-gradient(180deg,#fff7c2,#ffd400 45%,#ff9d00) 0 0/var(--pct,50%) 100% no-repeat,#000}
+html[data-theme=grid82] input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-9px;border:0;
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:radial-gradient(circle,#fff 0 18%,#ff7b7b 35%,#ff1f1f 70%,#8a0000)}
+html[data-theme=grid82] input[type=range]::-moz-range-track{height:8px;border:2px solid #2f7bff;border-radius:6px;background:#000}
+html[data-theme=grid82] input[type=range]::-moz-range-progress{height:8px;border-radius:6px;background:#ffd400}
+html[data-theme=grid82] input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:3px;transform:rotate(45deg);background:#ff1f1f}
+html[data-theme=grid82] input.vf{width:34px;height:150px;writing-mode:vertical-lr;direction:rtl}
+html[data-theme=grid82] .strip input.vf{height:140px;margin:0 auto}
+html[data-theme=grid82] input.vf::-webkit-slider-runnable-track{width:10px;height:100%;background:linear-gradient(90deg,#fff7c2,#ffd400 45%,#ff9d00) 0 100%/100% var(--pct,50%) no-repeat,#000}
+html[data-theme=grid82] input.vf::-webkit-slider-thumb{margin-top:0;margin-left:-9px}
+html[data-theme=grid82] .cps{border-left:2px solid #2f7bff;box-shadow:-1px 0 6px #2f7bff66}
+html[data-theme=grid82] .cps:first-child{border-left:0;box-shadow:none}
+html[data-theme=grid82] .cpt{background:#000;color:#ff3b3b;border:2px solid #ff3b3b;border-radius:10px;box-shadow:0 0 8px #ff3b3b88;text-shadow:0 0 4px #ff0000;font-family:Menlo,monospace;letter-spacing:.14em}
+html[data-theme=grid82] .mfader .kl{color:#8fd3ff;font-family:Menlo,monospace}
+html[data-theme=grid82] .xy, html[data-theme=grid82] .ribbon{background-color:#000;background-image:linear-gradient(rgba(47,123,255,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(47,123,255,.3) 1px,transparent 1px);background-size:22px 22px;border:2px solid #2f7bff;border-radius:14px;box-shadow:0 0 10px #2f7bff88}
+html[data-theme=grid82] .xy .dot{background:#ffd400;box-shadow:0 0 14px #ffd400;border-radius:4px;transform:rotate(45deg);width:26px;height:26px;margin:-13px 0 0 -13px}
+html[data-theme=grid82] .xy .lab{color:#8fd3ff}
+html[data-theme=grid82] .ribbon .mark{background:#ff3b3b;box-shadow:0 0 12px #ff0000}
+html[data-theme=grid82] .key.w{background:#000;border:2px solid #2f7bff;box-shadow:inset 0 0 8px #2f7bff66}
+html[data-theme=grid82] .key.b{background:#06123a;border:2px solid #8fd3ff}
+html[data-theme=grid82] .key .c{color:#8fd3ff}
+html[data-theme=grid82] .key.down.w, html[data-theme=grid82] .key.down.b{background:#ffd400;box-shadow:0 0 14px #ffd400}
+html[data-theme=grid82] .key.ext.w, html[data-theme=grid82] .key.ext.b{background:#ff3b3b}
+html[data-theme=grid82] #octLbl{background:#000;color:#ffd400;border:2px solid #2f7bff}
+html[data-theme=grid82] dialog{background:#000;color:#cfe9ff;border:2px solid #2f7bff;border-radius:16px;box-shadow:0 0 20px #2f7bffaa}
+.ok{flex-direction:column;align-items:center;touch-action:none;width:88px}
+.ok svg{width:84px;height:84px;overflow:visible}
+.ok .kl{font-family:Menlo,monospace;font-size:11px;font-weight:800;color:#8fd3ff;text-transform:uppercase;white-space:nowrap;text-shadow:0 0 4px #2f7bff}
+.ok .kv{font-family:Menlo,monospace;font-size:13px;color:#ffd400;text-shadow:0 0 6px #ff9d00;border:1px solid #2f7bff;border-radius:8px;padding:0 8px;min-width:46px;text-align:center;margin-top:3px}
+
+/* shared by the panel-style themes */
+html[data-theme=legacy] #consolePanel{display:block}
+html[data-theme=legacy] .flatOnly{display:none !important}
+html[data-theme=legacy] .perf{grid-template-columns:1fr}
+html[data-theme=legacy] .perf > .rightcol{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px;align-items:start}
+html[data-theme=legacy] .cpk{align-items:flex-start}
+/* shared by the panel-style themes */
+html[data-theme=grid82] #consolePanel{display:block}
+html[data-theme=grid82] .flatOnly{display:none !important}
+html[data-theme=grid82] .perf{grid-template-columns:1fr}
+html[data-theme=grid82] .perf > .rightcol{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px;align-items:start}
+html[data-theme=grid82] .cpk{align-items:flex-start}
+/* each theme shows only its own knob style */
+.mk,.sk,.pk,.rk,.lk,.tk,.ok{display:none !important}
+html[data-theme=console] .mk, html[data-theme=scg] .sk, html[data-theme=pad] .pk, html[data-theme=vintage] .rk,
+html[data-theme=lcars] .lk, html[data-theme=legacy] .tk, html[data-theme=grid82] .ok{display:flex !important}
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;max-width:560px;width:92%}
 dialog::backdrop{background:#000a}
 @media (max-width:900px){.perf,.grid2{grid-template-columns:1fr}.plist{grid-template-columns:repeat(2,1fr)}.mixer{grid-template-columns:repeat(4,1fr)}}
@@ -835,8 +992,8 @@ dialog::backdrop{background:#000a}
     </div>
     <div class="card">
       <h2>Appearance</h2>
-      <div class="seg" id="themeSeg"><button data-theme="studio">Studio (flat)</button><button data-theme="console">Console (3D)</button><button data-theme="scg">SCG</button><button data-theme="pad">Pad Controller</button><button data-theme="vintage">Vintage Desk</button><button data-theme="lcars">Starship</button></div>
-      <p class="note">Console gives mixer-style knobs, raised sliders and panel-style buttons. SCG matches the VO 5-Band Engineering EQ plug-in. Pad Controller looks like a popular compact pad-and-knob MIDI controller. Vintage Desk is styled after a classic British recording console. Starship is an LCARS-style starship computer display.</p>
+      <div class="seg" id="themeSeg"><button data-theme="studio">Studio (flat)</button><button data-theme="console">Console (3D)</button><button data-theme="scg">SCG</button><button data-theme="pad">Pad Controller</button><button data-theme="vintage">Vintage Desk</button><button data-theme="lcars">Starship</button><button data-theme="legacy">Grid (Legacy)</button><button data-theme="grid82">Grid '82</button></div>
+      <p class="note">Console gives mixer-style knobs, raised sliders and panel-style buttons. SCG matches the VO 5-Band Engineering EQ plug-in. Pad Controller looks like a popular compact pad-and-knob MIDI controller. Vintage Desk is styled after a classic British recording console. Starship is an LCARS-style starship computer display. The two Grid themes take their look from the digital world of the 1982 film and its 2010 sequel.</p>
     </div>
     <div class="card">
       <h2>Editing</h2>
@@ -1709,6 +1866,75 @@ function makeLcarsKnob(parent, label, cc, init, bipolar, tag){
   knobDrag(el, cc, init, () => v, x => { v = x; draw(); ccOut(cc, v, w); }, bipolar ? 64 : 0, true);
   addCC(cc, w);
 }
+// Grid (Legacy) knob: a glowing disc with a light-trail value arc
+function makeLegacyKnob(parent, label, cc, init, bipolar, tag){
+  const C = 60, R = 38, P = Math.PI;
+  const pt = (a, r) => [C + Math.sin(a)*r, C - Math.cos(a)*r];
+  const arc = (a0, a1, r) => { if (Math.abs(a1-a0) < 0.001) return ''; const [x0,y0] = pt(Math.min(a0,a1), r), [x1,y1] = pt(Math.max(a0,a1), r);
+    return `M${x0} ${y0} A${r} ${r} 0 ${Math.abs(a1-a0) > P ? 1 : 0} 1 ${x1} ${y1}`; };
+  if (!document.getElementById('tkDisc')) document.querySelector('svg defs').insertAdjacentHTML('beforeend',
+    `<radialGradient id="tkDisc" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#0d2329"/><stop offset=".85" stop-color="#030a0c"/><stop offset="1" stop-color="#000"/></radialGradient>
+     <filter id="tkGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter>`);
+  const el = document.createElement('div'); el.className = 'tk';
+  el.innerHTML = `<svg viewBox="0 0 120 120">
+      <path d="${arc(-2.356, 2.356, R+9)}" fill="none" stroke="rgba(0,229,255,.18)" stroke-width="3"/>
+      <path class="vg" fill="none" stroke="#00e5ff" stroke-width="7" filter="url(#tkGlow)"/>
+      <path class="va" fill="none" stroke="#f0ffff" stroke-width="2.6"/>
+      <circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#00e5ff" stroke-width="4" filter="url(#tkGlow)" opacity=".7"/>
+      <circle cx="${C}" cy="${C}" r="${R}" fill="url(#tkDisc)" stroke="#9ff4ff" stroke-width="1.6"/>
+      <circle cx="${C}" cy="${C}" r="${R*.74}" fill="none" stroke="rgba(0,229,255,.35)" stroke-width="1"/>
+      <circle cx="${C}" cy="${C}" r="${R*.46}" fill="none" stroke="#00e5ff" stroke-width="2"/>
+      <circle cx="${C}" cy="${C}" r="${R*.2}" fill="#001a20" stroke="#6ff3ff" stroke-width="1"/>
+      <g class="rot"><line x1="${C}" y1="${C-R*.5}" x2="${C}" y2="${C-R*.94}" stroke="#00e5ff" stroke-width="6" filter="url(#tkGlow)"/>
+        <line x1="${C}" y1="${C-R*.5}" x2="${C}" y2="${C-R*.94}" stroke="#f0ffff" stroke-width="2.4"/></g>
+    </svg><div class="kl">${label}</div><div class="kv">${init}</div>`;
+  parent.appendChild(el);
+  let v = init;
+  const draw = () => { if (el.querySelector('input.inl')) return; const a = -2.356 + v/127*4.712;
+    el.querySelectorAll('.rot').forEach(g => g.setAttribute('transform', `rotate(${a*180/P} ${C} ${C})`));
+    const d = bipolar ? arc(0, a, R+9) : arc(-2.356, a, R+9);
+    el.querySelector('.va').setAttribute('d', d); el.querySelector('.vg').setAttribute('d', d);
+    el.querySelector('.kv').textContent = bipolar ? (v-64 > 0 ? '+' : '') + (v-64) : v; };
+  draw();
+  const w = { tag, set(x){ v = x; draw(); } };
+  knobDrag(el, cc, init, () => v, x => { v = x; draw(); ccOut(cc, v, w); }, bipolar ? 64 : 0);
+  addCC(cc, w);
+}
+// Grid '82 knob: a vector wireframe dial, yellow value arc, red pointer
+function make82Knob(parent, label, cc, init, bipolar, tag){
+  const C = 60, R = 36, P = Math.PI;
+  const pt = (a, r) => [C + Math.sin(a)*r, C - Math.cos(a)*r];
+  const arc = (a0, a1, r) => { if (Math.abs(a1-a0) < 0.001) return ''; const [x0,y0] = pt(Math.min(a0,a1), r), [x1,y1] = pt(Math.max(a0,a1), r);
+    return `M${x0} ${y0} A${r} ${r} 0 ${Math.abs(a1-a0) > P ? 1 : 0} 1 ${x1} ${y1}`; };
+  if (!document.getElementById('okGlow')) document.querySelector('svg defs').insertAdjacentHTML('beforeend',
+    `<filter id="okGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2"/></filter>`);
+  let dots = '', spokes = '';
+  for (let i=0;i<=10;i++){ const [x,y] = pt(-2.356 + i*0.4712, R+12); dots += `<rect x="${x-2}" y="${y-2}" width="4" height="4" fill="${i===0||i===10 ? '#ff3b3b' : '#2f7bff'}"/>`; }
+  for (let i=0;i<8;i++){ const t = i*P/4, [a1,b1] = pt(t, R*.32), [a2,b2] = pt(t, R*.7); spokes += `<line x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}" stroke="#2f7bff" stroke-width="1.5"/>`; }
+  const el = document.createElement('div'); el.className = 'ok';
+  el.innerHTML = `<svg viewBox="0 0 120 120">${dots}
+      <path class="vg" fill="none" stroke="#ffd400" stroke-width="9" filter="url(#okGlow)" opacity=".8"/>
+      <path class="va" fill="none" stroke="#fff3a0" stroke-width="4"/>
+      <circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#2f7bff" stroke-width="6" filter="url(#okGlow)"/>
+      <circle cx="${C}" cy="${C}" r="${R}" fill="#000" stroke="#5fa0ff" stroke-width="3"/>
+      <circle cx="${C}" cy="${C}" r="${R*.7}" fill="none" stroke="#2f7bff" stroke-width="1.5"/>
+      <g class="rot">${spokes}
+        <line x1="${C}" y1="${C}" x2="${C}" y2="${C-R}" stroke="#ff1f1f" stroke-width="7" filter="url(#okGlow)"/>
+        <line x1="${C}" y1="${C}" x2="${C}" y2="${C-R}" stroke="#ff8a8a" stroke-width="3"/></g>
+      <circle cx="${C}" cy="${C}" r="${R*.2}" fill="#000" stroke="#8fd3ff" stroke-width="2"/>
+    </svg><div class="kl">${label}</div><div class="kv">${init}</div>`;
+  parent.appendChild(el);
+  let v = init;
+  const draw = () => { if (el.querySelector('input.inl')) return; const a = -2.356 + v/127*4.712;
+    el.querySelectorAll('.rot').forEach(g => g.setAttribute('transform', `rotate(${a*180/P} ${C} ${C})`));
+    const d = bipolar ? arc(0, a, R+5) : arc(-2.356, a, R+5);
+    el.querySelector('.va').setAttribute('d', d); el.querySelector('.vg').setAttribute('d', d);
+    el.querySelector('.kv').textContent = bipolar ? (v-64 > 0 ? '+' : '') + (v-64) : v; };
+  draw();
+  const w = { tag, set(x){ v = x; draw(); } };
+  knobDrag(el, cc, init, () => v, x => { v = x; draw(); ccOut(cc, v, w); }, bipolar ? 64 : 0);
+  addCC(cc, w);
+}
 function makeFader(parent, label, cc, init, cls, tag){
   const w0 = document.createElement('div'); w0.className = cls === 'vf' ? 'mfader' : 'vs';
   w0.innerHTML = cls === 'vf' ? `<input class="vf" type="range" min="0" max="127" value="${init}"><div class="kl">${label}</div>`
@@ -1730,6 +1956,7 @@ const KNOBS_A = [['Cutoff',74,'green','bi'],['Resonance',71,'green','bi'],['EG I
     makePadKnob(host, l, cc, 64, true, 'pA');
     makeRetroKnob(host, l, cc, 64, {74:'red', 71:'blue', 79:'blue', 72:'grey'}[cc], true, 'rA');
     makeLcarsKnob(host, l, cc, 64, true, 'lA');
+    makeLegacyKnob(host, l, cc, 64, true, 'tA'); make82Knob(host, l, cc, 64, true, 'oA');
   });
   buildKnobsB();
   [['Volume',7,127],['Expression',11,127],['Pan',10,64]].forEach(([l,cc,init]) => makeFader($('#levelSliders'), l, cc, init, '', 'flatL'));
@@ -1738,17 +1965,19 @@ const KNOBS_A = [['Cutoff',74,'green','bi'],['Resonance',71,'green','bi'],['EG I
   makePadKnob($('#cpOut'), 'Pan', 10, 64, true, 'pO');
   makeRetroKnob($('#cpOut'), 'Pan', 10, 64, 'grey', true, 'rO');
   makeLcarsKnob($('#cpOut'), 'Pan', 10, 64, true, 'lO');
+  makeLegacyKnob($('#cpOut'), 'Pan', 10, 64, true, 'tO'); make82Knob($('#cpOut'), 'Pan', 10, 64, true, 'oO');
   makeFader($('#cpOut'), 'Volume', 7, 127, 'vf', 'mO');
   makeFader($('#cpOut'), 'Expr', 11, 127, 'vf', 'mO');
 })();
 function buildKnobsB(){
-  dropCC('flatB'); dropCC('mB'); dropCC('sB'); dropCC('pB'); dropCC('rB'); dropCC('lB');
+  dropCC('flatB'); dropCC('mB'); dropCC('sB'); dropCC('pB'); dropCC('rB'); dropCC('lB'); dropCC('tB'); dropCC('oB');
   const B = $('#knobsB'), M = $('#cpAssign'); B.innerHTML = ''; M.innerHTML = '';
   cfg.knobB.forEach((cc,i) => { makeKnob(B, 'Knob '+(i+1)+'-B', cc, 64, 'flatB'); makeMackieKnob(M, (i+1)+'-B · CC'+cc, cc, 64, 'yellow', 'bi', 'mB');
     makeScgKnob(M, 'Knob '+(i+1)+'-B', cc, 64, 0xD8453B, true, 'sB');
     makePadKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'pB');
     makeRetroKnob(M, 'Knob '+(i+1)+'-B', cc, 64, 'grey', true, 'rB');
-    makeLcarsKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'lB'); });
+    makeLcarsKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'lB');
+    makeLegacyKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'tB'); make82Knob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'oB'); });
 }
 function toggleBtn(id, cc){
   const b = $(id); let on = false;
