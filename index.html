@@ -741,6 +741,196 @@ html[data-theme=grid82] .cpk{align-items:flex-start}
 .mk,.sk,.pk,.rk,.lk,.tk,.ok{display:none !important}
 html[data-theme=console] .mk, html[data-theme=scg] .sk, html[data-theme=pad] .pk, html[data-theme=vintage] .rk,
 html[data-theme=lcars] .lk, html[data-theme=legacy] .tk, html[data-theme=grid82] .ok{display:flex !important}
+/* ======================= CLASSIC BRIDGE THEME (1960s starship bridge: charcoal consoles, beige trim, jewel buttons, red rail) ======================= */
+html[data-theme=classic]{--cb-trim:#d9c79a;--cb-face:#26292e;--cb-face2:#1b1d21;--cb-rail:#b3221b}
+html[data-theme=classic] body{background-color:#07080c;font-family:Futura,"Century Gothic","Trebuchet MS",sans-serif;color:#efe6cf;
+  background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 120px 80px,#cfe,transparent),
+  radial-gradient(1.5px 1.5px at 200px 150px,#fff,transparent),radial-gradient(1px 1px at 300px 40px,#ffe,transparent),radial-gradient(1px 1px at 80px 190px,#fff,transparent);
+  background-size:340px 220px}
+html[data-theme=classic] header{background:linear-gradient(180deg,#30343a,#22252a);border-bottom:6px solid var(--cb-rail);box-shadow:0 2px 0 #5a0f0a,0 4px 10px #000a}
+html[data-theme=classic] nav{background:linear-gradient(180deg,#2a2d33,#1e2125);border-bottom:3px solid var(--cb-trim)}
+html[data-theme=classic] .brand{color:var(--cb-trim);text-transform:uppercase;letter-spacing:.2em;font-weight:700}
+html[data-theme=classic] .brand small{color:#9fb6c9;letter-spacing:.1em}
+html[data-theme=classic] .lcd{border:4px solid var(--cb-trim);border-radius:18px/30px;color:#cfe8ff;box-shadow:inset 0 0 20px #000,0 0 0 2px #111;
+  background-color:#000;background-image:radial-gradient(1px 1px at 30px 12px,#fff,transparent),radial-gradient(1px 1px at 140px 30px,#bdf,transparent),
+  radial-gradient(1.5px 1.5px at 260px 18px,#fff,transparent),radial-gradient(1px 1px at 380px 34px,#fff,transparent);background-size:420px 48px}
+html[data-theme=classic] .lcd .name, html[data-theme=classic] .lcd .slot{font-family:Futura,"Century Gothic",sans-serif;color:#e8f4ff;text-shadow:0 0 8px #6ab8ff;letter-spacing:.06em}
+html[data-theme=classic] .lcd .mode{color:#ffcf4a}
+html[data-theme=classic] .busy{color:#ffcf4a}
+html[data-theme=classic] .card{background:linear-gradient(180deg,var(--cb-face),var(--cb-face2));border:3px solid var(--cb-trim);border-radius:22px 22px 8px 8px;
+  box-shadow:inset 0 2px 0 #ffffff14,0 6px 14px #000c}
+html[data-theme=classic] .card h2{color:var(--cb-trim);letter-spacing:.2em;font-weight:700}
+html[data-theme=classic] .card h2 .note{color:#9fb6c9;letter-spacing:.02em;text-transform:none;font-weight:400}
+html[data-theme=classic] .card h3{color:#ffcf4a}
+html[data-theme=classic] .note{color:#9fb6c9}
+html[data-theme=classic] .pc{background:#15171b;border:1px solid #3a3d44;border-radius:10px;box-shadow:inset 0 2px 4px #000a}
+html[data-theme=classic] .pc .top{color:#d6cbad;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+html[data-theme=classic] .pc .top b{color:#7fe0ff;text-shadow:0 0 6px #2aa8ff}
+html[data-theme=classic] .pc.chg{border-color:#ffcf4a;box-shadow:0 0 0 1px #ffcf4a}
+html[data-theme=classic] select, html[data-theme=classic] input[type=text], html[data-theme=classic] input[type=number], html[data-theme=classic] input[type=search]{background:#0c0d10;background-color:#0c0d10;color:#efe6cf;border:2px solid var(--cb-trim);border-radius:8px}
+html[data-theme=classic] select option{background-color:#1b1d21;color:#efe6cf} html[data-theme=classic] select option:checked{background-color:#d8261a;color:#fff}
+html[data-theme=classic] .strip, html[data-theme=classic] .plist button{background:#15171b;border:1px solid #3a3d44;border-radius:10px;color:#efe6cf}
+html[data-theme=classic] .plist button .n{color:#ffcf4a}
+html[data-theme=classic] .plist button.cur{border-color:#2ecc71;box-shadow:0 0 10px #2ecc71aa}
+html[data-theme=classic] .plist mark{background:#ffcf4a;color:#111}
+html[data-theme=classic] .hex .b{background:#15171b} html[data-theme=classic] .log{background:#000;color:#7fe0ff}
+/* translucent jewel buttons: dim when off, glowing when lit; colours cycle red / amber / green / blue */
+html[data-theme=classic] .btn, html[data-theme=classic] .seg button, html[data-theme=classic] .tg button, html[data-theme=classic] .pages button, html[data-theme=classic] nav button, html[data-theme=classic] .pc .sl button{
+  --jw:#e0301f;--jwd:#5a1410;--jwk:#7a0f08;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%),linear-gradient(180deg,var(--jwd),#0d0d0d);
+  border:2px solid #0a0a0a;border-radius:4px;color:#f3ead2;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px;
+  box-shadow:inset 0 -3px 6px #0009,inset 0 0 0 1px #ffffff12,0 2px 0 #000}
+html[data-theme=classic] .btn:nth-child(4n+2), html[data-theme=classic] .seg button:nth-child(4n+2), html[data-theme=classic] .tg button:nth-child(4n+2), html[data-theme=classic] .pages button:nth-child(4n+2), html[data-theme=classic] nav button:nth-child(4n+2){--jw:#ffc21a;--jwd:#5c4706;--jwk:#7a5a00}
+html[data-theme=classic] .btn:nth-child(4n+3), html[data-theme=classic] .seg button:nth-child(4n+3), html[data-theme=classic] .tg button:nth-child(4n+3), html[data-theme=classic] .pages button:nth-child(4n+3), html[data-theme=classic] nav button:nth-child(4n+3){--jw:#2fd36c;--jwd:#0f4a2a;--jwk:#0a5a2a}
+html[data-theme=classic] .btn:nth-child(4n), html[data-theme=classic] .seg button:nth-child(4n), html[data-theme=classic] .tg button:nth-child(4n), html[data-theme=classic] .pages button:nth-child(4n), html[data-theme=classic] nav button:nth-child(4n){--jw:#3fa9f5;--jwd:#123b5a;--jwk:#0b3d6e}
+html[data-theme=classic] .btn:active, html[data-theme=classic] .tg button:active, html[data-theme=classic] .pc .sl button:active, html[data-theme=classic] .seg button:active{filter:brightness(1.5)}
+html[data-theme=classic] .seg{border:0;gap:6px;background:none;overflow:visible}
+html[data-theme=classic] .btn.primary, html[data-theme=classic] .seg button.active, html[data-theme=classic] .tg button.active, html[data-theme=classic] .pages button.active, html[data-theme=classic] nav button.active, html[data-theme=classic] .btn.on{
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 50%),radial-gradient(ellipse at 50% 55%,#fff 0%,var(--jw) 45%,var(--jwk) 100%);
+  color:#111;text-shadow:0 1px 0 #fff8;box-shadow:0 0 16px var(--jw),inset 0 0 0 1px #fff6,0 2px 0 #000}
+html[data-theme=classic] .btn.warn{--jw:#e0301f;--jwd:#7a1a12;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 45%),linear-gradient(180deg,#a3261b,#4a0c07)}
+html[data-theme=classic] .btn:disabled{opacity:.45}
+html[data-theme=classic] #sw1, html[data-theme=classic] #sw2, html[data-theme=classic] #damper, html[data-theme=classic] #sost{min-height:64px}
+html[data-theme=classic] .rightcol .card:last-child .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* sliders: amber-lit slot with a red jewel handle */
+html[data-theme=classic] input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:34px}
+html[data-theme=classic] input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;border:2px solid var(--cb-trim);
+  background:linear-gradient(180deg,#fff0c2,#ffb52e 40%,#d26f00 75%,#7a3a00) 0 0/var(--pct,50%) 100% no-repeat,#050505;box-shadow:inset 0 2px 3px #000}
+html[data-theme=classic] input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:30px;margin-top:-11px;border:2px solid #0a0a0a;border-radius:4px;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%), radial-gradient(ellipse at 50% 60%,#ff8a7a,#d8261a 55%,#6e0d07);box-shadow:0 0 10px #ff3b2b88,0 3px 4px #000c}
+html[data-theme=classic] input[type=range]::-moz-range-track{height:10px;border-radius:6px;border:2px solid var(--cb-trim);background:#050505}
+html[data-theme=classic] input[type=range]::-moz-range-progress{height:10px;border-radius:6px;background:linear-gradient(180deg,#fff0c2,#ffb52e 40%,#d26f00)}
+html[data-theme=classic] input[type=range]::-moz-range-thumb{width:18px;height:28px;border-radius:4px;border:2px solid #0a0a0a;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%), radial-gradient(ellipse at 50% 60%,#ff8a7a,#d8261a 55%,#6e0d07)}
+html[data-theme=classic] input.vf{width:38px;height:150px;writing-mode:vertical-lr;direction:rtl}
+html[data-theme=classic] .strip input.vf{height:140px;margin:0 auto}
+html[data-theme=classic] input.vf::-webkit-slider-runnable-track{width:12px;height:100%;background:linear-gradient(90deg,#fff0c2,#ffb52e 40%,#d26f00 75%,#7a3a00) 0 100%/100% var(--pct,50%) no-repeat,#050505}
+html[data-theme=classic] input.vf::-webkit-slider-thumb{width:32px;height:20px;margin-top:0;margin-left:-12px}
+html[data-theme=classic] .cps{border-left:3px solid var(--cb-trim);border-radius:0;box-shadow:none}
+html[data-theme=classic] .cps:first-child{border-left:0}
+html[data-theme=classic] .cpt{background:var(--cb-rail);color:#fff3dc;border-radius:12px;box-shadow:inset 0 1px 0 #ffffff40,0 2px 0 #000;letter-spacing:.18em;font-size:11px}
+html[data-theme=classic] .mfader .kl{color:var(--cb-trim);letter-spacing:.12em}
+html[data-theme=classic] .xy, html[data-theme=classic] .ribbon{background:#000;border:3px solid var(--cb-trim);border-radius:16px;box-shadow:inset 0 0 18px #000}
+html[data-theme=classic] .xy .dot{background:radial-gradient(circle at 40% 35%,#fff,#3fa9f5 45%,#0b3d6e);box-shadow:0 0 16px #3fa9f5}
+html[data-theme=classic] .xy .lab{color:#9fb6c9}
+html[data-theme=classic] .ribbon .mark{background:#2fd36c;box-shadow:0 0 12px #2fd36c}
+html[data-theme=classic] .key.w{background:linear-gradient(180deg,#efe6cf,#fffaf0 75%,#d9cfb6);box-shadow:inset 0 -5px 0 #c4b897,0 2px 3px #000}
+html[data-theme=classic] .key.b{background:linear-gradient(180deg,#000,#2a2a2a 85%,#0a0a0a)}
+html[data-theme=classic] .key.down.w, html[data-theme=classic] .key.down.b{background:#ffc21a;box-shadow:0 0 12px #ffc21a}
+html[data-theme=classic] .key.ext.w, html[data-theme=classic] .key.ext.b{background:#2fd36c}
+html[data-theme=classic] #octLbl{background:#000;color:#ffcf4a;border:2px solid var(--cb-trim)}
+html[data-theme=classic] dialog{background:#1b1d21;color:#efe6cf;border:3px solid var(--cb-trim);border-radius:18px}
+html[data-theme=classic] #consolePanel{display:block}
+html[data-theme=classic] .flatOnly{display:none !important}
+html[data-theme=classic] .perf{grid-template-columns:1fr}
+html[data-theme=classic] .perf > .rightcol{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px;align-items:start}
+html[data-theme=classic] .cpk{align-items:flex-start}
+.ck{flex-direction:column;align-items:center;touch-action:none;width:86px}
+.ck svg{width:84px;height:84px;overflow:visible}
+.ck .kl{font-family:Futura,"Century Gothic",sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;color:#d9c79a;text-transform:uppercase;white-space:nowrap}
+.ck .kv{font-family:Futura,"Century Gothic",sans-serif;font-size:13px;color:#7fe0ff;text-shadow:0 0 6px #2aa8ff;background:#000;border:1px solid #d9c79a;border-radius:8px;padding:0 8px;min-width:46px;text-align:center;margin-top:3px}
+.ck{display:none !important}
+html[data-theme=classic] .ck{display:flex !important}
+
+/* ======================= TRITON EXTREME THEME (deep metallic blue, html[data-theme=extreme]ouchView screen, rubber LED buttons, Valve Force blister) ======================= */
+html[data-theme=extreme]{--tx-blue:#16244c;--tx-blue2:#0c1633;--tx-silver:#cfd6de;--tx-led:#ff3a1f;--tx-valve:#3fa0ff}
+html[data-theme=extreme] body{background-color:#0a1430;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#dfe6ee;
+  background-image:radial-gradient(circle at 30% 20%,rgba(120,150,230,.18),transparent 55%),
+    repeating-radial-gradient(circle at 17% 31%,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),
+    linear-gradient(160deg,#1c2c5c,#0b1530 70%)}
+html[data-theme=extreme] header{background:linear-gradient(180deg,#22336a,#14214a);border-bottom:1px solid #050b1c;box-shadow:inset 0 1px 0 #ffffff22,0 3px 10px #0009;position:relative}
+html[data-theme=extreme] header::after{content:"";position:absolute;right:18px;top:50%;width:120px;height:44px;margin-top:-22px;border-radius:22px;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 55%,#e8f4ff 0%,#7cc0ff 18%,#2f7fe0 40%,rgba(30,80,200,.35) 62%,rgba(10,30,80,.6) 100%);
+  box-shadow:inset 0 2px 6px #ffffff66,inset 0 -6px 10px #0a1a4a,0 0 18px #3fa0ff88;border:1px solid #9fc8ff66}
+html[data-theme=extreme] header .busy{margin-right:140px}
+html[data-theme=extreme] nav{background:linear-gradient(180deg,#1a2955,#111d40);border-bottom:1px solid #050b1c}
+html[data-theme=extreme] .brand{color:var(--tx-silver);letter-spacing:.14em;text-transform:uppercase;font-weight:300;font-size:16px}
+html[data-theme=extreme] .brand small{color:#ffffff;font-weight:700;letter-spacing:.2em;font-style:italic}
+/* TouchView screen: dark pixels on a pale blue-grey backlight */
+html[data-theme=extreme] .lcd{background:linear-gradient(180deg,#b7c8d6,#9cb2c4);border:6px solid #05070c;border-radius:6px;color:#0b1a2e;
+  box-shadow:inset 0 0 0 1px #6d8396,inset 0 2px 8px #0003,0 0 0 1px #2a3550}
+html[data-theme=extreme] .lcd .slot, html[data-theme=extreme] .lcd .name{color:#0b1a2e;text-shadow:none;font-family:Menlo,Consolas,monospace}
+html[data-theme=extreme] .lcd .mode{color:#24384f;opacity:1}
+html[data-theme=extreme] .busy{color:#9fd0ff}
+html[data-theme=extreme] .card{background:linear-gradient(180deg,#1f2f60,#152349);border:1px solid #0a1430;border-radius:4px;
+  box-shadow:inset 0 1px 0 #ffffff1f,inset 0 -1px 0 #0006,0 4px 12px #0008}
+html[data-theme=extreme] .card h2{color:#ffffff;font-weight:700;letter-spacing:.16em;font-size:12px}
+html[data-theme=extreme] .card h2 .note{color:#9fb3d6;letter-spacing:0;text-transform:none;font-weight:400}
+html[data-theme=extreme] .card h3{color:#9fd0ff}
+html[data-theme=extreme] .note{color:#9fb3d6}
+/* small TouchView windows for values */
+html[data-theme=extreme] .pc{background:#14204a;border:1px solid #0a1430;border-radius:3px;box-shadow:inset 0 1px 0 #ffffff12}
+html[data-theme=extreme] .pc .top{color:#cfd6de;text-transform:uppercase;font-size:10.5px;letter-spacing:.1em}
+html[data-theme=extreme] .pc .top b{background:linear-gradient(180deg,#b7c8d6,#9cb2c4);color:#0b1a2e;padding:0 6px;border-radius:2px;font-family:Menlo,monospace;font-size:12px;box-shadow:inset 0 0 0 1px #05070c}
+html[data-theme=extreme] .pc .top b:empty{display:none}
+html[data-theme=extreme] .pc.chg{border-color:var(--tx-led);box-shadow:0 0 0 1px var(--tx-led)}
+html[data-theme=extreme] select, html[data-theme=extreme] input[type=text], html[data-theme=extreme] input[type=number], html[data-theme=extreme] input[type=search]{background:linear-gradient(180deg,#b7c8d6,#9cb2c4);background-color:#a9bccc;color:#0b1a2e;border:2px solid #05070c;border-radius:3px;font-family:Menlo,monospace}
+html[data-theme=extreme] select option{background-color:#b7c8d6;color:#0b1a2e} html[data-theme=extreme] select option:checked{background-color:#0b1a2e;color:#b7c8d6}
+html[data-theme=extreme] .strip, html[data-theme=extreme] .plist button{background:#14204a;border:1px solid #0a1430;border-radius:3px;color:#dfe6ee}
+html[data-theme=extreme] .plist button .n{color:#9fd0ff}
+html[data-theme=extreme] .plist button.cur{background:linear-gradient(180deg,#b7c8d6,#9cb2c4);color:#0b1a2e;border-color:#05070c}
+html[data-theme=extreme] .plist button.cur .n{color:#24384f}
+html[data-theme=extreme] .plist mark{background:#0b1a2e;color:#b7c8d6}
+html[data-theme=extreme] .hex .b{background:#14204a} html[data-theme=extreme] .log{background:linear-gradient(180deg,#b7c8d6,#9cb2c4);color:#0b1a2e}
+html[data-theme=extreme] .log .in, html[data-theme=extreme] .log .out, html[data-theme=extreme] .log .d{color:#0b1a2e}
+/* dark rubber buttons with an LED that lights when selected */
+html[data-theme=extreme] .btn, html[data-theme=extreme] .seg button, html[data-theme=extreme] .tg button, html[data-theme=extreme] .pages button, html[data-theme=extreme] nav button, html[data-theme=extreme] .pc .sl button{position:relative;
+  background:linear-gradient(180deg,#4b505a,#30343c 60%,#262a31);border:1px solid #05070c;border-radius:3px;color:#e6eaef;font-weight:600;
+  text-transform:uppercase;letter-spacing:.08em;font-size:12px;box-shadow:inset 0 1px 0 #ffffff2a,0 2px 0 #05070c,0 3px 5px #0008;padding-left:24px}
+html[data-theme=extreme] .btn::before, html[data-theme=extreme] .seg button::before, html[data-theme=extreme] .tg button::before, html[data-theme=extreme] .pages button::before, html[data-theme=extreme] nav button::before{content:"";position:absolute;left:9px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;
+  background:#4a1208;box-shadow:inset 0 1px 1px #000a}
+html[data-theme=extreme] .pc .sl button{padding-left:0}
+html[data-theme=extreme] .btn:active, html[data-theme=extreme] .tg button:active, html[data-theme=extreme] .pc .sl button:active, html[data-theme=extreme] .seg button:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #000a}
+html[data-theme=extreme] .seg{border:0;gap:5px;background:none;overflow:visible}
+html[data-theme=extreme] .btn.primary, html[data-theme=extreme] .seg button.active, html[data-theme=extreme] .tg button.active, html[data-theme=extreme] .pages button.active, html[data-theme=extreme] nav button.active, html[data-theme=extreme] .btn.on{background:linear-gradient(180deg,#575d68,#383d46 60%,#2c3038);color:#fff}
+html[data-theme=extreme] .btn.primary::before, html[data-theme=extreme] .seg button.active::before, html[data-theme=extreme] .tg button.active::before, html[data-theme=extreme] .pages button.active::before, html[data-theme=extreme] nav button.active::before, html[data-theme=extreme] .btn.on::before{
+  background:radial-gradient(circle at 40% 35%,#ffd2c8,var(--tx-led) 45%,#8a1400);box-shadow:0 0 8px var(--tx-led),0 0 2px #fff}
+html[data-theme=extreme] .btn.warn{color:#ffb4a8}
+html[data-theme=extreme] .btn:disabled{opacity:.45}
+html[data-theme=extreme] #sw1, html[data-theme=extreme] #sw2, html[data-theme=extreme] #damper, html[data-theme=extreme] #sost{min-height:56px}
+html[data-theme=extreme] .rightcol .card:last-child .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* sliders: dark slot, blue valve-LED glow fill, grey ribbed cap like the VALUE slider */
+html[data-theme=extreme] input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:34px}
+html[data-theme=extreme] input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:2px;border:1px solid #05070c;
+  background:linear-gradient(180deg,#d8ecff,#3fa0ff 45%,#1652b8) 0 0/var(--pct,50%) 100% no-repeat,#05070c;box-shadow:0 1px 0 #ffffff1c}
+html[data-theme=extreme] input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:30px;margin-top:-12px;border:1px solid #05070c;border-radius:2px;
+  background:linear-gradient(90deg,transparent 0 44%,#ffffff 44% 56%,transparent 56%) 50% 50%/100% 64% no-repeat, repeating-linear-gradient(0deg,#ffffff1c 0 1px,transparent 1px 3px), linear-gradient(90deg,#3a3f48,#9aa3ae 35%,#c9d0d8 50%,#7d8590 70%,#2c3038);box-shadow:2px 3px 4px #000b}
+html[data-theme=extreme] input[type=range]::-moz-range-track{height:8px;background:#05070c}
+html[data-theme=extreme] input[type=range]::-moz-range-progress{height:8px;background:linear-gradient(180deg,#d8ecff,#3fa0ff 45%,#1652b8)}
+html[data-theme=extreme] input[type=range]::-moz-range-thumb{width:16px;height:30px;border-radius:2px;border:1px solid #05070c;background:linear-gradient(90deg,transparent 0 44%,#ffffff 44% 56%,transparent 56%) 50% 50%/100% 64% no-repeat, repeating-linear-gradient(0deg,#ffffff1c 0 1px,transparent 1px 3px), linear-gradient(90deg,#3a3f48,#9aa3ae 35%,#c9d0d8 50%,#7d8590 70%,#2c3038)}
+html[data-theme=extreme] input.vf{width:36px;height:150px;writing-mode:vertical-lr;direction:rtl}
+html[data-theme=extreme] .strip input.vf{height:140px;margin:0 auto}
+html[data-theme=extreme] input.vf::-webkit-slider-runnable-track{width:8px;height:100%;background:linear-gradient(90deg,#d8ecff,#3fa0ff 45%,#1652b8) 0 100%/100% var(--pct,50%) no-repeat,#05070c}
+html[data-theme=extreme] input.vf::-webkit-slider-thumb{width:32px;height:16px;margin-top:0;margin-left:-13px;background:linear-gradient(0deg,transparent 0 42%,#ffffff 42% 58%,transparent 58%) 50% 50%/64% 100% no-repeat, repeating-linear-gradient(90deg,#ffffff1c 0 1px,transparent 1px 3px), linear-gradient(180deg,#c9d0d8,#9aa3ae 40%,#5d6570 75%,#2c3038)}
+html[data-theme=extreme] .cps{border-left:1px solid #5f7099;box-shadow:none}
+html[data-theme=extreme] .cps:first-child{border-left:0}
+html[data-theme=extreme] .cpt{background:none;box-shadow:none;color:#fff;border-bottom:1px solid #cfd6de;border-radius:0;letter-spacing:.2em;font-size:11px}
+html[data-theme=extreme] .mfader .kl{color:#cfd6de;letter-spacing:.1em}
+html[data-theme=extreme] .xy{background:radial-gradient(circle at 50% 50%,#1d2d5c,#0c1633 75%);border:1px solid #05070c;border-radius:4px;box-shadow:inset 0 2px 8px #000a}
+html[data-theme=extreme] .xy .dot{background:radial-gradient(circle at 40% 32%,#6a707a,#25282e 60%,#0a0b0d);box-shadow:0 5px 8px #000,0 0 0 4px #0a1430;width:40px;height:40px;margin:-20px 0 0 -20px}
+html[data-theme=extreme] .xy .lab{color:#9fb3d6}
+html[data-theme=extreme] .ribbon{background:linear-gradient(180deg,#2b3038,#14171c);border:1px solid #05070c;border-radius:4px}
+html[data-theme=extreme] .ribbon .mark{background:var(--tx-valve);box-shadow:0 0 10px var(--tx-valve)}
+html[data-theme=extreme] .key.down.w, html[data-theme=extreme] .key.down.b{background:#3fa0ff}
+html[data-theme=extreme] #octLbl{background:linear-gradient(180deg,#b7c8d6,#9cb2c4);color:#0b1a2e;border:1px solid #05070c}
+html[data-theme=extreme] dialog{background:#152349;color:#dfe6ee;border:1px solid #05070c;border-radius:4px}
+html[data-theme=extreme] #consolePanel{display:block}
+html[data-theme=extreme] .flatOnly{display:none !important}
+html[data-theme=extreme] .perf{grid-template-columns:1fr}
+html[data-theme=extreme] .perf > .rightcol{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px;align-items:start}
+html[data-theme=extreme] .cpk{align-items:flex-start}
+.xk{display:none !important}
+html[data-theme=extreme] .xk{display:flex !important}
+.xk{flex-direction:column;align-items:center;touch-action:none;width:84px}
+.xk svg{width:80px;height:80px;overflow:visible}
+.xk .kl{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:#ffffff;text-transform:uppercase;white-space:nowrap}
+.xk .kv{font-family:Menlo,monospace;font-size:12px;color:#0b1a2e;background:linear-gradient(180deg,#b7c8d6,#9cb2c4);border:1px solid #05070c;border-radius:2px;padding:0 7px;min-width:46px;text-align:center;margin-top:3px}
+
+html[data-theme=extreme] .pc .tg button.active{border-color:#05070c}
+html[data-theme=classic] .pc .tg button.active{border-color:#0a0a0a}
+html[data-theme=vintage] .pc .tg button.active{border-color:#14100a}
+html[data-theme=console] .pc .tg button.active{border-color:#07080a}
+html[data-theme=scg] .pc .tg button.active{border-color:rgb(6,8,7)}
+html[data-theme=pad] .pc .tg button.active{border-color:#3a0003}
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;max-width:560px;width:92%}
 dialog::backdrop{background:#000a}
 @media (max-width:900px){.perf,.grid2{grid-template-columns:1fr}.plist{grid-template-columns:repeat(2,1fr)}.mixer{grid-template-columns:repeat(4,1fr)}}
@@ -992,8 +1182,8 @@ dialog::backdrop{background:#000a}
     </div>
     <div class="card">
       <h2>Appearance</h2>
-      <div class="seg" id="themeSeg"><button data-theme="studio">Studio (flat)</button><button data-theme="console">Console (3D)</button><button data-theme="scg">SCG</button><button data-theme="pad">Pad Controller</button><button data-theme="vintage">Vintage Desk</button><button data-theme="lcars">Starship</button><button data-theme="legacy">Grid (Legacy)</button><button data-theme="grid82">Grid '82</button></div>
-      <p class="note">Console gives mixer-style knobs, raised sliders and panel-style buttons. SCG matches the VO 5-Band Engineering EQ plug-in. Pad Controller looks like a popular compact pad-and-knob MIDI controller. Vintage Desk is styled after a classic British recording console. Starship is an LCARS-style starship computer display. The two Grid themes take their look from the digital world of the 1982 film and its 2010 sequel.</p>
+      <div class="seg" id="themeSeg"><button data-theme="studio">Studio (flat)</button><button data-theme="console">Console (3D)</button><button data-theme="scg">SCG</button><button data-theme="pad">Pad Controller</button><button data-theme="vintage">Vintage Desk</button><button data-theme="lcars">Starship</button><button data-theme="legacy">Grid (Legacy)</button><button data-theme="grid82">Grid '82</button><button data-theme="classic">Classic Bridge</button><button data-theme="extreme">Triton Extreme</button></div>
+      <p class="note">Console gives mixer-style knobs, raised sliders and panel-style buttons. SCG matches the VO 5-Band Engineering EQ plug-in. Pad Controller looks like a popular compact pad-and-knob MIDI controller. Vintage Desk is styled after a classic British recording console. Starship is an LCARS-style starship computer display. The two Grid themes take their look from the digital world of the 1982 film and its 2010 sequel. Classic Bridge is styled after a 1960s TV starship bridge. Triton Extreme matches the keyboard itself.</p>
     </div>
     <div class="card">
       <h2>Editing</h2>
@@ -1935,6 +2125,66 @@ function make82Knob(parent, label, cc, init, bipolar, tag){
   knobDrag(el, cc, init, () => v, x => { v = x; draw(); ccOut(cc, v, w); }, bipolar ? 64 : 0);
   addCC(cc, w);
 }
+// Classic Bridge knob: chrome bezel, black domed knob, red jewel pointer, printed scale
+function makeClassicKnob(parent, label, cc, init, bipolar, tag){
+  const C = 60, R = 28, P = Math.PI;
+  const pt = (a, r) => [C + Math.sin(a)*r, C - Math.cos(a)*r];
+  if (!document.getElementById('ckChrome')) document.querySelector('svg defs').insertAdjacentHTML('beforeend',
+    `<linearGradient id="ckChrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#9da3aa"/><stop offset=".55" stop-color="#eef1f4"/><stop offset=".8" stop-color="#6f757c"/><stop offset="1" stop-color="#d8dde2"/></linearGradient>
+     <radialGradient id="ckKnob" cx="40%" cy="32%" r="70%"><stop offset="0" stop-color="#5a5d62"/><stop offset=".5" stop-color="#1c1d20"/><stop offset="1" stop-color="#000"/></radialGradient>
+     <radialGradient id="ckJewel" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ff5a4a"/><stop offset="1" stop-color="#7a0f08"/></radialGradient>`);
+  let scale = '';
+  for (let i=0;i<=10;i++){ const [x,y] = pt(-2.356 + i*0.4712, R+15); scale += `<circle cx="${x}" cy="${y}" r="${i%5 ? 1.6 : 2.6}" fill="#d9c79a"/>`;
+    if (i % 5 === 0){ const [tx,ty] = pt(-2.356 + i*0.4712, R+26); scale += `<text x="${tx}" y="${ty+4}" fill="#d9c79a" font-size="11" font-weight="700" text-anchor="middle" font-family="Futura,Century Gothic,sans-serif">${bipolar ? ['−','0','+'][i/5] : ['0','5','10'][i/5]}</text>`; } }
+  const el = document.createElement('div'); el.className = 'ck';
+  el.innerHTML = `<svg viewBox="0 0 120 120">${scale}
+      <circle cx="${C+2}" cy="${C+5}" r="${R+8}" fill="#000" opacity=".6" filter="url(#mkShadow)"/>
+      <circle cx="${C}" cy="${C}" r="${R+7}" fill="url(#ckChrome)" stroke="#2a2a2a" stroke-width="1"/>
+      <circle cx="${C}" cy="${C}" r="${R+1}" fill="#111"/>
+      <circle cx="${C}" cy="${C}" r="${R}" fill="url(#ckKnob)"/>
+      <ellipse cx="${C-R*.25}" cy="${C-R*.35}" rx="${R*.4}" ry="${R*.22}" fill="#fff" opacity=".18"/>
+      <g class="rot"><line x1="${C}" y1="${C-R*.15}" x2="${C}" y2="${C-R*.62}" stroke="#efe6cf" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="${C}" cy="${C-R*.78}" r="4.4" fill="url(#ckJewel)" stroke="#2a0503" stroke-width=".8"/></g>
+    </svg><div class="kl">${label}</div><div class="kv">${init}</div>`;
+  parent.appendChild(el);
+  let v = init;
+  const draw = () => { if (el.querySelector('input.inl')) return; const a = -135 + v/127*270;
+    el.querySelectorAll('.rot').forEach(g => g.setAttribute('transform', `rotate(${a} ${C} ${C})`));
+    el.querySelector('.kv').textContent = bipolar ? (v-64 > 0 ? '+' : '') + (v-64) : v; };
+  draw();
+  const w = { tag, set(x){ v = x; draw(); } };
+  knobDrag(el, cc, init, () => v, x => { v = x; draw(); ccOut(cc, v, w); }, bipolar ? 64 : 0);
+  addCC(cc, w);
+}
+// Triton Extreme knob: black knurled realtime knob with a white line, silver ring and printed dots
+function makeExtremeKnob(parent, label, cc, init, bipolar, tag){
+  const C = 60, R = 30, P = Math.PI;
+  const pt = (a, r) => [C + Math.sin(a)*r, C - Math.cos(a)*r];
+  if (!document.getElementById('xkTop')) document.querySelector('svg defs').insertAdjacentHTML('beforeend',
+    `<radialGradient id="xkTop" cx="42%" cy="34%" r="70%"><stop offset="0" stop-color="#4c5059"/><stop offset=".55" stop-color="#22252b"/><stop offset="1" stop-color="#0c0d10"/></radialGradient>
+     <linearGradient id="xkRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef2f6"/><stop offset=".5" stop-color="#8b939d"/><stop offset="1" stop-color="#d7dde3"/></linearGradient>`);
+  let dots = '', knurl = '';
+  for (let i=0;i<=10;i++){ const [x,y] = pt(-2.356 + i*0.4712, R+12); dots += `<circle cx="${x}" cy="${y}" r="${i===5 ? 2.4 : 1.5}" fill="#cfd6de"/>`; }
+  for (let i=0;i<40;i++){ const t = i*9*P/180, [a1,b1] = pt(t, R*.86), [a2,b2] = pt(t, R); knurl += `<line x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}" stroke="${i%2 ? '#000' : '#3d4149'}" stroke-width="2"/>`; }
+  const el = document.createElement('div'); el.className = 'xk';
+  el.innerHTML = `<svg viewBox="0 0 120 120">${dots}
+      <circle cx="${C+2}" cy="${C+5}" r="${R+3}" fill="#000" opacity=".7" filter="url(#mkShadow)"/>
+      <circle cx="${C}" cy="${C}" r="${R}" fill="#15171b"/>
+      <g class="rot">${knurl}</g>
+      <circle cx="${C}" cy="${C}" r="${R*.84}" fill="url(#xkRing)"/>
+      <circle cx="${C}" cy="${C}" r="${R*.78}" fill="url(#xkTop)"/>
+      <g class="rot"><line x1="${C}" y1="${C-R*.22}" x2="${C}" y2="${C-R*.76}" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></g>
+    </svg><div class="kl">${label}</div><div class="kv">${init}</div>`;
+  parent.appendChild(el);
+  let v = init;
+  const draw = () => { if (el.querySelector('input.inl')) return; const a = -135 + v/127*270;
+    el.querySelectorAll('.rot').forEach(g => g.setAttribute('transform', `rotate(${a} ${C} ${C})`));
+    el.querySelector('.kv').textContent = bipolar ? (v-64 > 0 ? '+' : '') + (v-64) : v; };
+  draw();
+  const w = { tag, set(x){ v = x; draw(); } };
+  knobDrag(el, cc, init, () => v, x => { v = x; draw(); ccOut(cc, v, w); }, bipolar ? 64 : 0);
+  addCC(cc, w);
+}
 function makeFader(parent, label, cc, init, cls, tag){
   const w0 = document.createElement('div'); w0.className = cls === 'vf' ? 'mfader' : 'vs';
   w0.innerHTML = cls === 'vf' ? `<input class="vf" type="range" min="0" max="127" value="${init}"><div class="kl">${label}</div>`
@@ -1956,7 +2206,7 @@ const KNOBS_A = [['Cutoff',74,'green','bi'],['Resonance',71,'green','bi'],['EG I
     makePadKnob(host, l, cc, 64, true, 'pA');
     makeRetroKnob(host, l, cc, 64, {74:'red', 71:'blue', 79:'blue', 72:'grey'}[cc], true, 'rA');
     makeLcarsKnob(host, l, cc, 64, true, 'lA');
-    makeLegacyKnob(host, l, cc, 64, true, 'tA'); make82Knob(host, l, cc, 64, true, 'oA');
+    makeLegacyKnob(host, l, cc, 64, true, 'tA'); make82Knob(host, l, cc, 64, true, 'oA'); makeClassicKnob(host, l, cc, 64, true, 'cA'); makeExtremeKnob(host, l, cc, 64, true, 'xA');
   });
   buildKnobsB();
   [['Volume',7,127],['Expression',11,127],['Pan',10,64]].forEach(([l,cc,init]) => makeFader($('#levelSliders'), l, cc, init, '', 'flatL'));
@@ -1965,19 +2215,20 @@ const KNOBS_A = [['Cutoff',74,'green','bi'],['Resonance',71,'green','bi'],['EG I
   makePadKnob($('#cpOut'), 'Pan', 10, 64, true, 'pO');
   makeRetroKnob($('#cpOut'), 'Pan', 10, 64, 'grey', true, 'rO');
   makeLcarsKnob($('#cpOut'), 'Pan', 10, 64, true, 'lO');
-  makeLegacyKnob($('#cpOut'), 'Pan', 10, 64, true, 'tO'); make82Knob($('#cpOut'), 'Pan', 10, 64, true, 'oO');
+  makeLegacyKnob($('#cpOut'), 'Pan', 10, 64, true, 'tO'); make82Knob($('#cpOut'), 'Pan', 10, 64, true, 'oO'); makeClassicKnob($('#cpOut'), 'Pan', 10, 64, true, 'cO'); makeExtremeKnob($('#cpOut'), 'Pan', 10, 64, true, 'xO');
   makeFader($('#cpOut'), 'Volume', 7, 127, 'vf', 'mO');
   makeFader($('#cpOut'), 'Expr', 11, 127, 'vf', 'mO');
 })();
 function buildKnobsB(){
-  dropCC('flatB'); dropCC('mB'); dropCC('sB'); dropCC('pB'); dropCC('rB'); dropCC('lB'); dropCC('tB'); dropCC('oB');
+  dropCC('flatB'); dropCC('mB'); dropCC('sB'); dropCC('pB'); dropCC('rB'); dropCC('lB'); dropCC('tB'); dropCC('oB'); dropCC('cB'); dropCC('xB');
   const B = $('#knobsB'), M = $('#cpAssign'); B.innerHTML = ''; M.innerHTML = '';
   cfg.knobB.forEach((cc,i) => { makeKnob(B, 'Knob '+(i+1)+'-B', cc, 64, 'flatB'); makeMackieKnob(M, (i+1)+'-B · CC'+cc, cc, 64, 'yellow', 'bi', 'mB');
     makeScgKnob(M, 'Knob '+(i+1)+'-B', cc, 64, 0xD8453B, true, 'sB');
     makePadKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'pB');
     makeRetroKnob(M, 'Knob '+(i+1)+'-B', cc, 64, 'grey', true, 'rB');
     makeLcarsKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'lB');
-    makeLegacyKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'tB'); make82Knob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'oB'); });
+    makeLegacyKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'tB'); make82Knob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'oB');
+    makeClassicKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'cB'); makeExtremeKnob(M, 'Knob '+(i+1)+'-B', cc, 64, true, 'xB'); });
 }
 function toggleBtn(id, cc){
   const b = $(id); let on = false;
